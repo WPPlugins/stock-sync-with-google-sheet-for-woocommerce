@@ -69,7 +69,7 @@ class HookCallbacks {
             'manage_options',
             'wsmgs-page',
             [$this, 'dashboardTemplate'],
-            'dashicons-database-export'
+            WSMGS_BASE_URL . '/assets/public/images/icons/logo.svg'
         );
     }
 

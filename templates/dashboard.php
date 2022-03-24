@@ -70,9 +70,11 @@ $welcomeScreen = isset($_GET['welcome-screen']) ? true : false;
 
         <div class="button_section">
             <?php submit_button('Save Settings', 'wsmgs_save_setting_btn');?>
-            <a class="welcome_screen_link"
-                href="<?php echo esc_url(admin_url('admin.php?page=wsmgs-page&welcome-screen=1')) ?>">Back to welcome
-                page</a>
+            <div class="button-display-inline">
+                <a class="settings-screen-back" href="<?php echo esc_url(admin_url('admin.php?page=wsmgs-page&welcome-screen=1')) ?>">←</a>
+                <a class="settings_screen"
+                    href="<?php echo esc_url(admin_url('admin.php?page=wsmgs-page&welcome-screen=1')) ?>"><?php _e( 'Back to Setup Page', WSMGS_TEXT_DOMAIN ); ?></a>
+            </div>
         </div>
 
     </form>
