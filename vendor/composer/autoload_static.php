@@ -709,6 +709,7 @@ class ComposerStaticInit7e1d5e736df090acde008883bbff3676
         'WSMGS\\classes\\GlobalClass' => __DIR__ . '/../..' . '/includes/classes/GlobalClass.php',
         'WSMGS\\classes\\HookCallbacks' => __DIR__ . '/../..' . '/includes/classes/HookCallbacks.php',
         'WSMGS\\classes\\Hooks' => __DIR__ . '/../..' . '/includes/classes/Hooks.php',
+        'WSMGS\\classes\\Products' => __DIR__ . '/../..' . '/includes/classes/Products.php',
         'WSMGS\\classes\\ajax\\Hooks' => __DIR__ . '/../..' . '/includes/classes/ajax/Hooks.php',
         'WSMGS\\classes\\ajax\\callbacks\\CopyScript' => __DIR__ . '/../..' . '/includes/classes/ajax/callbacks/CopyScript.php',
         'WSMGS\\classes\\ajax\\callbacks\\ExportProducts' => __DIR__ . '/../..' . '/includes/classes/ajax/callbacks/ExportProducts.php',

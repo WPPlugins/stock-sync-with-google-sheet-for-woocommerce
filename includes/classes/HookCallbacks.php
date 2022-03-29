@@ -41,8 +41,11 @@ class HookCallbacks {
     // Localize javascript files
     public function localizeFile() {
         wp_localize_script('WSMGS_admin', 'wsmgsLocal', [
-            'ajaxUrl' => esc_url(admin_url('admin-ajax.php')),
-            'wpNonce' => wp_create_nonce('wsmgs_nonce')
+            'ajaxUrl'     => esc_url( admin_url( 'admin-ajax.php' ) ),
+            'wpNonce'     => wp_create_nonce( 'wsmgs_nonce' ),
+            'sheetURL'    => get_option('sheetUrl'),
+            'proURL'      => 'https://wizorsmith.com/products/stock-sync-with-google-sheet-for-woocommerce/',
+            'isProActive' => isSSGSProActive()
         ]);
     }
 
@@ -74,7 +77,7 @@ class HookCallbacks {
     }
 
     public function dashboardTemplate() {
-        load_template(WSMGS_BASE_PATH . 'templates/dashboard.php', true);
+        load_template( WSMGS_BASE_PATH . 'templates/dashboard.php', true );
     }
 
     /**

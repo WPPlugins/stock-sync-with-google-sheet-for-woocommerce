@@ -590,6 +590,7 @@ return array(
     'WSMGS\\classes\\GlobalClass' => $baseDir . '/includes/classes/GlobalClass.php',
     'WSMGS\\classes\\HookCallbacks' => $baseDir . '/includes/classes/HookCallbacks.php',
     'WSMGS\\classes\\Hooks' => $baseDir . '/includes/classes/Hooks.php',
+    'WSMGS\\classes\\Products' => $baseDir . '/includes/classes/Products.php',
     'WSMGS\\classes\\ajax\\Hooks' => $baseDir . '/includes/classes/ajax/Hooks.php',
     'WSMGS\\classes\\ajax\\callbacks\\CopyScript' => $baseDir . '/includes/classes/ajax/callbacks/CopyScript.php',
     'WSMGS\\classes\\ajax\\callbacks\\ExportProducts' => $baseDir . '/includes/classes/ajax/callbacks/ExportProducts.php',

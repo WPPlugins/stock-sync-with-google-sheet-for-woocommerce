@@ -4,7 +4,7 @@
  * Plugin Name:       Stock Sync with Google Sheet for WooCommerce
  * Plugin URI:        https://wppool.dev/stock-sync-with-google-sheet-for-woocommerce/
  * Description:       Auto-sync WooCommerce products from Google Sheets. An easy, powerful and simple solution to handle your WooCommerce products from one place.
- * Version:           1.1.2
+ * Version:           1.1.3
  * Requires at least: 5.4
  * Requires PHP:      5.6
  * Author:            WPPOOL
@@ -44,11 +44,14 @@ if (!defined('WSMGS_PlUGIN_MODE')) {
 
 if (!defined('WSMGS_VERSION')) {
     if (WSMGS_PlUGIN_MODE === 'prod') {
-        define('WSMGS_VERSION', '1.1.2');
+        define('WSMGS_VERSION', '1.1.3');
     } else {
         define('WSMGS_VERSION', time());
     }
 }
+
+define( 'SSGS_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
+
 
 if (!file_exists(WSMGS_BASE_PATH . 'vendor/autoload.php')) {
     return;
@@ -75,6 +78,24 @@ if ( ! function_exists( 'ssgs_appsero_init_tracker' ) ) {
     }
 
     ssgs_appsero_init_tracker();
+}
+
+
+
+
+if ( ! function_exists( 'isSSGSProActive' ) ) {
+    function isSSGSProActive() {
+        return is_plugin_active( 'stock-sync-with-google-sheet-for-woocommerce-pro/stock-sync-with-google-sheet-for-woocommerce-pro.php' );
+    }
+}
+
+if ( ! isSSGSProActive() && ! function_exists( 'ssgsGetPro' ) ) {
+    add_filter( 'plugin_action_links_' . SSGS_PLUGIN_BASENAME, 'ssgsGetPro' );
+
+    function ssgsGetPro( $links ) {
+        $links[] = '<a class="gs-pro-link" href="https://wppool.dev/stock-sync-with-google-sheet-for-woocommerce-pricing" target="_blank" style="color: #f60000; font-weight: bold;">Get Pro!</a>';
+        return $links;
+    }
 }
 
 final class WSMGS {

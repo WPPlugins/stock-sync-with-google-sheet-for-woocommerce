@@ -25,12 +25,24 @@ class ExportProducts {
      */
     private $methods;
 
+    private function isProActive() {
+        return defined( 'SSGS_PRO_PLUGIN_VERSION' );
+    }
+
     public function exportProducts() {
 
         try {
             if (sanitize_text_field($_POST['action']) !== 'wsmgs_export_product') {
                 $this->output['status'] = 'error';
                 $this->output['message'] = esc_html__('Action is not valid', WSMGS_TEXT_DOMAIN);
+                wp_send_json_error($this->output, 400);
+                wp_die();
+            }
+
+            // check if the google sheet is connected or not.
+            if ( empty( get_option( 'sheetUrl' ) ) ) {
+                $this->output['status'] = 'error';
+                $this->output['message'] = esc_html__('Google Sheet is not connected.', WSMGS_TEXT_DOMAIN);
                 wp_send_json_error($this->output, 400);
                 wp_die();
             }
@@ -95,8 +107,8 @@ class ExportProducts {
     }
 
     public function insertProducts() {
-
-        $products = $this->getProducts();
+        $products = $this->isProActive() ? new \SSGS\PRO\Products() : new \WSMGS\classes\Products();
+        $products = $products->get();
 
         if (!$products || count($products) < 1) {
             $this->output['status'] = 'error';
@@ -135,21 +147,4 @@ class ExportProducts {
             wp_send_json_error($this->output, $error->getCode());
         }
     }
-
-    /**
-     * @return mixed
-     */
-    public function getProducts() {
-
-        $args = [
-            'post_type'      => 'product',
-            'posts_per_page' => -1,
-            'post_status'    => 'any'
-        ];
-
-        $products = get_posts($args);
-
-        return $products;
-    }
-
 }
