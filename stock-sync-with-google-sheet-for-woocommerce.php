@@ -4,7 +4,7 @@
  * Plugin Name:       Stock Sync with Google Sheet for WooCommerce
  * Plugin URI:        https://wppool.dev/stock-sync-with-google-sheet-for-woocommerce/
  * Description:       Auto-sync WooCommerce products from Google Sheets. An easy, powerful and simple solution to handle your WooCommerce products from one place.
- * Version:           1.1.3
+ * Version:           1.1.4
  * Requires at least: 5.4
  * Requires PHP:      5.6
  * Author:            WPPOOL
@@ -44,7 +44,7 @@ if (!defined('WSMGS_PlUGIN_MODE')) {
 
 if (!defined('WSMGS_VERSION')) {
     if (WSMGS_PlUGIN_MODE === 'prod') {
-        define('WSMGS_VERSION', '1.1.3');
+        define('WSMGS_VERSION', '1.1.4');
     } else {
         define('WSMGS_VERSION', time());
     }
@@ -57,6 +57,7 @@ if (!file_exists(WSMGS_BASE_PATH . 'vendor/autoload.php')) {
     return;
 }
 
+require_once WSMGS_BASE_PATH . 'includes/lib/wppool.product.php';
 require_once WSMGS_BASE_PATH . 'vendor/autoload.php';
 
 if ( ! function_exists( 'ssgs_appsero_init_tracker' ) ) {

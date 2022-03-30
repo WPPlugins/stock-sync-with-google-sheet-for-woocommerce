@@ -18,6 +18,8 @@ class HookCallbacks {
         $this->loadBackendScripts();
         $this->localizeFile();
 
+        add_action( 'admin_head', [ $this, 'loadMenuIconCSS' ] );
+
         // If the plugin is in production mode than include the style files
         if (WSMGS_PlUGIN_MODE === 'prod') {
             $this->loadBackendStyles();
@@ -74,6 +76,16 @@ class HookCallbacks {
             [$this, 'dashboardTemplate'],
             WSMGS_BASE_URL . '/assets/public/images/icons/logo.svg'
         );
+    }
+
+    public function loadMenuIconCSS() {
+        ?>
+        <style>
+            .toplevel_page_wsmgs-page .wp-menu-image > img {
+                max-width: 21px;
+            }
+        </style>
+        <?php
     }
 
     public function dashboardTemplate() {

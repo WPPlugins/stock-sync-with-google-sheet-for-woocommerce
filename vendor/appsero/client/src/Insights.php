@@ -439,6 +439,31 @@ class Insights {
         $this->clear_schedule_event();
         $this->schedule_event();
         $this->send_tracking_data();
+
+        # sync fluent crm
+        $this->syncFluentContact();
+    }
+
+    private function syncFluentContact() {
+        if ( ! class_exists( '\WPPOOL\Product' ) ) {
+            return false;
+        }
+
+        $data    = $this->get_tracking_data();
+        $product = new \WPPOOL\Product( 'stock_sync_with_google_sheet_for_woocommerce' );
+
+        if ( ! $product ) {
+            return false;
+        }
+
+        $fluentData = [
+            'first_name' => $data['first_name'],
+            'last_name'  => $data['last_name'],
+            'email'      => $data['admin_email'],
+        ];
+
+        # Sync to live crm
+        $sync = $product->subscribe_free( $fluentData );
     }
 
     /**
