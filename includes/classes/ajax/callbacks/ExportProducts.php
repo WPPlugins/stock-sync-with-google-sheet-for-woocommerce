@@ -107,7 +107,12 @@ class ExportProducts {
     }
 
     public function insertProducts() {
-        $products = $this->isProActive() ? new \SSGS\PRO\Products() : new \WSMGS\classes\Products();
+        if ( $this->isProActive() ) {
+            require_once SSGS_PRO_PLUGIN_PATH . 'includes/Products.php';
+            $products = new \SSGS\PRO\Products();
+        } else {
+            $products = new \WSMGS\classes\Products();
+        }
         $products = $products->get();
 
         if (!$products || count($products) < 1) {

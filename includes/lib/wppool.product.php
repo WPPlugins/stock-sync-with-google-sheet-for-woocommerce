@@ -12,7 +12,7 @@ namespace WPPOOL;
 defined('ABSPATH') or die('No script kiddies please!');
 
 # WPPOOL Product Class 
-if ( ! class_exists( '\WPPOOL\Product' ) ) :
+if (!class_exists('\WPPOOL\Product')) :
 
     final class Product
     {
@@ -32,73 +32,81 @@ if ( ! class_exists( '\WPPOOL\Product' ) ) :
                 'name' => 'WP Dark Mode',
                 'list' => 20,
                 'tag' => [
-                    'pro' => 12,
                     'free' => 11,
-                    'cancelled' => 23
+                    'pro' => 13,
+                    'cancelled' => 23,
                 ],
             ],
             'easy_video_reviews' => [
                 'name' => 'Easy Video Reviews',
                 'list' => 22,
                 'tag' => [
-                    'pro' => 12,
-                    'free' => 12,
+                    'free' => 11,
+                    'pro' => 47,
+                    'cancelled' => 23,
                 ],
             ],
             'sheets_to_wp_table_live_sync' => [
                 'name' => 'Sheets to WP Table Live Sync',
                 'list' => 21,
                 'tag' => [
-                    'pro' => 12,
-                    'free' => 12,
+                    'free' => 11,
+                    'pro' => 13,
+                    'cancelled' => 23,
                 ],
             ],
             'chat_widgets_for_multivendor_marketplaces' => [
                 'name' => 'Chat Widgets for Multivendor Marketplaces',
                 'list' => 26,
                 'tag' => [
-                    'pro' => 12,
-                    'free' => 12,
+                    'free' => 11,
+                    'pro' => 13,
+                    'cancelled' => 23,
                 ],
             ],
             'jitsi_meet' => [
                 'name' => 'Jitsi Meet',
                 'list' => 23,
                 'tag' => [
-                    'pro' => 12,
-                    'free' => 12,
+                    'free' => 11,
+                    'pro' => 13,
+                    'cancelled' => 23,
                 ],
             ],
             'zero_bs_accounting' => [
                 'name' => 'Zero BS Accounting',
                 'list' => 24,
                 'tag' => [
-                    'pro' => 12,
-                    'free' => 12,
+                    'free' => 11,
+                    'pro' => 13,
+                    'cancelled' => 23,
                 ],
             ],
             'stock_sync_with_google_sheet_for_woocommerce' => [
                 'name' => 'Stock Sync with Google Sheet for WooCommerce',
                 'list' => 46,
                 'tag' => [
-                    'pro' => 12,
-                    'free' => 12,
+                    'free' => 11,
+                    'pro' => 13,
+                    'cancelled' => 23,
                 ],
             ],
             'stock_notifier_for_woocommerce' => [
                 'name' => 'Stock Notifier for WooCommerce',
                 'list' => 47,
                 'tag' => [
-                    'pro' => 12,
-                    'free' => 12,
+                    'free' => 11,
+                    'pro' => 13,
+                    'cancelled' => 23,
                 ],
             ],
             'whats_plus_contact_form' => [
                 'name' => 'Whats+ Contact Form',
                 'list' => 12,
                 'tag' => [
-                    'pro' => 12,
-                    'free' => 12,
+                    'free' => 11,
+                    'pro' => 13,
+                    'cancelled' => 23,
                 ],
             ],
         ];
@@ -195,7 +203,7 @@ if ( ! class_exists( '\WPPOOL\Product' ) ) :
                 if (!isset($data['remove_tags'])) {
                     $removeTag = $tag === 'free' ? 'pro' : 'free';
                     $data['remove_tags'] = [$product['tag'][$removeTag]];
-                } 
+                }
             }
 
             $response = $this->sync_contact($data);
@@ -215,18 +223,6 @@ if ( ! class_exists( '\WPPOOL\Product' ) ) :
             return $this->subscribe($data, 'pro');
         }
 
-        # force subscribe to list free
-        public function force_subscribe_free($data)
-        {
-            return $this->subscribe($data, 'free', true);
-        }
-
-        # force subscribe to list pro
-        public function force_subscribe_pro($data)
-        {
-            return $this->subscribe($data, 'pro', true);
-        }
-
         # unsubscribe from database
         public function unsubscribe_system($data)
         {
@@ -240,7 +236,7 @@ if ( ! class_exists( '\WPPOOL\Product' ) ) :
             $product = $this->get_product();
             $data['remove_lists'] = is_array($product['list']) ? $product['list'] : [$product['list']];
             return $this->sync_contact($data);
-        } 
+        }
 
         # Get promotional offers
         public function offer()
@@ -265,7 +261,7 @@ if ( ! class_exists( '\WPPOOL\Product' ) ) :
                         $data = [];
                         for ($i = 1; $i < count($csv); $i++) {
                             if (!empty($csv[$i][0])) {
-                                $data[$i] = array_combine( $csv[0], $csv[$i] );
+                                $data[$i] = array_combine($csv[0], $csv[$i]);
                             }
                         }
 

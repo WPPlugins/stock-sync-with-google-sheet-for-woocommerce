@@ -136,7 +136,7 @@
                             <li><?php _e( 'Copy the Script Code below', WSMGS_TEXT_DOMAIN ); ?></li>
                             <li><?php _e( 'Then, go to <code>Extension</code> menu of your Google Sheet', WSMGS_TEXT_DOMAIN ); ?></li>
                             <li><?php _e( 'Click on <code>Apps Script</code>', WSMGS_TEXT_DOMAIN ); ?></li>
-                            <li><?php _e( 'Now remove the existing code and paste your script code here', WSMGS_TEXT_DOMAIN ); ?></li>
+                            <li><?php _e( 'Now remove the existing code and paste your script code here & Save it.', WSMGS_TEXT_DOMAIN ); ?></li>
                             <li><?php _e( 'Go to <code>Triggers</code> & click <code>Add Trigger</code>', WSMGS_TEXT_DOMAIN ); ?></li>
                             <li><?php _e( 'Find the <code>Choose which function to run</code> dropdown menu, and select <code>atEdit</code> option.', WSMGS_TEXT_DOMAIN ); ?></li>
                             <li><?php _e( 'Find the <code>Select event type</code> dropdown menu, and select <code>On edit</code> option.', WSMGS_TEXT_DOMAIN ); ?></li>
