@@ -4,7 +4,7 @@ Tags: stock, inventory, stock sync, stock manager, stock management, google shee
 Requires at least: 5.4
 Tested up to: 5.9
 Requires PHP: 5.6
-Stable tag: 1.1.5
+Stable tag: 1.1.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ Auto-sync unlimited WooCommerce products from Google Sheets. An easy, powerful a
 
 Ever thought of managing your WooCommerce store stock sync from a simple spreadsheet? Visiting WooCommerce dashboard and editing each product stock manually every time is super boring and time-consuming, right? It kills your productivity. Why not make it simple? **With the help of Stock Sync with Google Sheet for WooCommerce, manage your WooCommerce stock in a snap and keep your sheet synced with your store.** 🤠
 
-https://www.youtube.com/watch?v=JPD5pW3XZSk
+https://www.youtube.com/watch?v=AE8lhjryLAc
 
 👁️ [View Demo](https://wppool.dev/stock-sync-with-google-sheet-for-woocommerce/) | 🚀 [Get The PRO Version](https://wppool.dev/stock-sync-with-google-sheet-for-woocommerce/) | 👩🏼‍💻 [Get Support](https://wppool.dev/contact/)
 
@@ -89,6 +89,9 @@ Nope! No coding knowledge is required for using this plugin.
 For instant support, please send us a message on our Facebook page, or you can also reach us through contact.
 
 == Changelog ==
+
+= 1.1.6 =
+* Updated: Video documentation link.
 
 = 1.1.5 =
 * Small bug fixes
