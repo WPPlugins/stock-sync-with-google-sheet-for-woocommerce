@@ -30,7 +30,7 @@
 <div class="wsmgs_description">
     <div class="script-container-header">
         <h2><?php _e( 'Apply the Script Code', WSMGS_TEXT_DOMAIN ); ?> 
-            <a class="ssgs-open-video-link" target="_blank" title="Watch video" href="https://www.youtube.com/watch?v=oVHmo4mt8QY">
+            <a class="ssgs-open-video-link" target="_blank" title="Watch video" href="<?php echo SSGS_APP_SCRIPT_VIDEO_URL; ?>">
                 <i class="fa-solid fa-video"></i>
             </a>
         </h2>

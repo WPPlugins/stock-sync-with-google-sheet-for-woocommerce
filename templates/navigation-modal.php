@@ -124,7 +124,7 @@
             <div id="step-3" class="tab-pane" role="tabpanel">
                 <div class="step3_content_wrapper">
 
-                    <h2><?php _e( 'Apply the Script Code', WSMGS_TEXT_DOMAIN ); ?> <a class="ssgs-open-video-link" target="_blank" title="Watch video" href="https://www.youtube.com/watch?v=oVHmo4mt8QY"><i class="fa-solid fa-video"></i></a></h2>
+                    <h2><?php _e( 'Apply the Script Code', WSMGS_TEXT_DOMAIN ); ?> <a class="ssgs-open-video-link" target="_blank" title="Watch video" href="<?php echo SSGS_APP_SCRIPT_VIDEO_URL; ?>"><i class="fa-solid fa-video"></i></a></h2>
                     <p><?php _e( 'You need to add the Script Code in <code>Apps Script</code> section of your Google Sheet.
                         This is our plugin code to manage all the activities provided by our plugin.
                         Please follow the steps mentioned below', WSMGS_TEXT_DOMAIN ); ?></p>
