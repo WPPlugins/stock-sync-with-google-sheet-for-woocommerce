@@ -1,29 +1,29 @@
-=== Stock Sync with Google Sheet for WooCommerce ===
+=== Stock Sync for WooCommerce with Google Sheet - Easy Stock Management for WooCommece ===
 Contributors: wppool, mahfuz01
 Tags: stock, inventory, stock sync, stock manager, stock management, google sheet, woocommerce
 Requires at least: 5.4
 Tested up to: 5.9
 Requires PHP: 5.6
-Stable tag: 1.1.7
+Stable tag: 1.1.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 Auto-sync unlimited WooCommerce products from Google Sheets. An easy, powerful and simple solution to handle your WooCommerce products from one place.
 
 == Description ==
-🔥🔥 **Auto-sync unlimited WooCommerce products from Google Sheets. An easy, powerful and simple solution to handle your WooCommerce products from one place.** 🔥🔥
+🔥🔥 &nbsp; **Auto-sync unlimited WooCommerce products from Google Sheets. An easy, powerful and simple solution to handle your WooCommerce products from one place.** 🔥🔥
 
-Ever thought of managing your WooCommerce store stock sync from a simple spreadsheet? Visiting WooCommerce dashboard and editing each product stock manually every time is super boring and time-consuming, right? It kills your productivity. Why not make it simple? **With the help of Stock Sync with Google Sheet for WooCommerce, manage your WooCommerce stock in a snap and keep your sheet synced with your store.** 🤠
+Ever thought of managing your WooCommerce store stock sync from a simple spreadsheet? Visiting WooCommerce dashboard and editing each product stock manually every time is super boring and time-consuming, right? It kills your productivity. Why not make it simple? **With the help of Stock Sync for WooCommerce with Google Sheet, manage your WooCommerce stock in a snap and keep your sheet synced with your store.** 🤠
 
 https://www.youtube.com/watch?v=AE8lhjryLAc
 
 👁️ [View Demo](https://wppool.dev/stock-sync-with-google-sheet-for-woocommerce/) | 🚀 [Get The PRO Version](https://wppool.dev/stock-sync-with-google-sheet-for-woocommerce/) | 👩🏼‍💻 [Get Support](https://wppool.dev/contact/)
 
-Stock Sync with Google Sheet for WooCommerce, the most advanced inventory management solution that has the latest feature of the two-directional synchronization option store product sync with Google Sheets. Running an eCommerce business? Own a WooCommerce store? One of the main things you want is to make sure to keep track of your inventory and always keep it updated. Keeping a Google Sheet is easier to update and manage than entering your site dashboard repeatedly for each product. 💁‍♂️
+Stock Sync for WooCommerce with Google Sheet, the most advanced inventory management solution that has the latest feature of the two-directional synchronization option store product sync with Google Sheets. Running an eCommerce business? Own a WooCommerce store? One of the main things you want is to make sure to keep track of your inventory and always keep it updated. Keeping a Google Sheet is easier to update and manage than entering your site dashboard repeatedly for each product. 💁‍♂️
 
 🎡 Edit almost everything from your linked spreadsheet and make an auto-update on your main eCommerce site with Stock Sync. Let your customers always be engaged with your updated site with stock sync inventory updates. 🤘
 
-👉 On top of that, there is another thought of reupdating the sheet when you update info on your site. You don't need to bear any hassle to update the same thing in two places. The plugin is two-directional synchronized. **You update the sheet and it'll auto sync on the site dashboard. Or you update the site dashboard and it’ll auto sync on the Google SpreadSheet.** Remove your endless hassle for managing your store by sync stock with Stock Sync with Google Sheet for WooCommerce. 🛒
+👉 On top of that, there is another thought of reupdating the sheet when you update info on your site. You don't need to bear any hassle to update the same thing in two places. The plugin is two-directional synchronized. **You update the sheet and it'll auto sync on the site dashboard. Or you update the site dashboard and it’ll auto sync on the Google SpreadSheet.** Remove your endless hassle for managing your store by sync stock with Stock Sync for WooCommerce with Google Sheet. 🛒
 
 
 
@@ -31,7 +31,7 @@ Stock Sync with Google Sheet for WooCommerce, the most advanced inventory manage
 
 👁️ [View Demo](https://wppool.dev/stock-sync-with-google-sheet-for-woocommerce/) | 🚀 [Get The PRO Version](https://wppool.dev/stock-sync-with-google-sheet-for-woocommerce/) | 👩🏼‍💻 [Get Support](https://wppool.dev/contact/)
 
-**Stock Sync with Google Sheet for WooCommerce Features:** 
+**Stock Sync for WooCommerce with Google Sheet Features:** 
 
 🔀 **Export products:** Get all your store products details in one place in an organized way on a simple spreadsheet and sync stock. All you need to do is just activate the plugin, open a Google SpreadSheet, connect the sheet to your site dashboard and follow the steps for exporting all the stock details. Simple, organized, and hassle-free.
 
@@ -39,7 +39,7 @@ Stock Sync with Google Sheet for WooCommerce, the most advanced inventory manage
 
 🎁 **Update almost everything:** Not only exporting data, easily update all the stock data from the sheet to your site dashboard. You’ll get edit access to the site dashboard from the sheet both in one place. Edit product name, details, pricing, on-sale updates, product type, stock status, etc. in one go. Managing your store is easier now. 
 
-🔄 **Auto-sync in a two-directional path:** Editing the sheet and syncing with the site is not all. Stock Sync with Google Sheet for WooCommerce plugin automatically syncs in a two-directional path. You update your sheet and the site dashboard gets auto-updated. You update details on the site dashboard your Google Sheet gets an automatic update. Stock management is getting simpler. 
+🔄 **Auto-sync in a two-directional path:** Editing the sheet and syncing with the site is not all. Stock Sync for WooCommerce with Google Sheet plugin automatically syncs in a two-directional path. You update your sheet and the site dashboard gets auto-updated. You update details on the site dashboard your Google Sheet gets an automatic update. Stock management is getting simpler. 
 
 💥 **No place for mistakenly adding or removing products:** For maintaining a new product launch in your store or to remove one you’ll not get edit access from the sheet. So, products won’t be overlapped mistakenly which happens on sheet management often. This feature is for managing the store avoiding major mistakes while you’re in rush. For placing or removing any product from your WooCommerce site you’ll need to do it manually from the dashboard, not from the sheet.
 
@@ -50,10 +50,10 @@ Stock Sync with Google Sheet for WooCommerce, the most advanced inventory manage
 💪 **||Get PRO||** 😎
 
 **Sync Unlimited Products:**
-Enjoy amazing features for unlimited products with our PRO version of Stock Sync with Google Sheet for WooCommerce. The free version of Stock Sync with Google Sheet for WooCommerce allows store product sync with Google Sheets for only 20 products. But for unlimited product sync with Google Sheets in a two-directional way, get the PRO version of the plugin and enjoy the endless hassle-free inventory management system of your WooCommerce store. 🥳
+Enjoy amazing features for unlimited products with our PRO version of Stock Sync for WooCommerce with Google Sheet. The free version of Stock Sync for WooCommerce with Google Sheet allows store product sync with Google Sheets for only 20 products. But for unlimited product sync with Google Sheets in a two-directional way, get the PRO version of the plugin and enjoy the endless hassle-free inventory management system of your WooCommerce store. 🥳
 
 ## Privacy Policy
-Stock Sync with Google Sheet for WooCommerce uses [Appsero](https://appsero.com) SDK to collect some telemetry data upon user's confirmation. This helps us to troubleshoot problems faster & make product improvements.
+Stock Sync for WooCommerce with Google Sheet uses [Appsero](https://appsero.com) SDK to collect some telemetry data upon user's confirmation. This helps us to troubleshoot problems faster & make product improvements.
 
 Appsero SDK **does not gather any data by default.** The SDK only starts gathering basic telemetry data **when a user allows it via the admin notice**. We collect the data to ensure a great user experience for all our users. 
 
@@ -68,7 +68,7 @@ Learn more about how [Appsero collects and uses this data](https://appsero.com/p
 If your store product is more than 10 then you’ll need to upgrade to the PRO version to sync all your store product.
 
 = What to do with the variable products of my store?
-Stock Sync with Google Sheet for WooCommerce plugin will automatically create rows for your variable products in the sheet and you can manage them smoothly. 
+Stock Sync for WooCommerce with Google Sheet plugin will automatically create rows for your variable products in the sheet and you can manage them smoothly. 
 
 = How can I link my site with Google Sheet?
 It’s quite simple and easy. You’ll get direction in every step after activating the plugin.
@@ -89,6 +89,10 @@ Nope! No coding knowledge is required for using this plugin.
 For instant support, please send us a message on our Facebook page, or you can also reach us through contact.
 
 == Changelog ==
+
+= 1.1.8 =
+* Updated: Plugin title
+* Updated: readme.txt & readme.md
 
 = 1.1.7 =
 * Updated: App Script video documentation link.
