@@ -8,7 +8,7 @@
         <button class="wsmgs_button get_started_btn"><?php _e( 'Get started → ', WSMGS_TEXT_DOMAIN ); ?></button>
     </div>
 
-    <a href="https://www.youtube.com/watch?v=JPD5pW3XZSk" target="_blank" rel="noopener noreferrer" class="settings_screen"><?php _e( 'Watch Video Tutorial', WSMGS_TEXT_DOMAIN ); ?></a>
+    <a href="https://youtu.be/AE8lhjryLAc" target="_blank" rel="noopener noreferrer" class="settings_screen"><?php _e( 'Watch Video Tutorial', WSMGS_TEXT_DOMAIN ); ?></a>
 </div>
 
 <div class="container wsmgs_wizard_container">
