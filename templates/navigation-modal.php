@@ -332,7 +332,9 @@
 
                             <?php if ( ! isSSGSProActive() ) : ?>
                                 <p class="second-sub-title"><?php esc_html_e( 'Only 20 products can be synced with your current plan', WSMGS_TEXT_DOMAIN ); ?></p>
-                                <p class="go-pro-link"><a href="https://wppool.dev/stock-sync-with-google-sheet-for-woocommerce-pricing"><?php esc_html_e( 'Sync Unlimited Products with Premium Features', WSMGS_TEXT_DOMAIN ); ?></a></p>
+                                <p class="go-pro-link">
+                                    <a href="<?php echo SSGS_POPUP_LINK; ?>"><?php esc_html_e( 'Sync Unlimited Products with Premium Features', WSMGS_TEXT_DOMAIN ); ?></a>
+                                </p>
                             <?php endif; ?>
                         </div>
                     </div>
