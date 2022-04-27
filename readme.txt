@@ -4,7 +4,7 @@ Tags: stock, inventory, stock sync, stock manager, stock management, google shee
 Requires at least: 5.4
 Tested up to: 5.9
 Requires PHP: 5.6
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -89,6 +89,11 @@ Nope! No coding knowledge is required for using this plugin.
 For instant support, please send us a message on our Facebook page, or you can also reach us through contact.
 
 == Changelog ==
+= 1.2.1 =
+* Added: Loader if server is too busy.
+* Updated: Setup wizard steps design
+* Fixed: minor bugs
+
 = 1.2.0 =
 * Updated: Installation video link
 

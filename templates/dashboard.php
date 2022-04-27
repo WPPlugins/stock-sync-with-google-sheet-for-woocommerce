@@ -9,7 +9,6 @@ $welcomeScreen = isset($_GET['welcome-screen']) ? true : false;
 
 <!-- If configure mode is active show the navigation template -->
 <?php if ($configureMode || $welcomeScreen) {?>
-
 <!-- Load the configure modal template -->
 <?php load_template(WSMGS_BASE_PATH . 'templates/navigation-modal.php')?>
 

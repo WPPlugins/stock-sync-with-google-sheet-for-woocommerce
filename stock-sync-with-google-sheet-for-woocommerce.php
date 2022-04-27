@@ -4,7 +4,7 @@
  * Plugin Name:       Stock Sync with Google Sheet for WooCommerce
  * Plugin URI:        https://wppool.dev/stock-sync-with-google-sheet-for-woocommerce/
  * Description:       Auto-sync WooCommerce products from Google Sheets. An easy, powerful and simple solution to handle your WooCommerce products from one place.
- * Version:           1.2.0
+ * Version:           1.2.1
  * Requires at least: 5.4
  * Requires PHP:      5.6
  * Author:            WPPOOL
@@ -44,7 +44,7 @@ if (!defined('WSMGS_PlUGIN_MODE')) {
 
 if (!defined('WSMGS_VERSION')) {
     if (WSMGS_PlUGIN_MODE === 'prod') {
-        define('WSMGS_VERSION', '1.2.0');
+        define('WSMGS_VERSION', '1.2.1');
     } else {
         define('WSMGS_VERSION', time());
     }
@@ -97,7 +97,7 @@ if ( ! isSSGSProActive() && ! function_exists( 'ssgsGetPro' ) ) {
     add_filter( 'plugin_action_links_' . SSGS_PLUGIN_BASENAME, 'ssgsGetPro' );
 
     function ssgsGetPro( $links ) {
-        $links[] = sprintf( '<a class="gs-pro-link" href="%s" target="_blank" style="color: #f60000; font-weight: bold;">%s</a>', SSGS_ACTIONS_PRO_LINK, __( 'Get Pro!', 'wsmgs' ) );
+        $links[] = sprintf( '<span class="gs-pro-link display-promo" href="%s" target="_blank" style="cursor: pointer;color: #f60000; font-weight: bold;">%s</span>', SSGS_ACTIONS_PRO_LINK, __( 'Get Pro!', 'wsmgs' ) );
         return $links;
     }
 }
@@ -123,6 +123,8 @@ final class WSMGS {
         }
 
         $this->initiatePlugin();
+
+        add_action( 'admin_footer', array( $this, 'loadPromo' ) );
     }
 
     /**
@@ -183,6 +185,18 @@ final class WSMGS {
             printf('<div class="notice notice-error is-dismissible"><p>%s</p></div>', $this->noticeMessage);
             return;
         });
+    }
+
+    public function loadPromo() {
+        $screen = get_current_screen();
+
+        if ( 'edit-product' === $screen->id && 'edit.php?post_type=product' === $screen->parent_file && ! isSSGSProActive() ) {
+            load_template(WSMGS_BASE_PATH . 'templates/promo_large.php', true);
+        }
+
+        if ( 'plugins' === $screen->id && 'plugins.php' === $screen->parent_file && ! isSSGSProActive() ) {
+            load_template(WSMGS_BASE_PATH . 'templates/promo_large.php', true);
+        }
     }
 
 }

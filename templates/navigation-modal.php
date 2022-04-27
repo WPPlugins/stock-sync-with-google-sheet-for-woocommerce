@@ -1,4 +1,10 @@
-<?php $configureMode = get_option( 'configureMode' ) ? true : false; ?>
+<?php
+    $configureMode = get_option( 'configureMode' ) ? true : false;
+
+    if ( ! isSSGSProActive() ) {
+        load_template(WSMGS_BASE_PATH . 'templates/promo_large.php', true);
+    }
+?>
 
 <div class="container wsmgs_welcome_container">
     <h2 class="text-center"><?php _e( 'Welcome to Setup Page!', WSMGS_TEXT_DOMAIN ); ?></h2>
@@ -16,16 +22,28 @@
     <div id="smartwizard">
         <ul class="nav">
             <li>
-                <a class="nav-link" href="#step-1"><?php _e( 'Set URL', WSMGS_TEXT_DOMAIN ); ?></a>
+                <a class="nav-link" href="#step-1">
+                    <div class="ssgs-wizard-step-serial">1</div>
+                    <?php _e( 'Set URL', WSMGS_TEXT_DOMAIN ); ?>
+                </a>
             </li>
             <li>
-                <a class="nav-link" href="#step-2"><?php _e( 'Set ID', WSMGS_TEXT_DOMAIN ); ?></a>
+                <a class="nav-link" href="#step-2">
+                    <div class="ssgs-wizard-step-serial">2</div>
+                    <?php _e( 'Set ID', WSMGS_TEXT_DOMAIN ); ?>
+                </a>
             </li>
             <li>
-                <a class="nav-link" href="#step-3"><?php _e( 'Set Script Code', WSMGS_TEXT_DOMAIN ); ?></a>
+                <a class="nav-link" href="#step-3">
+                    <div class="ssgs-wizard-step-serial">3</div>
+                    <?php _e( 'Set Script Code', WSMGS_TEXT_DOMAIN ); ?>
+                </a>
             </li>
             <li>
-                <a class="nav-link" href="#step-4"><?php _e( 'Done', WSMGS_TEXT_DOMAIN ); ?></a>
+                <a class="nav-link" href="#step-4">
+                    <div class="ssgs-wizard-step-serial">4</div>
+                    <?php _e( 'Done', WSMGS_TEXT_DOMAIN ); ?>
+                </a>
             </li>
         </ul>
 
@@ -333,7 +351,7 @@
                             <?php if ( ! isSSGSProActive() ) : ?>
                                 <p class="second-sub-title"><?php esc_html_e( 'Only 20 products can be synced with your current plan', WSMGS_TEXT_DOMAIN ); ?></p>
                                 <p class="go-pro-link">
-                                    <a href="<?php echo SSGS_POPUP_LINK; ?>"><?php esc_html_e( 'Sync Unlimited Products with Premium Features', WSMGS_TEXT_DOMAIN ); ?></a>
+                                    <span class="display-promo"><?php esc_html_e( 'Sync Unlimited Products with Premium Features', WSMGS_TEXT_DOMAIN ); ?></span>
                                 </p>
                             <?php endif; ?>
                         </div>

@@ -59,14 +59,29 @@ class ExportProducts {
                 wp_die();
             };
 
-            $this->initExport();
+            $failedAt = get_transient( 'wsmgs_export_sync_failed_at' );
+            if ( $failedAt ) {
+                throw new \Exception('Export products failed');
+            }
 
+            $this->initExport();
+            delete_transient( 'wsmgs_export_products_failed' );
         } catch (\Throwable $error) {
-            $this->output['message'] = $error->getMessage();
-            wp_send_json_error($this->output, $error->getCode());
+            $failedAt = get_transient( 'wsmgs_export_sync_failed_at' );
+
+            if ( ! $failedAt ) {
+                $now = current_time( 'mysql' );
+                $remaining = date( 'Y-m-d H:i:s', strtotime( $now ) + 300 );
+                set_transient( 'wsmgs_export_sync_failed_at', $remaining, 300 );
+                $failedAt = get_transient( 'wsmgs_export_sync_failed_at' );
+            }
+
+            $this->output['failedAt'] = $failedAt;
+            $this->output['status'] = 'error';
+            $this->output['message'] = __( 'The server is too busy please try again after few minutes.', WSMGS_TEXT_DOMAIN );
+            wp_send_json_error($this->output, 429);
             wp_die();
         }
-
     }
 
     // Initialize the export of products in google sheet
