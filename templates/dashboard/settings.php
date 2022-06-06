@@ -43,6 +43,22 @@
             <div class="form-group">
                 <label :class="forUltimate">
                     <div class="ssgs-check">
+                        <input :disabled="!isPro" type="checkbox" name="show_sku" class="check" x-model="option.show_sku" :checked="option.show_sku == 1" @change="save_checkbox_settings('show_sku')">
+                        <span class="switch"></span>
+                    </div>
+                    <span class="label-text"><?php _e('Show SKU', SSGSW_TEXT_DOMAIN); ?></span>
+                    <span x-show="!isPro" class="ssgs-badge purple"><?php _e('Ultimate', SSGSW_TEXT_DOMAIN); ?></span>
+                    <span class="ssgs-badge green"><?php _e('New', SSGSW_TEXT_DOMAIN); ?></span>
+                </label>
+
+                <div class="description">
+                    <p><?php _e('Enable this button to show the short SKU of the product in a column on the Google Sheets', SSGSW_TEXT_DOMAIN); ?></p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label :class="forUltimate">
+                    <div class="ssgs-check">
                         <input :disabled="!isPro" type="checkbox" name="show_short_description" class="check" x-model="option.show_short_description" :checked="option.show_short_description == 1" @change="save_checkbox_settings('show_short_description')">
                         <span class="switch"></span>
                     </div>

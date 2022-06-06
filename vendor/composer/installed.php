@@ -29,12 +29,12 @@
             'dev_requirement' => false,
         ),
         'google/apiclient-services' => array(
-            'pretty_version' => 'v0.251.0',
-            'version' => '0.251.0.0',
+            'pretty_version' => 'v0.252.0',
+            'version' => '0.252.0.0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../google/apiclient-services',
             'aliases' => array(),
-            'reference' => '73b7a41113bd6b5ae2d42795dbe0d76e0c482782',
+            'reference' => '9941c959f6a1f781e49019b78f453d54554dff73',
             'dev_requirement' => false,
         ),
         'google/auth' => array(

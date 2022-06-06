@@ -76,7 +76,7 @@
 
 								Only
 							</span> <strong><span x-text="limit || 'All'"></span> products</strong> can be synced with your current plan</span></p>
-					<p x-show="!isPro"><a href="javascript:;" class="pro-link ssgsw-promo"><?php _e('Sync unlimited products with premium features', SSGSW_TEXT_DOMAIN); ?></a></p>
+					<p x-show="!isPro"><a href="javascript:;" class="pro-link ssgsw-promo gradient-text"><?php _e('Sync unlimited products with premium features', SSGSW_TEXT_DOMAIN); ?></a></p>
 				</div>
 			</div>
 		</div>

@@ -54,6 +54,10 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Hooks")) {
 
             # Parse ID from Sheet URL and save for later use
             add_action('ssgsw_updated_spreadsheet_url',  array($this, 'updated_spreadsheet_url_callback'));
+            add_action('ssgsw_updated_show_sku',  array($this, 'ssgsw_sync_sheet_callback'));
+            add_action('ssgsw_updated_show_short_description',  array($this, 'ssgsw_sync_sheet_callback'));
+            add_action('ssgsw_updated_show_product_category',  array($this, 'ssgsw_sync_sheet_callback'));
+            add_action('ssgsw_updated_show_total_sales',  array($this, 'ssgsw_sync_sheet_callback'));
 
             // add_action('ssgsw_before_save_option_freeze_headers',  array($this, 'ssgsw_save_option_freeze_headers_callback'));
 
@@ -80,9 +84,15 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Hooks")) {
             add_action('woocommerce_product_set_stock', array($this, 'ssgsw_sync_sheet_callback'), 10, 1);
 
             /**
-             * When product is deleted 
+             * When product is moved to trash 
              */
-            add_action('before_delete_post', array($this, 'ssgsw_sync_sheet_callback'), 10, 1);
+            add_action('trashed_post', array($this, 'trashed_post_callback'), 10, 1);
+
+            /**
+             * When product is restored from trash 
+             */ 
+            add_action('untrashed_post', array($this, 'trashed_post_callback'), 10, 1);
+
 
             /**
              * When product is restored 
@@ -147,14 +157,14 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Hooks")) {
             add_filter('ssgsw_get_credentials',  array($this, 'ssgsw_get_credentials_callback'));
 
             # ssgs_get_column
-            add_filter('ssgs_get_column', array($this, 'ssgsw_get_column_callback'), 10, 3); 
+            add_filter('ssgs_get_column', array($this, 'ssgsw_get_column_callback'), 10, 3);
         }
 
         /**
          * Add admin menu
          */
         public function add_admin_menu()
-        { 
+        {
             add_menu_page(
                 __('Stock Sync with Google Sheet for WooCommerce', SSGSW_TEXT_DOMAIN),
                 __('Stock Sync with Google Sheet', SSGSW_TEXT_DOMAIN),
@@ -301,10 +311,8 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Hooks")) {
             if ($hook === 'edit.php' && (!isset($_GET['post_type']) || $_GET['post_type'] !== 'product')) {
                 return;
             }
-
-            wp_enqueue_style('ssgsw-admin-plugins', SSGSW_PUBLIC . 'css/plugins.css');
-            wp_enqueue_style('ssgsw-admin-css', SSGSW_PUBLIC . 'css/admin.min.css');
-            wp_enqueue_script('ssgsw-admin-plugins', SSGSW_PUBLIC . 'js/plugins.js', array('jquery'), microtime(), true);
+ 
+            wp_enqueue_style('ssgsw-admin-css', SSGSW_PUBLIC . 'css/admin.min.css'); 
             wp_enqueue_script('ssgsw-admin-js', SSGSW_PUBLIC . 'js/admin.min.js', array('jquery'), microtime(), true);
 
             // localize script
@@ -437,9 +445,9 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Hooks")) {
         public function ssgsw_sync_sheet_callback()
         {
 
-            $skip_sync = apply_filters( 'ssgsw_skip_sync', false );
+            $skip_sync = apply_filters('ssgsw_skip_sync', false);
 
-            if($skip_sync) return;
+            if ($skip_sync) return;
 
 
             $this->load_model('Product');
@@ -465,18 +473,29 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Hooks")) {
          */
 
         public function init_appsero_client()
-        {  
+        {
             $client = new \StockSyncWithGoogleSheetForWooCommerce\Appsero\Client(
                 '2153b02c-08d6-45e0-8295-6afc39509fe5',
                 'Stock Sync with Google Sheet for WooCommerce',
                 SSGSW_FILE
             );
-            
-            // Active insights
-            $client->insights()->init(); 
 
-			// Active automatic updater
-			$client->updater();
+            // Active insights
+            $client->insights()->init();
+
+            // Active automatic updater
+            $client->updater();
+        }
+
+        /**
+         * trashed_post_callback
+         */
+
+        function trashed_post_callback($post_id)
+        {
+            if (get_post_type($post_id) == 'product') {
+                $this->ssgsw_sync_sheet_callback();
+            }
         }
     }
 

@@ -140,24 +140,30 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Sheet")) {
 
             if (!$range || !$values) return false;
 
-            // return $this->credentials;
-
             try {
-                $range =  $this->sheet_tab . '!' . $range;
-                $service =  $this->GoogleService();
+
+                $service = $this->GoogleService();
+
+                // clear sheet
+
+                $clear_range = $this->sheet_tab . '!A1:Z';
+                $clear_body = new \Google_Service_Sheets_ClearValuesRequest();
+                $clear_response = $service->spreadsheets_values->clear($this->spreadsheet_id, $clear_range, $clear_body);
+
+
+                // update values
                 $body = new \Google_Service_Sheets_ValueRange([
-                    'values' => $values
+                    'values' => $values,
                 ]);
 
-
-                if ($dimension) {
-                    $body->setMajorDimension($dimension);
-                }
-
                 $params = [
-                    'valueInputOption' => 'RAW'
+                    'valueInputOption' => 'RAW',
                 ];
+
+                if ($dimension) $body->setMajorDimension($dimension);
+
                 $response = $service->spreadsheets_values->update($this->spreadsheet_id, $range, $body, $params);
+
                 return $response;
             } catch (\Throwable $error) {
                 return $error;
@@ -196,10 +202,10 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Sheet")) {
 
             try {
                 $response = $service->spreadsheets->get($this->spreadsheet_id);
- 
+
                 # get all sheet from the spreadsheet
-                $sheets = $response->getSheets(); 
-                
+                $sheets = $response->getSheets();
+
                 $sheet = array_filter($sheets, function ($sheet) {
                     return $sheet->properties->title === $this->sheet_tab;
                 });
@@ -224,12 +230,12 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Sheet")) {
 
                 ssgsw_update_option('sheet_id', $sheet->properties->sheetId);
 
- 
-                $this->sync_sheet_headers($this->sheet_tab);
-                return $sheet;
+
+                $updated = $this->sync_sheet_headers($this->sheet_tab);
+                return $updated;
 
                 // return $sheets;
-            } catch (\Exception $e) { 
+            } catch (\Exception $e) {
                 throw new \Exception(__("Unable to access Google Sheet. Please check required permissions.", SSGSW_TEXT_DOMAIN));
                 return $e;
             }

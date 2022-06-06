@@ -3,7 +3,7 @@ const baseURL = "{site_url}",
   sheetTab = "{sheet_tab}";
 
 function RunSSGSW() {
-  if (SpreadsheetApp.getActiveSheet().getSheetName() !== sheetTab) return;
+  if (!ssgsw_current_sheet()) return;
   ssgsw_add_menus();
   ssgsw_apply_styles();
 }
@@ -12,18 +12,22 @@ function onOpen() {
   RunSSGSW();
 }
 
+function ssgsw_current_sheet() {
+  return SpreadsheetApp.getActiveSheet().getSheetName() === sheetTab;
+}
+
 function onEdit() {
-  if (SpreadsheetApp.getActiveSheet().getSheetName() !== sheetTab) return;
+  if (!ssgsw_current_sheet() || ssgsw_current_row() == 1) return;
 
-  if (ssgsw_current_row() == 1) return;
-
-  const currentRow = ssgsw_current_column();
-  if (["ID", "type", "sales", "category"].includes(currentRow)) return;
+  const currentColumn = ssgsw_current_column();
+  if (["ID", "type", "sales", "category"].includes(currentColumn)) return;
 
   let data = ssgsw_get_edited_data();
-
-  Logger.log(data);
-  ssgsw_sync_data(data);
+  let message = ssgsw_columns(currentColumn, true) + " updated successfully!";
+  if (data[0].ID == "") {
+    message = "Product created successfully!";
+  }
+  ssgsw_sync_data(data, message);
 }
 
 function ssgsw_add_menus() {
@@ -154,18 +158,31 @@ function ssgsw_headers() {
   return header;
 }
 
-function ssgsw_columns() {
+function ssgsw_columns($key = null, $reversed = false) {
   let columns = {
     ID: "ID",
     Type: "type",
     Name: "name",
     Stock: "stock",
-    "Regular Price": "regularPrice",
-    "Sale Price": "salePrice",
-    "Short Description": "excerpt",
+    SKU: "sku",
+    "Regular price": "regularPrice",
+    "Sale price": "salePrice",
+    "Short description": "excerpt",
     Category: "category",
     Sales: "sales",
   };
+
+  if ($key) {
+    if (!$reversed) {
+      return columns[$key];
+    } else {
+      let reverse = {};
+      for (let key in columns) {
+        reverse[columns[key]] = key;
+      }
+      return reverse[$key];
+    }
+  }
 
   return columns;
 }
@@ -203,7 +220,7 @@ function ssgsw_current_row() {
     .getCurrentCell()
     .getA1Notation();
   let row = currentCell.replace(/[^0-9]/g, "");
-
+  Logger.log(row);
   return row;
 }
 
@@ -219,7 +236,6 @@ function ssgsw_current_column() {
     .indexOf(rowNotation);
 
   let column = Object.values(ssgsw_available_columns())[rowNotation];
-
   return column;
 }
 
@@ -304,16 +320,20 @@ function ssgsw_sync_all() {
   ssgsw_sync_data(data);
 }
 
-function ssgsw_sync_data(data) {
-  data = data.filter((row) => {
+function ssgsw_toast(message = null, title = null) {
+  SpreadsheetApp.getActiveSpreadsheet().toast(message, title);
+}
+
+function ssgsw_sync_data(data, message = "Products synced successfully") {
+  let products = data.filter((row) => {
     return row[2] !== "" && row[0] !== "ID";
   });
 
-  if (!data.length) return;
+  if (!products.length) return;
 
   let response = UrlFetchApp.fetch(baseURL + "/wp-json/ssgsw/v1/update", {
     method: "POST",
-    payload: JSON.stringify({ products: data }),
+    payload: JSON.stringify({ products, message }),
     contentType: "application/json",
     muteHttpExceptions: true,
     headers: {
@@ -324,8 +344,10 @@ function ssgsw_sync_data(data) {
   response = JSON.parse(response.getContentText());
   Logger.log(response);
 
-  if (response.message) {
-    SpreadsheetApp.getActiveSpreadsheet().toast(response.message);
+  if (response.success) {
+    ssgsw_toast(message, "Success!");
+  } else if (response.message) {
+    ssgsw_toast(response.message, "Ops error!");
   }
 }
 
@@ -344,7 +366,9 @@ function ssgsw_fetch_from_WordPress() {
 
   response = JSON.parse(response.getContentText());
   Logger.log(response);
-  if (response.message) {
-    SpreadsheetApp.getActiveSpreadsheet().toast(response.message);
+  if (response.success) {
+    ssgsw_toast("Products fetched from WordPress", "Success!");
+  } else if (response.message) {
+    ssgsw_toast(response.message, "Ops!");
   }
 }

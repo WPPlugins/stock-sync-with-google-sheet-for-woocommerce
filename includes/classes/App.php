@@ -43,6 +43,7 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\App")) {
                 'add_products_from_sheet' => false,
                 'freeze_headers' => false,
 
+                'show_sku' => false,
                 'show_short_description' => false,
                 'show_product_category' => false,
                 'show_total_sales' => false,

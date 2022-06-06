@@ -4,7 +4,7 @@
  * Plugin Name: Stock Sync with Google Sheet for WooCommerce
  * Plugin URI: https://wppool.dev/stock-sync-with-google-sheet-for-woocommerce/
  * Description: Sync your WooCommerce product stock with Google Sheets.
- * Version: 2.0.0
+ * Version: 2.0.1
  * Author: WPPOOL
  * Author URI: https://wppool.dev/
  * Text Domain: stock-sync-with-google-sheet-for-woocommerce

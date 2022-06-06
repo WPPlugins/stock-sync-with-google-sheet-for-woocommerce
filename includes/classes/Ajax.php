@@ -146,7 +146,7 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Ajax")) {
 
                 $sheet = new Sheet;
 
-                $sheet_initialized = $sheet->initialize();
+                $sheet_initialized = $sheet->initialize(); 
 
                 if ($sheet_initialized == true) {
                     $this->send_json(true, __("Sheet initialized", SSGSW_TEXT_DOMAIN));

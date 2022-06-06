@@ -166,48 +166,23 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\API")) {
         public function action_sync($request)
         {
             $this->load_model('Product');
+            $params = $request->get_params();
+            $message =  $params['message'] ?? __('Products synced successfully', SSGSW_TEXT_DOMAIN);
 
             try {
                 $product = new Product();
 
-                $product->sync_all();
+                $response = $product->sync_all();
 
                 return $this->response(
-                    true,
-                    __('Stock fetched successfully', SSGSW_TEXT_DOMAIN)
+                    true, 
+                    $message
                 );
             } catch (\Exception $e) {
                 return $this->response(false, $e->getMessage());
             }
         }
 
-        /**
-         * Action format
-         * @param $request
-         * @return array
-         */
-
-        // public function action_format($request)
-        // {
-        //     return $this->response(
-        //         true,
-        //         __('Sheet Formatted Successfully', SSGSW_TEXT_DOMAIN)
-        //     );
-        // }
-
-        /**
-         * Action test
-         * @param $request
-         * @return array 
-         */
-
-        // public function action_test($request)
-        // {
-        //     $params = $request->get_params();
-        //     $options = $this->app->reset_options();
-
-        //     return $this->response(true, $options);
-        // }
 
         /**
          * Update api callback

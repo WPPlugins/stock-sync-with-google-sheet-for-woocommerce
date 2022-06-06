@@ -42,21 +42,16 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Column")) {
                     'update' => true,
                     'type' => 'meta',
                 ],
-                // '_sku' => [
-                //     'label' => __('SKU', SSGSW_TEXT_DOMAIN),
-                //     'update' => true,
-                //     'type' => 'meta',
-                // ],
                 '_regular_price' => [
-                    'label' => __('Regular Price', SSGSW_TEXT_DOMAIN),
+                    'label' => __('Regular price', SSGSW_TEXT_DOMAIN),
                     'update' => true,
                     'type' => 'meta',
                 ],
                 '_sale_price' => [
-                    'label' => __('Sale Price', SSGSW_TEXT_DOMAIN),
+                    'label' => __('Sale price', SSGSW_TEXT_DOMAIN),
                     'update' => true,
                     'type' => 'meta',
-                ],                
+                ],        
 
             ];
 
@@ -74,6 +69,7 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Column")) {
             $show_short_description    = true == (bool) ssgsw_get_option('show_short_description');
             $show_product_category    = true == (bool) ssgsw_get_option('show_product_category');
             $show_total_sales = true == (bool) ssgsw_get_option('show_total_sales');
+            $show_sku = true == (bool) ssgsw_get_option('show_sku');
 
             // return $columns;
 
@@ -87,6 +83,10 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Column")) {
 
             if (!$this->app->is_ultimate_license_activated() || !$show_total_sales) {
                 unset($columns['total_sales']);
+            }
+
+            if (!$this->app->is_ultimate_license_activated() || !$show_sku) {
+                unset($columns['_sku']);
             }
 
             return $columns;

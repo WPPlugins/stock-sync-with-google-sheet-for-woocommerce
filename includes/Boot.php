@@ -9,7 +9,7 @@ defined('ABSPATH') or die('No script kiddies please!');
 /**
  * Optional development mode
  */
-define("SSGSW_DEBUG", false);
+define("SSGSW_DEBUG", true);
 
 /**
  * Required constants for the plugin

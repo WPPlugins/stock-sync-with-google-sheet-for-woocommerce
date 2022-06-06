@@ -4,21 +4,25 @@
 		<div class="content text-center">
 			<button class="ssgs-close close-promo" @click="open = false"></button>
 
-			<div class="special-offer">Special Offer</div>
+			<div class="special-offer"><?php esc_html_e('Special Offer', SSGSW_TEXT_DOMAIN); ?></div>
 
-			<h2 class="title">Unlock all features</h2>
+			<h2 class="title"><?php esc_html_e('Unlock all features', SSGSW_TEXT_DOMAIN); ?></h2>
 
-			<figure class="media">
-				<?php if ($offer['campaign'] == 1) : ?>
-					<img src="<?php echo empty($offer['campaign_image']) ? SSGSW_PUBLIC . '/images/offers.png' : $offer['campaign_image']; ?>" alt="">
-				<?php else : ?>
-					<img src="<?php echo empty($offer['discount_image']) ? SSGSW_PUBLIC . '/images/offers.png' : $offer['discount_image']; ?>" alt="">
-				<?php endif; ?>
+			<figure class="popup">
+				<div class="text">
+					<span class="discount-text">
+					<?php echo esc_html($offer['discount'] ?? 85); ?>
+					</span>
+					<div class="additional-text">
+						<span>%</span>
+						<span><?php esc_html_e('OFF', SSGSW_TEXT_DOMAIN); ?></span>
+					</div>
+				</div>
 			</figure>
 
-			<div id="ssgsw_counter" data-validity="<?php echo $offer['counter_time']; ?>"></div>
+			<div id="ssgsw_counter" data-validity="<?php echo esc_html($offer['counter_time']); ?>"></div>
 
-			<a href="https://go.wppool.dev/dr8d" target="_blank" class="ssgs-btn gradient">Get Ultimate</a>
+			<a href="https://go.wppool.dev/dr8d" target="_blank" class="ssgs-btn gradient"><?php esc_html_e('Get Ultimate', SSGSW_TEXT_DOMAIN); ?></a>
 		</div>
 	</div>
 </div>

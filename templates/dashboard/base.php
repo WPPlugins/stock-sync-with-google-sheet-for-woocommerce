@@ -6,5 +6,4 @@
  
 	<?php ssgsw()->load_template("dashboard/settings"); ?>
 	
-</section>
- 
+</section> 
