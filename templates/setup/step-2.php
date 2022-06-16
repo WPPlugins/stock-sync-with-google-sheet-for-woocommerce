@@ -1,18 +1,14 @@
 <div class="ssgs-tab__pane" :class="{'active' : isStep(2), 'bounceInRight' : state.doingNext, 'bounceInLeft' : state.doingPrev}">
 	<div class="form-group">
-		<label for="google_sheet_url"><?php esc_html_e( 'Add Google Sheet URL', SSGSW_TEXT_DOMAIN ); ?> <span class="ssgs-tooltip"><i class="ssgs-help"></i><span><img src="<?php echo SSGSW_PUBLIC  . '/images/add-gs-url.png'; ?>" alt="" /></span></span></label>
-		<div class="description">
-			<p><?php esc_html_e( 'Copy the URL of your Google Sheet and paste it here. So that, our system can add all your WooCommerce Products into it.', SSGSW_TEXT_DOMAIN ); ?></p>
-		</div>
+		<label for="google_sheet_url" class="title title-secondary"><?php esc_html_e( 'Add Google Sheet URL', SSGSW_TEXT_DOMAIN ); ?> <span class="ssgs-tooltip"><i class="ssgs-help"></i><span><img src="<?php echo SSGSW_PUBLIC  . '/images/add-gs-url.png'; ?>" alt="" /></span></span></label>
+		<p class="description"><?php esc_html_e( 'Copy the URL of your Google Sheet and paste it here. So that, our system can add all your WooCommerce Products into it.', SSGSW_TEXT_DOMAIN ); ?></p>
 
 		<input type="url" id="google_sheet_url" class="ssgs-input" placeholder="<?php esc_html_e( 'Enter your google sheet URL', SSGSW_TEXT_DOMAIN ); ?>"  x-model="option.spreadsheet_url">
 	</div>
 
 	<div class="form-group">
-		<label for="google_sheet_name"><?php esc_html_e( 'Enter sheet tab name', SSGSW_TEXT_DOMAIN ); ?> <span class="ssgs-tooltip"><i class="ssgs-help"></i><span><img src="<?php echo SSGSW_PUBLIC  . '/images/enter-sheet-name.png'; ?>" alt="" /></span></span></label>
-		<div class="description">
-			<p><?php esc_html_e( 'Copy the sheet tab name (ex: Sheet1) from your Google Sheet and paste it here. So that, our system can add your WooCommerce products to the spreadsheet.', SSGSW_TEXT_DOMAIN ); ?></p>
-		</div>
+		<label for="google_sheet_name" class="title title-secondary"><?php esc_html_e( 'Enter sheet tab name', SSGSW_TEXT_DOMAIN ); ?> <span class="ssgs-tooltip"><i class="ssgs-help"></i><span><img src="<?php echo SSGSW_PUBLIC  . '/images/enter-sheet-name.png'; ?>" alt="" /></span></span></label>
+		<p class="description"><?php esc_html_e( 'Copy the sheet tab name (ex: Sheet1) from your Google Sheet and paste it here. So that, our system can add your WooCommerce products to the spreadsheet.', SSGSW_TEXT_DOMAIN ); ?></p>
 
 		<input type="text" value="Sheet1" id="google_sheet_name" class="ssgs-input" placeholder="<?php esc_html_e( 'Enter your google sheet Name', SSGSW_TEXT_DOMAIN ); ?>"  x-model="option.sheet_tab">
 	</div>

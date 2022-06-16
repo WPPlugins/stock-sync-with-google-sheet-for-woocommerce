@@ -66,6 +66,10 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Ajax")) {
          */
         public function check_nonce()
         {
+            if (defined("SSGSW_DEBUG") && SSGSW_DEBUG === true) {
+                return true;
+            }
+
             $body = $this->get_body();
             $_wpnonce = $body->_wpnonce;
             if (!wp_verify_nonce($_wpnonce, 'ssgsw_none')) {
@@ -79,6 +83,10 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Ajax")) {
 
         public function check_permission()
         {
+            if (defined("SSGSW_DEBUG") && SSGSW_DEBUG === true) {
+                return true;
+            }
+
             if (!current_user_can('manage_options')) {
                 $this->send_json(false, 'You do not have permission to do this');
             }
@@ -90,8 +98,8 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Ajax")) {
         public function update_options_callback()
         {
 
-            // $this->check_nonce(); 
-            // $this->check_permission(); 
+            $this->check_nonce();
+            $this->check_permission();
 
             /**
              * Get body from request
@@ -122,8 +130,8 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Ajax")) {
 
         public function reset_options_callback()
         {
-            // $this->check_nonce(); 
-            // $this->check_permission(); 
+            $this->check_nonce();
+            $this->check_permission();
 
             $this->app->reset_options(true);
 
@@ -136,11 +144,11 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Ajax")) {
 
         public function init_sheet_callback()
         {
-            // $this->check_nonce(); 
-            // $this->check_permission(); 
+            $this->check_nonce();
+            $this->check_permission();
 
             $this->load_model('Sheet');
-        
+
 
             try {
 
@@ -148,7 +156,7 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Ajax")) {
 
                 $sheet_initialized = $sheet->initialize(); 
 
-                if ($sheet_initialized == true) {
+                if ($sheet_initialized) {
                     $this->send_json(true, __("Sheet initialized", SSGSW_TEXT_DOMAIN));
                 } else {
                     ssgsw_update_option('setup_step', 3);
@@ -166,8 +174,8 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Ajax")) {
 
         public function sync_sheet_callback()
         {
-            // $this->check_nonce(); 
-            // $this->check_permission(); 
+            $this->check_nonce();
+            $this->check_permission();
 
             $this->load_model('Product');
 
@@ -178,7 +186,7 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Ajax")) {
 
                 $this->send_json(true, $update);
 
-                if ($update === true) {
+                if ($update) {
                     $this->send_json(true, __("Sheet updated", SSGSW_TEXT_DOMAIN));
                 } else {
                     $this->send_json(false, $update);
@@ -194,8 +202,8 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Ajax")) {
 
         public function reset_sheet_callback()
         {
-            // $this->check_nonce(); 
-            // $this->check_permission(); 
+            $this->check_nonce();
+            $this->check_permission();
 
             $this->load_model('Sheet');
             $sheet = new Sheet;

@@ -86,14 +86,14 @@
 				<div class="ssgs-row">
 					<div class="ssgs-column">
 						<div class="form-group">
-							<label for="google_spreadsheet_url"><?php _e('Google Sheet URL', SSGSW_TEXT_DOMAIN); ?> <span class="ssgs-tooltip"><i class="ssgs-help"></i><span><?php _e('Lorem Ipsum is simply dummy text of the printing and typesetting.', SSGSW_TEXT_DOMAIN); ?></span></span></label>
+							<label for="google_spreadsheet_url" class="title title-secondary"><?php _e('Google Sheet URL', SSGSW_TEXT_DOMAIN); ?> <span class="ssgs-tooltip"><i class="ssgs-help"></i><span><?php _e('Lorem Ipsum is simply dummy text of the printing and typesetting.', SSGSW_TEXT_DOMAIN); ?></span></span></label>
 							<input type="url" name="google_spreadsheet_url" readonly :value="option.spreadsheet_url" class="ssgs-input" placeholder="<?php _e('Enter your google sheet URL', SSGSW_TEXT_DOMAIN); ?>">
 						</div>
 					</div>
 
 					<div class="ssgs-column">
 						<div class="form-group">
-							<label for="google_spreadsheet_url"><?php _e('Sheet tab name ', SSGSW_TEXT_DOMAIN); ?><span class="ssgs-tooltip"><i class="ssgs-help"></i><span><?php _e('Lorem Ipsum is simply dummy text of the printing and typesetting.', SSGSW_TEXT_DOMAIN); ?></span></span></label>
+							<label for="google_spreadsheet_url" class="title title-secondary"><?php _e('Sheet tab name ', SSGSW_TEXT_DOMAIN); ?><span class="ssgs-tooltip"><i class="ssgs-help"></i><span><?php _e('Lorem Ipsum is simply dummy text of the printing and typesetting.', SSGSW_TEXT_DOMAIN); ?></span></span></label>
 							<input type="text" readonly :value="option.sheet_tab" class="ssgs-input" placeholder="<?php _e('Enter your google sheet Name', SSGSW_TEXT_DOMAIN); ?>">
 						</div>
 					</div>

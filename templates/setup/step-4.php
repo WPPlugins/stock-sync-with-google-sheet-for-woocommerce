@@ -12,7 +12,7 @@
 			</span>
 		</div>
 
-		<div class="ssgs-row">
+		<div class="ssgs-row align-items-center">
 			<div class="ssgs-column">
 				<div class="content">
 					<ol>
@@ -46,18 +46,16 @@
 			<h3 class="title"><?php esc_html_e( 'Add Trigger', SSGSW_TEXT_DOMAIN ); ?> <span class="ssgs-tooltip"><i class="ssgs-help"></i><span><img src="<?php echo SSGSW_PUBLIC  . '/images/add-trigger.png'; ?>" alt="" /></span></span></h3>
 		</div>
 
-		<div class="ssgs-row">
+		<div class="ssgs-row align-items-center">
 			<div class="ssgs-column">
 				<div class="content">
 					<ol>
-						<li><?php esc_html_e( 'Go to', SSGSW_TEXT_DOMAIN ); ?><span class="ssgs-badge gray"><i class="ssgs-clock"></i> <?php esc_html_e( 'Triggers', SSGSW_TEXT_DOMAIN ); ?></span> <?php esc_html_e( 'menu', SSGSW_TEXT_DOMAIN ); ?><span class="ssgs-tooltip"><i class="ssgs-help"></i><span><img src="<?php echo SSGSW_PUBLIC  . '/images/add-trigger.png'; ?>" alt="" /></span></span></li>
-						<li><?php esc_html_e( 'Click on', SSGSW_TEXT_DOMAIN ); ?> <span class="ssgs-badge round"><?php esc_html_e( '+ Add Trigger', SSGSW_TEXT_DOMAIN ); ?> </span><?php esc_html_e( 'button', SSGSW_TEXT_DOMAIN ); ?><span class="ssgs-tooltip"><i class="ssgs-help"></i><span><img src="<?php echo SSGSW_PUBLIC  . '/images/go-to-trigger-menu.png'; ?>" alt="" /></span></span></li>
+						<li><?php esc_html_e( 'Go to', SSGSW_TEXT_DOMAIN ); ?><span class="ssgs-badge gray"><i class="ssgs-clock"></i> <?php esc_html_e( 'Triggers', SSGSW_TEXT_DOMAIN ); ?></span> <?php esc_html_e( 'menu', SSGSW_TEXT_DOMAIN ); ?> <span class="ssgs-tooltip"><i class="ssgs-help"></i><span><img src="<?php echo SSGSW_PUBLIC  . '/images/add-trigger.png'; ?>" alt="" /></span></span></li>
+						<li><?php esc_html_e( 'Click on', SSGSW_TEXT_DOMAIN ); ?> <span class="ssgs-badge round"><?php esc_html_e( '+ Add Trigger', SSGSW_TEXT_DOMAIN ); ?> </span><?php esc_html_e( 'button', SSGSW_TEXT_DOMAIN ); ?> <span class="ssgs-tooltip"><i class="ssgs-help"></i><span><img src="<?php echo SSGSW_PUBLIC  . '/images/go-to-trigger-menu.png'; ?>" alt="" /></span></span></li>
 						<li><?php esc_html_e( 'Find the', SSGSW_TEXT_DOMAIN ); ?> <span class="ssgs-badge gray"><?php esc_html_e( 'Choose which function to run', SSGSW_TEXT_DOMAIN ); ?></span> <?php esc_html_e( 'dropdown menu, and select', SSGSW_TEXT_DOMAIN ); ?> <span class="ssgs-badge gray"><?php esc_html_e( 'onEdit', SSGSW_TEXT_DOMAIN ); ?></span> <?php esc_html_e( 'option', SSGSW_TEXT_DOMAIN ); ?> <span class="ssgs-tooltip"><i class="ssgs-help"></i><span><img src="<?php echo SSGSW_PUBLIC  . '/images/choose-on-edit.png'; ?>" alt="" /></span></span></li>
 						<li><?php esc_html_e( 'Find the', SSGSW_TEXT_DOMAIN ); ?> <span class="ssgs-badge gray"><?php esc_html_e( 'Select event type', SSGSW_TEXT_DOMAIN ); ?></span> <?php esc_html_e( 'dropdown menu, and select', SSGSW_TEXT_DOMAIN ); ?> <span class="ssgs-badge gray"><?php esc_html_e( 'On edit', SSGSW_TEXT_DOMAIN ); ?></span> <?php esc_html_e( 'option', SSGSW_TEXT_DOMAIN ); ?> <span class="ssgs-tooltip"><i class="ssgs-help"></i><span><img src="<?php echo SSGSW_PUBLIC  . '/images/choose-on-edit-bottom.png'; ?>" alt="" /></span></span></li>
 						<li><?php esc_html_e( 'Click', SSGSW_TEXT_DOMAIN ); ?> <strong><?php esc_html_e( 'Save', SSGSW_TEXT_DOMAIN ); ?></strong> <?php esc_html_e( 'button. If you are doing it for the first time, a popup will appear asking your permission. Make sure popups are not blocked in your browser', SSGSW_TEXT_DOMAIN ); ?> <span class="ssgs-tooltip"><i class="ssgs-help"></i><span><img src="<?php echo SSGSW_PUBLIC  . '/images/save-trigger.png'; ?>" alt="" /></span></span></li>
 					</ol>
-
-					<h5><?php esc_html_e( 'Watch the video if you need', SSGSW_TEXT_DOMAIN ); ?></h5>
 				</div>
 			</div>
 

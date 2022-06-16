@@ -22,7 +22,7 @@
 			</span>
 		</div>
 
-		<div class="ssgs-row">
+		<div class="ssgs-row align-items-center">
 			<div class="ssgs-column">
 				<div class="content">
 					<ol>

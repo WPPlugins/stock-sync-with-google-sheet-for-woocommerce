@@ -130,6 +130,8 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Product")) {
         {
             $rawData = $this->get_raw_data($ids);
 
+            // return $rawData;
+
             if (!$rawData || count($rawData) == 0) {
                 throw new \Exception('No product data found');
                 return false;
@@ -273,13 +275,19 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Product")) {
                 }
 
                 /** Update regular price */
-                if (isset($data->regularPrice)) {
+                if (isset($data->regularPrice) && $data->regularPrice > 0) {
                     $product->set_regular_price($data->regularPrice);
+                } else {
+                    $product->set_regular_price(''); 
                 }
 
                 /** Update sale price */
-                if (isset($data->salePrice)) {
-                    $product->set_sale_price($data->salePrice);
+                if (isset($data->salePrice) && $data->salePrice > 0) {
+                    $product->set_sale_price($data->salePrice);                    
+                } else {
+                    $product->set_sale_price('');
+                    // set sale price of all children variables 
+                    $product->set_price($data->regularPrice);                    
                 }
 
                 /** Update SKU */

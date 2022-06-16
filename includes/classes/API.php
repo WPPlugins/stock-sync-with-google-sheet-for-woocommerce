@@ -174,10 +174,19 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\API")) {
 
                 $response = $product->sync_all();
 
-                return $this->response(
-                    true, 
-                    $message
-                );
+                if($response) {
+                    return $this->response(
+                        true,  
+                        $message
+                    );
+                } else {
+                    return $this->response(
+                        false,
+                        __('Something went wrong', SSGSW_TEXT_DOMAIN)
+                    );                    
+                }
+
+                
             } catch (\Exception $e) {
                 return $this->response(false, $e->getMessage());
             }

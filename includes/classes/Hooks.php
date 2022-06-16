@@ -398,11 +398,13 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Hooks")) {
              */
 
             if ($key === '_regular_price') {
-                return (float) $value;
+                if($value > 0) return (float) $value;
+                return '';
             }
 
             if ($key === '_sale_price') {
-                return (float) $value;
+                if($value > 0) return (float) $value;
+                return '';
             }
 
 

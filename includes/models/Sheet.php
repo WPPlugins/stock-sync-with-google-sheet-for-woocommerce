@@ -99,9 +99,13 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Sheet")) {
         /**
          * Get ranged values from google sheet
          */
-        public function get_values($range = null, $dimension = "ROWS")
+        public function get_values($range = null, $dimension = "ROWS", $sheet_tab = null)
         {
+
             if (!$range) return false;
+
+            if (!$sheet_tab) $sheet_tab = $this->sheet_tab;
+            else $this->sheet_tab = $sheet_tab;
 
             try {
                 $range =  $this->sheet_tab . '!' . $range;
@@ -117,19 +121,19 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Sheet")) {
         /**
          * Get a single value from google sheet 
          */
-        function get_rows($range = null)
+        function get_rows($range = null, $sheet_tab = null)
         {
             if (!$range) return false;
-            return $this->get_values($range, "ROWS");
+            return $this->get_values($range, "ROWS", $sheet_tab);
         }
 
         /**
          * Get a single value from google sheet 
          */
-        function get_columns($range = null)
+        function get_columns($range = null, $sheet_tab = null)
         {
             if (!$range) return false;
-            return $this->get_values($range, "COLUMNS");
+            return $this->get_values($range, "COLUMNS", $sheet_tab);
         }
 
         /**
@@ -139,7 +143,7 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Sheet")) {
         {
 
             if (!$range || !$values) return false;
-
+ 
             try {
 
                 $service = $this->GoogleService();
@@ -162,6 +166,7 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Sheet")) {
 
                 if ($dimension) $body->setMajorDimension($dimension);
 
+                $range = $this->sheet_tab . '!' . $range;
                 $response = $service->spreadsheets_values->update($this->spreadsheet_id, $range, $body, $params);
 
                 return $response;
@@ -176,7 +181,9 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Sheet")) {
 
         public function update_row_values($range = null, $values = null)
         {
-            if (!$range || !$values) return false;
+
+            if (!$range || !$values) return false; 
+ 
             return $this->update_values($range, $values, "ROWS");
         }
 
@@ -207,9 +214,8 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Sheet")) {
                 $sheets = $response->getSheets();
 
                 $sheet = array_filter($sheets, function ($sheet) {
-                    return $sheet->properties->title === $this->sheet_tab;
+                    return $sheet->properties->title == $this->sheet_tab;
                 });
-
 
                 /**
                  * Getting Sheet ID of working sheet
@@ -229,6 +235,7 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Sheet")) {
                  */
 
                 ssgsw_update_option('sheet_id', $sheet->properties->sheetId);
+                // return $sheet->properties->sheetId;
 
 
                 $updated = $this->sync_sheet_headers($this->sheet_tab);
@@ -275,10 +282,8 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Sheet")) {
          * Update sheet headers
          */
 
-        function sync_sheet_headers($sheet_tab = null)
-        {
-            if (!$sheet_tab) $sheet_tab = $this->sheet_tab;
-
+        function sync_sheet_headers()
+        { 
             try {
 
                 $this->load_model('Column');
