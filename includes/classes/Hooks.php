@@ -57,6 +57,7 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Hooks")) {
             add_action('ssgsw_updated_show_sku',  array($this, 'ssgsw_sync_sheet_callback'));
             add_action('ssgsw_updated_show_short_description',  array($this, 'ssgsw_sync_sheet_callback'));
             add_action('ssgsw_updated_show_product_category',  array($this, 'ssgsw_sync_sheet_callback'));
+            add_action('ssgsw_updated_show_attributes',  array($this, 'ssgsw_sync_sheet_callback'));
             add_action('ssgsw_updated_show_total_sales',  array($this, 'ssgsw_sync_sheet_callback'));
 
             // add_action('ssgsw_before_save_option_freeze_headers',  array($this, 'ssgsw_save_option_freeze_headers_callback'));
@@ -90,7 +91,7 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Hooks")) {
 
             /**
              * When product is restored from trash 
-             */ 
+             */
             add_action('untrashed_post', array($this, 'trashed_post_callback'), 10, 1);
 
 
@@ -139,6 +140,8 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Hooks")) {
              */
 
             add_action('woocommerce_order_status_processing', array($this, 'ssgsw_sync_sheet_callback'), 10, 1);
+
+ 
         }
 
         /**
@@ -311,8 +314,8 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Hooks")) {
             if ($hook === 'edit.php' && (!isset($_GET['post_type']) || $_GET['post_type'] !== 'product')) {
                 return;
             }
- 
-            wp_enqueue_style('ssgsw-admin-css', SSGSW_PUBLIC . 'css/admin.min.css'); 
+
+            wp_enqueue_style('ssgsw-admin-css', SSGSW_PUBLIC . 'css/admin.min.css');
             wp_enqueue_script('ssgsw-admin-js', SSGSW_PUBLIC . 'js/admin.min.js', array('jquery'), microtime(), true);
 
             // localize script
@@ -397,16 +400,10 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Hooks")) {
              * Prices
              */
 
-            if ($key === '_regular_price') {
-                if($value > 0) return (float) $value;
+            if ($key === '_regular_price' || $key === '_sale_price' || $key === '_price') {
+                if ($value > 0) return round($value, 2);
                 return '';
             }
-
-            if ($key === '_sale_price') {
-                if($value > 0) return (float) $value;
-                return '';
-            }
-
 
             /**
              * Product Category
@@ -422,6 +419,48 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Hooks")) {
 
             if ($key === 'product_type') {
                 return  $column->get_product_type($value);
+            }
+
+            if ($key === 'post_excerpt') {
+                return $row->_variation_description ?? $value;
+            }
+
+            if ($key === '_product_attributes') {
+
+                if ($value) {
+                    $value = maybe_unserialize($value);
+
+                    $attributes = [];
+
+                    foreach ($value as $attribute) {
+                        if ($attribute['is_taxonomy']) {
+                            $taxonomyValues = wp_get_post_terms($row->ID, $attribute['name'], ['fields' => 'slugs']);
+                            $attributes[] = $attribute['name'] . ': ' . implode(' | ', $taxonomyValues);
+                        } elseif (!empty($attribute['value'])) {
+                            $attributes[] = $attribute['name'] . ': ' . $attribute['value'];
+                        }
+                    }
+
+                    $attributes = array_filter($attributes);
+
+                    return implode(', ', $attributes);
+                }
+
+                $attributes = array_filter((array) $row, function ($key) {
+                    return strpos($key, 'attribute_') !== false;
+                }, ARRAY_FILTER_USE_KEY);
+
+                $attributes = array_map(function ($key, $value) {
+                    if ($value) {
+                        return str_replace('attribute_', '', $key) . ': ' . $value;
+                    } else {
+                        return '';
+                    }
+                }, array_keys($attributes), $attributes);
+
+                $attributes = array_filter($attributes);
+
+                return implode(', ', $attributes);
             }
 
             return (string) $value;

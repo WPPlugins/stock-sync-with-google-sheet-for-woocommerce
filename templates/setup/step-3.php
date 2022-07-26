@@ -38,8 +38,8 @@
 				<div class="ssgs-video-wrapper">
 					<h4 class="title"><?php esc_html_e( 'How to set editor access?', SSGSW_TEXT_DOMAIN ); ?> <span class="ssgs-badge gray"><?php esc_html_e( '1:10', SSGSW_TEXT_DOMAIN ); ?></span></h4>
 
-					<div class="sgss-video play-icon" data-play="https://www.youtube.com/watch?v=4UVABKY4qGI">
-						<img src="<?php echo SSGSW_PUBLIC  . '/images/video.jpg'; ?>" alt="">
+					<div class="sgss-video play-icon" data-play="https://youtu.be/bUL4tJFc7kY">
+					<img src="<?php echo SSGSW_PUBLIC  . '/images/thumbnails/editor-access.png'; ?>" alt="">
 					</div>
 				</div>
 			</div>

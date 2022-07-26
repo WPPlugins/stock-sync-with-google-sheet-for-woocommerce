@@ -180,11 +180,13 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Ajax")) {
             $this->load_model('Product');
 
             $product = new Product;
+            $column = new Column;
 
             try {
                 $update = $product->sync_all();
 
-                $this->send_json(true, $update);
+ 
+                $this->send_json(true, $product->get_all_products());
 
                 if ($update) {
                     $this->send_json(true, __("Sheet updated", SSGSW_TEXT_DOMAIN));

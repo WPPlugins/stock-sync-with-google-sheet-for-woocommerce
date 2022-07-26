@@ -54,11 +54,16 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Product")) {
             $postMetaTable = $wpdb->prefix . 'postmeta';
             $metaFields = $column->get_queryable_metas();
 
+
             if ($metaFields && count($metaFields) > 0) {
                 $query .= ', ';
-                $query .= implode(', ', array_map(function ($field) use ($postMetaTable, $mainTable) {
-                    return "(SELECT {$postMetaTable}.meta_value FROM $postMetaTable WHERE $postMetaTable.post_id = $mainTable.ID AND $postMetaTable.meta_key = '$field') as $field";
-                }, $metaFields));
+
+                $metaQuery = [];
+                foreach ($metaFields as $metaFieldKey => $metaField) {
+                    $metaQuery[] = "(SELECT {$postMetaTable}.meta_value FROM $postMetaTable WHERE $postMetaTable.post_id = $mainTable.ID AND $postMetaTable.meta_key " . ($metaField['compare'] ?? '=') . " '$metaFieldKey') as $metaFieldKey";
+                }
+
+                $query .= implode(', ', $metaQuery);
             }
 
             /**
@@ -140,7 +145,9 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Product")) {
             $this->load_model('Column');
 
             $column = new Column();
-            $keys = $column->get_queryable_column_keys();
+            $keys = $column->get_column_keys();
+
+            // return $keys;
 
             $formattedData = array_map(function ($row) use ($keys) {
                 $formattedRow = array();
@@ -153,8 +160,6 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Product")) {
                 return $formattedRow;
             }, $rawData);
 
-
-            // returns only values 
             $formattedData = array_map(function ($row) {
                 return array_values((array) $row);
             }, $formattedData);
@@ -236,7 +241,6 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Product")) {
 
             $add_products_from_sheet = 1 == apply_filters('ssgsw_add_products_from_sheet', ssgsw_get_option('add_products_from_sheet'));
 
-            //  return $add_products_from_sheet;
 
             foreach ($products as $data) {
 
@@ -264,30 +268,53 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Product")) {
 
                 if (!$product) continue;
 
+                $isVariation = $product->is_type('variation');
+                $isVariable = $product->is_type('variable');
+
+                $variable = $isVariable ? $product : null;
+                $variation = $isVariation ? $product : null;
+
+                if ($isVariation) {
+                    $variation = new \WC_Product_Variation($product->get_id());
+                }
+
+                if ($isVariable) {
+                    $variable =  new \WC_Product_Variable($product->get_id());
+                }
+
                 /** Update name */
                 if (isset($data->name)) {
+                    // $product->set_name($data->name);
+
+                    // set variation name 
                     $product->set_name($data->name);
                 }
 
                 /** Update excerpt */
                 if (isset($data->excerpt)) {
-                    $product->set_short_description($data->excerpt);
+                    if ($isVariation === true) {
+                        $product->set_description($data->excerpt);
+                    } else {
+                        $product->set_short_description($data->excerpt);
+                    }
                 }
 
                 /** Update regular price */
-                if (isset($data->regularPrice) && $data->regularPrice > 0) {
-                    $product->set_regular_price($data->regularPrice);
-                } else {
-                    $product->set_regular_price(''); 
+                if (isset($data->regularPrice)) {
+                    if ($data->regularPrice > 0) {
+                        $product->set_regular_price($data->regularPrice);
+                    } else {
+                        $product->set_regular_price('');
+                    }
                 }
 
                 /** Update sale price */
-                if (isset($data->salePrice) && $data->salePrice > 0) {
-                    $product->set_sale_price($data->salePrice);                    
-                } else {
-                    $product->set_sale_price('');
-                    // set sale price of all children variables 
-                    $product->set_price($data->regularPrice);                    
+                if (isset($data->salePrice)) {
+                    if ($data->salePrice > 0) {
+                        $product->set_sale_price($data->salePrice);
+                    } else {
+                        $product->set_sale_price('');
+                    }
                 }
 
                 /** Update SKU */
@@ -313,6 +340,99 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Product")) {
                     }
                 }
 
+
+                /**
+                 * update attributes  
+                 */
+                // if (isset($data->attributes)) {
+                //     // 					return $data->attributes;
+                //     try {
+
+                //         // format attributes 
+                //         $attributes = explode(',', $data->attributes);
+                //         $attributes = array_map(function ($attribute) {
+                //             $attribute = explode(':', $attribute);
+                //             return [
+                //                 'name' => trim($attribute[0]),
+                //                 'values' => array_map('trim', explode('|', $attribute[1])),
+                //             ];
+                //         }, $attributes);
+
+
+
+                //         $attributes = array_filter($attributes, function ($attribute) {
+                //             return !empty($attribute['values']);
+                //         });
+
+                //         // return $attributes;
+
+
+                //         $currentAttributes = $product->get_attributes();
+                //         $updatedAttributes = [];
+
+
+                //         // update attributes
+                //         foreach ($attributes as $attribute) {
+
+                //             // if(in_array($attribute['name'], ['pa_color', 'pa_size'])) {
+                //             //     continue;
+                //             // }
+
+                //             $taxonomy = get_taxonomy($attribute['name']);
+                //             // return [$taxonomy];
+
+ 
+                //             if ($taxonomy) {
+
+                //                     // this is taxonomy  
+
+
+                //                 $terms = []; 
+                //                 foreach ($attribute['values'] as $value) {
+                                    
+                //                     $term = get_term_by('name', $value, $attribute['name']);
+                //                     //    return $term;
+                //                     if ($term) {
+                //                         $terms[] = $term->term_id;
+                //                     } else {
+                //                         $term = wp_insert_term($value, $attribute['name']);
+                //                         $terms[] = $term->term_id;
+                //                     }
+                //                 }
+
+                //                 // return $terms;
+
+                //                 $attrObject =  new \WC_Product_Attribute();
+                //                 $attrObject->set_name($attribute['name']);
+                //                 $attrObject->set_options($terms);
+                //                 $updatedAttributes[] = $attrObject; 
+
+
+                //             } else {
+
+                //                 $attrObject =  new \WC_Product_Attribute();
+                //                 $attrObject->set_name($attribute['name']);
+                //                 $attrObject->set_options($attribute['values']);
+
+
+
+                //                 $updatedAttributes[] = $attrObject;
+                //             }
+                //         }
+
+                //         // return $updatedAttributes;
+
+                //         // update attributes
+                //         $product->set_attributes($updatedAttributes);
+
+
+
+                //         // $wpdb->query( $sql );
+                //     } catch (\Exception $e) {
+                //         // do nothing
+                //     }
+                // }
+
                 /** Update */
                 $product->save();
             }
@@ -320,6 +440,8 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Product")) {
             add_filter('ssgsw_skip_sync', '__return_false');
 
             $this->sync_all();
+
+            return true;
         }
     }
 }

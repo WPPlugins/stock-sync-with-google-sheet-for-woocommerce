@@ -12,7 +12,7 @@
                     </div>
                     <span class="label-text"><?php _e('Add new products from Google Sheet', SSGSW_TEXT_DOMAIN); ?></span>
                     <span x-show="!isPro" class="ssgs-badge purple ssgsw-promo"><?php _e('Ultimate', SSGSW_TEXT_DOMAIN); ?></span>
-                    <span class="ssgs-badge green"><?php _e('New', SSGSW_TEXT_DOMAIN); ?></span>
+                    
                 </label>
 
                 <div class="description">
@@ -48,7 +48,7 @@
                     </div>
                     <span class="label-text"><?php _e('Show SKU', SSGSW_TEXT_DOMAIN); ?></span>
                     <span x-show="!isPro" class="ssgs-badge purple"><?php _e('Ultimate', SSGSW_TEXT_DOMAIN); ?></span>
-                    <span class="ssgs-badge green"><?php _e('New', SSGSW_TEXT_DOMAIN); ?></span>
+                   
                 </label>
 
                 <div class="description">
@@ -64,11 +64,27 @@
                     </div>
                     <span class="label-text"><?php _e('Show short description', SSGSW_TEXT_DOMAIN); ?></span>
                     <span x-show="!isPro" class="ssgs-badge purple"><?php _e('Ultimate', SSGSW_TEXT_DOMAIN); ?></span>
-                    <span class="ssgs-badge green"><?php _e('New', SSGSW_TEXT_DOMAIN); ?></span>
+                   
                 </label>
 
                 <div class="description">
                     <p><?php _e('Enable this button to show the short description of the product in a column on the Google Sheets', SSGSW_TEXT_DOMAIN); ?></p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label :class="forUltimate">
+                    <div class="ssgs-check">
+                        <input :disabled="!isPro" type="checkbox" name="show_attributes" class="check" x-model="option.show_attributes" :checked="option.show_attributes == 1" @change="save_checkbox_settings('show_attributes')">
+                        <span class="switch"></span>
+                    </div>
+                    <span class="label-text"><?php _e('Show attributes', SSGSW_TEXT_DOMAIN); ?></span>
+                    <span x-show="!isPro" class="ssgs-badge purple"><?php _e('Ultimate', SSGSW_TEXT_DOMAIN); ?></span>
+                    <span class="ssgs-badge green"><?php _e('New', SSGSW_TEXT_DOMAIN); ?></span>
+                </label>
+
+                <div class="description">
+                    <p><?php _e('Enable this button to show the product attributes in a column on the Google Sheets', SSGSW_TEXT_DOMAIN); ?></p>
                 </div>
             </div>
 

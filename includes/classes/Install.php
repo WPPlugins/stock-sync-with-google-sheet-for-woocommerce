@@ -35,6 +35,8 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Install")) {
             register_deactivation_hook(SSGSW_FILE, array(self::$instance, 'deactivate'));
 
             add_action('pre_current_active_plugins', array(self::$instance, 'admin_notices')); 
+
+            self::$instance->app->reset_options(false);
         }
  
         /**
@@ -43,8 +45,7 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Install")) {
         public function activate()
         {
             $this->reset_auto_redirection();
-            $this->initialize_authorization_token();
-            $this->app->reset_options(false);
+            $this->initialize_authorization_token();           
         }
 
         /**

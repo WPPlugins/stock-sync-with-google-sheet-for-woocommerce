@@ -24,34 +24,34 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Column")) {
             $columns = [
                 'ID' => [
                     'label' => __('ID', SSGSW_TEXT_DOMAIN),
-                    'update' => false,
                     'type' => 'field',
                 ],
                 'product_type' => [
-                    'label' => __('Type', SSGSW_TEXT_DOMAIN),
-                    'update' => false,
+                    'label' => __('Type', SSGSW_TEXT_DOMAIN),                   
                     'type' => 'term',
                 ],
                 'post_title' => [
-                    'label' => __('Name', SSGSW_TEXT_DOMAIN),
-                    'update' => true,
+                    'label' => __('Name', SSGSW_TEXT_DOMAIN), 
                     'type' => 'field',
                 ],
                 '_stock' => [
-                    'label' => __('Stock', SSGSW_TEXT_DOMAIN),
-                    'update' => true,
+                    'label' => __('Stock', SSGSW_TEXT_DOMAIN), 
                     'type' => 'meta',
                 ],
+                '_stock_status' => [
+                    'label' => __('Stock Status', SSGSW_TEXT_DOMAIN),
+                    'column' => false,
+                    'type' => 'meta',
+                ],                
                 '_regular_price' => [
                     'label' => __('Regular price', SSGSW_TEXT_DOMAIN),
                     'update' => true,
                     'type' => 'meta',
                 ],
                 '_sale_price' => [
-                    'label' => __('Sale price', SSGSW_TEXT_DOMAIN),
-                    'update' => true,
+                    'label' => __('Sale price', SSGSW_TEXT_DOMAIN), 
                     'type' => 'meta',
-                ],        
+                ],
 
             ];
 
@@ -70,6 +70,7 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Column")) {
             $show_product_category    = true == (bool) ssgsw_get_option('show_product_category');
             $show_total_sales = true == (bool) ssgsw_get_option('show_total_sales');
             $show_sku = true == (bool) ssgsw_get_option('show_sku');
+            $show_attributes = true == (bool) ssgsw_get_option('show_attributes');
 
             // return $columns;
 
@@ -89,6 +90,10 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Column")) {
                 unset($columns['_sku']);
             }
 
+            if (!$this->app->is_ultimate_license_activated() || !$show_attributes) {
+                unset($columns['_product_attributes']);
+            }
+
             return $columns;
         }
 
@@ -99,7 +104,9 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Column")) {
 
         public function get_column_keys()
         {
-            $columns = $this->get_columns();
+            $columns = array_filter($this->get_columns(), function ($column) {
+                return $column['column'] !== false;
+            });
 
             $keys = array_keys($columns);
 
@@ -112,7 +119,9 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Column")) {
 
         public function get_column_names()
         {
-            $columns = $this->get_columns();
+            $columns = array_filter($this->get_columns(), function ($column) {
+                return $column['column'] !== false;
+            });
 
             $values = array_column(array_values($columns), 'label');
 
@@ -125,12 +134,11 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Column")) {
 
         public function get_queryable_columns()
         {
-            $columns = $this->get_columns();  
-            
-            $columns['_stock_status'] = [
-                'label' => __('Stock Status', SSGSW_TEXT_DOMAIN),
-                'type' => 'meta', 
-            ];
+            $columns = $this->get_columns(); 
+
+            $columns = array_filter($columns, function ($column) {
+                return $column['query'] !== false;
+            });
 
             return $columns;
         }
@@ -146,7 +154,7 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Column")) {
             $keys = array_keys($columns);
 
             return $keys;
-        } 
+        }
 
 
         /**
@@ -175,8 +183,9 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Column")) {
             $columns = array_filter($columns, function ($column) {
                 return 'meta' == $column['type'];
             });
+ 
 
-            return array_keys($columns);
+            return apply_filters('ssgsw_queryable_metas', $columns);
         }
 
         /**
@@ -192,28 +201,28 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Column")) {
             });
 
             return array_keys($columns);
-        } 
+        }
 
         /**
          * Init Getter and Setter Hooks
          */
 
-        public function get_stock_status( $stockId = 'instock', $reverse = false )
+        public function get_stock_status($stockId = 'instock', $reverse = false)
         {
-            if(is_numeric($stockId)) return (int) $stockId;
+            if (is_numeric($stockId)) return (int) $stockId;
 
             if ($reverse) {
                 $stockId = strtolower($stockId);
                 return str_replace(' ', '', $stockId);
             }
-            
+
             $stocks = [
                 'instock' => __('In Stock', SSGSW_TEXT_DOMAIN),
                 'outofstock' => __('Out of Stock', SSGSW_TEXT_DOMAIN),
                 'onbackorder' => __('On Backorder', SSGSW_TEXT_DOMAIN),
             ];
 
-            
+
 
             return $stocks[$stockId] ?? $stockId;
         }
@@ -222,10 +231,10 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Column")) {
          * get first term
          */
 
-        public function get_first_term( $categories= 0)
+        public function get_first_term($categories = 0)
         {
             $categories = explode(',', $categories);
-            $firstCategory = explode(':', $categories[0]); 
+            $firstCategory = explode(':', $categories[0]);
 
             return $firstCategory[1] ?? '';
         }
@@ -234,7 +243,7 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Column")) {
          * get product type 
          */
 
-        public function get_product_type( $productType = 'simple' )
+        public function get_product_type($productType = 'simple')
         {
             $productType = $this->get_first_term($productType);
 
@@ -247,6 +256,5 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Column")) {
 
             return array_key_exists($productType, $types) ? $types[$productType] : (empty($productType) ? __('Variation', SSGSW_TEXT_DOMAIN) : $productType);
         }
-
     }
 }

@@ -39,8 +39,8 @@
 						); ?>
 					</h4>
 
-					<div class="sgss-video play-icon" data-play="https://www.youtube.com/watch?v=6I7uqPMBwn8">
-						<img src="<?php echo SSGSW_PUBLIC  . '/images/video.jpg'; ?>" alt="">
+					<div class="sgss-video play-icon" data-play="https://youtu.be/6yZAQQMBq6M">
+						<img src="<?php echo SSGSW_PUBLIC  . '/images/thumbnails/credentials.png'; ?>" alt="">
 					</div>
 				</div>
 			</div>

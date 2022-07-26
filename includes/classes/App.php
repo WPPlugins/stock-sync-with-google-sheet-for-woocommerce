@@ -47,6 +47,7 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\App")) {
                 'show_short_description' => false,
                 'show_product_category' => false,
                 'show_total_sales' => false,
+                'show_attributes' => true,
 
                 'token' => '',
             ];
