@@ -172,11 +172,11 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\API")) {
             try {
                 $product = new Product();
 
-                $response = $product->sync_all();
+                $response = $product->sync_all(); 
 
                 if($response) {
                     return $this->response(
-                        true,  
+                        true, 
                         $message
                     );
                 } else {

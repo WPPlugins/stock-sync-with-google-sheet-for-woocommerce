@@ -60,7 +60,7 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Product")) {
 
                 $metaQuery = [];
                 foreach ($metaFields as $metaFieldKey => $metaField) {
-                    $metaQuery[] = "(SELECT {$postMetaTable}.meta_value FROM $postMetaTable WHERE $postMetaTable.post_id = $mainTable.ID AND $postMetaTable.meta_key " . ($metaField['compare'] ?? '=') . " '$metaFieldKey') as $metaFieldKey";
+                    $metaQuery[] = "(SELECT {$postMetaTable}.meta_value FROM $postMetaTable WHERE $postMetaTable.post_id = $mainTable.ID AND $postMetaTable.meta_key " . ($metaField['compare'] ?? '=') . " '$metaFieldKey' LIMIT 1) as $metaFieldKey";
                 }
 
                 $query .= implode(', ', $metaQuery);
@@ -75,7 +75,7 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Product")) {
             if ($taxonomyFields && count($taxonomyFields) > 0) {
                 $query .= ', ';
                 $query .= implode(', ', array_map(function ($field) use ($mainTable, $wpdb) {
-                    return "(SELECT GROUP_CONCAT(CONCAT_WS(':' , t.term_id, t.name)) FROM $wpdb->term_relationships tr LEFT JOIN $wpdb->term_taxonomy tt ON tr.term_taxonomy_id = tt.term_taxonomy_id LEFT JOIN $wpdb->terms t ON t.term_id = tt.term_id WHERE tr.object_id = $mainTable.ID AND tt.taxonomy = '$field') as $field";
+                    return "(SELECT GROUP_CONCAT(CONCAT_WS(':' , t.term_id, t.name)) FROM $wpdb->term_relationships tr INNER JOIN $wpdb->term_taxonomy tt ON tr.term_taxonomy_id = tt.term_taxonomy_id LEFT JOIN $wpdb->terms t ON t.term_id = tt.term_id WHERE tr.object_id = $mainTable.ID AND tt.taxonomy = '$field' LIMIT 1)  as $field";
                 }, $taxonomyFields));
             }
 
@@ -116,14 +116,15 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Product")) {
              * Set limit 
              */
             $limit = apply_filters('ssgsw_product_limit', 20);
-            if ($limit && $limit > 0) {
-                $query .= " LIMIT $limit";
+            if ($limit) {
+                $query .= " LIMIT " . $limit;
             }
 
+            // 			return $query;
             $query = $wpdb->prepare($query);
 
-            // return $query;
             $results = $wpdb->get_results($query);
+
 
             return $results;
         }
@@ -381,7 +382,7 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Product")) {
                 //             $taxonomy = get_taxonomy($attribute['name']);
                 //             // return [$taxonomy];
 
- 
+
                 //             if ($taxonomy) {
 
                 //                     // this is taxonomy  
@@ -389,7 +390,7 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Product")) {
 
                 //                 $terms = []; 
                 //                 foreach ($attribute['values'] as $value) {
-                                    
+
                 //                     $term = get_term_by('name', $value, $attribute['name']);
                 //                     //    return $term;
                 //                     if ($term) {
