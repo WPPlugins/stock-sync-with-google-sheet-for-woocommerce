@@ -60,7 +60,8 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Product")) {
 
                 $metaQuery = [];
                 foreach ($metaFields as $metaFieldKey => $metaField) {
-                    $metaQuery[] = "(SELECT {$postMetaTable}.meta_value FROM $postMetaTable WHERE $postMetaTable.post_id = $mainTable.ID AND $postMetaTable.meta_key " . ($metaField['compare'] ?? '=') . " '$metaFieldKey' LIMIT 1) as $metaFieldKey";
+                    $metaFieldKeyName = str_replace('-', '_', $metaFieldKey);
+                    $metaQuery[] = "(SELECT {$postMetaTable}.meta_value FROM $postMetaTable WHERE $postMetaTable.post_id = $mainTable.ID AND $postMetaTable.meta_key " . ($metaField['compare'] ?? '=') . " '$metaFieldKey' LIMIT 1) as $metaFieldKeyName";
                 }
 
                 $query .= implode(', ', $metaQuery);

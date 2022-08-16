@@ -4,7 +4,7 @@ Tags: stock management, wocommerce inventory management, stock manager, inventor
 Requires at least: 5.4
 Tested up to: 6.0
 Requires PHP: 5.6
-Stable tag: 2.0.6
+Stable tag: 2.0.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -106,6 +106,9 @@ Nope! No coding knowledge is required for using this plugin.
 For instant support, please reach us through [contact](https://wppool.dev/contact).
 
 == Changelog ==
+
+= 2.0.7 - 16 AUG 2022 = =
+* Improved: Improved performance and fixed minor issues 
 
 = 2.0.6 - 2 AUG 2022 = 
 * Improved: readme file
