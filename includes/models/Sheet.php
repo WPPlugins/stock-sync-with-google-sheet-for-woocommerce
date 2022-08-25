@@ -83,14 +83,19 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Sheet")) {
         protected function GoogleService()
         {
 
-            try {
+
+            try { 
                 $client = new \Google_Client();
                 $client->setApplicationName('Stock Sync With Google Sheet For Woocommerce 2');
                 $client->setScopes(\Google_Service_Sheets::SPREADSHEETS);
                 $client->setAuthConfig($this->credentials);
                 $client->setAccessType('offline');
-                return new \Google_Service_Sheets($client);
+
+                $service = new \Google_Service_Sheets($client);
+
+                return $service;
             } catch (\Throwable $error) {
+
                 return $error;
                 // return false;
             }
@@ -205,14 +210,22 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Sheet")) {
         function initialize()
         {
 
-            $service = $this->GoogleService();
+            $service = $this->GoogleService(); 
 
-            try {
+           
+
+            try { 
+
                 $response = $service->spreadsheets->get($this->spreadsheet_id);
+               
 
                 # get all sheet from the spreadsheet
-                $sheets = $response->getSheets();
-
+                try {
+                    $sheets = $response->getSheets();
+                } catch (\Throwable $error) {
+                    return $error;
+                }
+ 
                 $sheet = array_filter($sheets, function ($sheet) {
                     return $sheet->properties->title == $this->sheet_tab;
                 });
@@ -228,7 +241,7 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Sheet")) {
                     $sheet = $response->replies[0]->addSheet;
                 } else {
                     $sheet = array_values($sheet)[0];
-                }
+                } 
 
                 /**
                  * Save working Sheet ID to database for later use
@@ -244,7 +257,7 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Sheet")) {
                 // return $sheets;
             } catch (\Exception $e) {
                 throw new \Exception(__("Unable to access Google Sheet. Please check required permissions.", SSGSW_TEXT_DOMAIN));
-                return $e;
+                error_log($e->getMessage()); 
             }
         }
 
