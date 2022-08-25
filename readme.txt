@@ -4,7 +4,7 @@ Tags: stock management, woocommerce inventory management, stock manager, invento
 Requires at least: 5.4
 Tested up to: 6.0
 Requires PHP: 5.6
-Stable tag: 2.0.8
+Stable tag: 2.0.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -106,9 +106,12 @@ For instant support, please reach us through [contact](https://wppool.dev/contac
 
 == Changelog ==
 
-= 2.0.8 - 25 AUG 2022 =
+= 2.0.9 - 25 AUG 2022 =
 * Improved: Improved performance and fixed minor issues 
 * Fixed: Class "Google\Auth\Cache\TypedItem" not found
+
+= 2.0.8 - 25 AUG 2022 =
+* Improved: Improved performance and fixed minor issues
 
 = 2.0.7 - 16 AUG 2022 =
 * Improved: Improved performance and fixed minor issues 
