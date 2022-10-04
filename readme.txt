@@ -4,7 +4,7 @@ Tags: stock management, woocommerce inventory management, stock manager, invento
 Requires at least: 5.4
 Tested up to: 6.0
 Requires PHP: 5.6
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,37 +33,37 @@ https://www.youtube.com/watch?v=BKuQQMIf4-o
 
 👉 **Features of Stock Sync for WooCommerce with Google Sheet:** 
 
-**Two-directional auto-sync**: The stock sync plugin automatically syncs product stock and other information (name, SKU, details) in a two-directional way. You update your sheet, and the site dashboard gets auto-updated. Also, if you update details on the site dashboard, your Google Sheet gets an automatic update. WooCommerce Stock management is getting simpler. 💪
+* **Two-directional auto-sync**: The stock sync plugin automatically syncs product stock and other information (name, SKU, details) in a two-directional way. You update your sheet, and the site dashboard gets auto-updated. Also, if you update details on the site dashboard, your Google Sheet gets an automatic update. WooCommerce Stock management is getting simpler. 💪
 
-**Update almost everything**: Easily update all your stock data from the connected Google Sheet; they’ll be updated instantly on your WordPress site dashboard. You can edit product names, details, pricing, on-sale updates, product type, stock status, etc., in one go. Take the WooCommerce bulk edit to the next level with this inventory manager.
+* **Update almost everything**: Easily update all your stock data from the connected Google Sheet; they’ll be updated instantly on your WordPress site dashboard. You can edit product names, details, pricing, on-sale updates, product type, stock status, etc., in one go. Take the WooCommerce bulk edit to the next level with this inventory manager.
 
-**Export products**: Get all your store product details in one place in an organized way with this stock manager. All you need to do is activate and configure the plugin. You will find a gorgeous and organized spreadsheet, pre-formatted for your convenience.
+* **Export products**: Get all your store product details in one place in an organized way with this stock manager. All you need to do is activate and configure the plugin. You will find a gorgeous and organized spreadsheet, pre-formatted for your convenience.
  
-**Variable product**: Get different rows for variable products of your store. Variable products won’t confuse you anymore while making updates. Insert different data on the expertly crafted rows for variable products. Manage every type of variable product (simple, variable, and group) stock in one place. 
+* **Variable product**: Get different rows for variable products of your store. Variable products won’t confuse you anymore while making updates. Insert different data on the expertly crafted rows for variable products. Manage every type of variable product (simple, variable, and group) stock in one place. 
  
-**1-click manual sync from WooCommerce**: Sync your WooCommerce products with a single click of the manual sync button. This button can be super handy for situations where you’ve made some unwanted changes on the spreadsheet.
+* **1-click manual sync from WooCommerce**: Sync your WooCommerce products with a single click of the manual sync button. This button can be super handy for situations where you’ve made some unwanted changes on the spreadsheet.
 
-**Manual sync from Google Sheets**: Once you configure the plugin, you’ll find two new options on the spreadsheet: “Fetch from WooCommerce” and “Sync on WooCommerce.” Although every change on the spreadsheet reflects instantly on WordPress, you can use these buttons when auto-sync does not happen correctly due to server issues.
+* **Manual sync from Google Sheets**: Once you configure the plugin, you’ll find two new options on the spreadsheet: “Fetch from WooCommerce” and “Sync on WooCommerce.” Although every change on the spreadsheet reflects instantly on WordPress, you can use these buttons when auto-sync does not happen correctly due to server issues.
  
-**Product removal restriction**: You cannot remove products from the connected Google Sheet. We added this feature to avoid potential mistakes while working on the spreadsheet. To remove any product from your WooCommerce site, you’ll need to do it manually from the dashboard.
+* **Product removal restriction**: You cannot remove products from the connected Google Sheet. We added this feature to avoid potential mistakes while working on the spreadsheet. To remove any product from your WooCommerce site, you’ll need to do it manually from the dashboard.
  
-**Freeze Google Sheet Header**: Once you activate the plugin and complete the setup wizard, it will automatically format the spreadsheet. This formatting includes freezing the spreadsheet header. You can remove it from *Google Sheets* > *View* > *Freeze* > *No rows*.
+* **Freeze Google Sheet Header**: Once you activate the plugin and complete the setup wizard, it will automatically format the spreadsheet. This formatting includes freezing the spreadsheet header. You can remove it from *Google Sheets* > *View* > *Freeze* > *No rows*.
 
 👁️ [View Demo](https://go.wppool.dev/GttC) | 🚀 [Get The ULTIMATE Version](https://go.wppool.dev/Kr7y) | 👩🏼‍💻 [Get Support](https://wppool.dev/contact/)
 
 💪 **||Get ULTIMATE||** 😎
 
-**Sync unlimited products**: Enjoy amazing features for unlimited products with the ULTIMATE version of the plugin. The free version allows store product sync with Google Sheets for up to 20 products. Get **unlimited product sync** with Google Sheets with the ULTIMATE version of the plugin. Enjoy the flexibility of the unique inventory management system for your WooCommerce store. 🥳
+* **Sync unlimited products**: Enjoy amazing features for unlimited products with the ULTIMATE version of the plugin. The free version allows store product sync with Google Sheets for up to 20 products. Get **unlimited product sync** with Google Sheets with the ULTIMATE version of the plugin. Enjoy the flexibility of the unique inventory management system for your WooCommerce store. 🥳
  
-**Add new products from Google Sheet**: Take stock management to the next level and add new products to your WooCommerce store from the connected spreadsheet. It gets added to your site dashboard automatically, instantly.
+* **Add new products from Google Sheet**: Take stock management to the next level and add new products to your WooCommerce store from the connected spreadsheet. It gets added to your site dashboard automatically, instantly.
  
-**Display and edit short description**: Find useful product info within Google Sheets. This option allows you to view and edit product descriptions from Google Sheet. Like other data, it will auto-sync on WooCommerce. 
+* **Display and edit short description**: Find useful product info within Google Sheets. This option allows you to view and edit product descriptions from Google Sheet. Like other data, it will auto-sync on WooCommerce. 
 
-**Stock Keeping Unit (SKU) sync**: SKU helps keep track of your inventory and is a unique identifier for each product. You can update your WooCommerce product SKU from Google Sheets.
+* **Stock Keeping Unit (SKU) sync**: SKU helps keep track of your inventory and is a unique identifier for each product. You can update your WooCommerce product SKU from Google Sheets.
  
-**Show product category (upcoming)**: Enable this feature to view product categories on the connected spreadsheet.
+* **Show product category (upcoming)**: Enable this feature to view product categories on the connected spreadsheet.
  
-**Show total sales count (upcoming)**: WooCommerce stock management has never been this easy. Take smart decisions from the total sales column within the Google Sheet.
+* **Show total sales count (upcoming)**: WooCommerce stock management has never been this easy. Take smart decisions from the total sales column within the Google Sheet.
 
 ## Privacy Policy
 Stock Sync with Google Sheet for WooCommerce uses [Appsero](https://appsero.com) SDK to collect some telemetry data upon user's confirmation. This helps us to troubleshoot problems faster & make product improvements.
@@ -106,6 +106,9 @@ For instant support, please reach us through [contact](https://wppool.dev/contac
 
 == Changelog ==
 
+= 2.1.1 - 04 OCT 2022 =
+* Improved: Improved performance and fixed minor issues
+
 = 2.1.0 - 05 SEP 2022 =
 * Improved: Improved performance and fixed minor issues
 
@@ -113,8 +116,8 @@ For instant support, please reach us through [contact](https://wppool.dev/contac
 * Improved: Improved performance and fixed minor issues 
 * Fixed: Class "Google\Auth\Cache\TypedItem" not found
 
-= 2.0.8 - 25 AUG 2022 =
-* Improved: Improved performance and fixed minor issues
+= 2.0.8 - 22 AUG 2022 =
+* Improved: Improved performance and fixed minor issues  
 
 = 2.0.7 - 16 AUG 2022 =
 * Improved: Improved performance and fixed minor issues 
