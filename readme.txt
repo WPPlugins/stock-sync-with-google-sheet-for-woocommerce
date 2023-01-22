@@ -2,9 +2,9 @@
 Contributors: wppool, iamjafran, mahfuz01
 Tags: stock management, woocommerce inventory management, stock manager, inventory manager, stock sync, inventory, stock, inventory management system for woocommerce, woocommerce stock management
 Requires at least: 5.4
-Tested up to: 6.0
+Tested up to: 6.1
 Requires PHP: 5.6
-Stable tag: 2.1.1
+Stable tag: 2.1.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +17,7 @@ Ever thought of managing your WooCommerce store stock from a spreadsheet? Visiti
 
 https://www.youtube.com/watch?v=0DWUrcnylA0
 
-👁️ [View Demo](https://go.wppool.dev/GttC) | 🚀 [Get The ULTIMATE Version](https://go.wppool.dev/br4W) | 👩🏼‍💻 [Get Support](https://wppool.dev/contact/)
+👁️ [View Demo](https://go.wppool.dev/GttC) | 🚀 [Get The ULTIMATE Version](https://go.wppool.dev/br4W)
 
 Stock Sync for WooCommerce with Google Sheet is the **most advanced inventory management system** with two-directional sync with Google Sheets. Whether you are running an eCommerce business or own a WooCommerce store, one of the main things you want to ensure is keeping track of your inventory. Managing product stock and other data from a Google Sheet is easier than entering your site dashboard repeatedly for each product.
 
@@ -29,7 +29,7 @@ Our stock manager plugin is two-directionally synchronized. You update the sheet
 
 https://www.youtube.com/watch?v=BKuQQMIf4-o
 
-👁️ [View Demo](https://go.wppool.dev/GttC) | 🚀 [Get The ULTIMATE Version](https://go.wppool.dev/Kr7y) | 👩🏼‍💻 [Get Support](https://wppool.dev/contact/)
+👁️ [View Demo](https://go.wppool.dev/GttC) | 🚀 [Get The ULTIMATE Version](https://go.wppool.dev/Kr7y)
 
 👉 **Features of Stock Sync for WooCommerce with Google Sheet:** 
 
@@ -49,7 +49,7 @@ https://www.youtube.com/watch?v=BKuQQMIf4-o
  
 * **Freeze Google Sheet Header**: Once you activate the plugin and complete the setup wizard, it will automatically format the spreadsheet. This formatting includes freezing the spreadsheet header. You can remove it from *Google Sheets* > *View* > *Freeze* > *No rows*.
 
-👁️ [View Demo](https://go.wppool.dev/GttC) | 🚀 [Get The ULTIMATE Version](https://go.wppool.dev/Kr7y) | 👩🏼‍💻 [Get Support](https://wppool.dev/contact/)
+👁️ [View Demo](https://go.wppool.dev/GttC) | 🚀 [Get The ULTIMATE Version](https://go.wppool.dev/Kr7y)
 
 💪 **||Get ULTIMATE||** 😎
 
@@ -58,6 +58,8 @@ https://www.youtube.com/watch?v=BKuQQMIf4-o
 * **Add new products from Google Sheet**: Take stock management to the next level and add new products to your WooCommerce store from the connected spreadsheet. It gets added to your site dashboard automatically, instantly.
  
 * **Display and edit short description**: Find useful product info within Google Sheets. This option allows you to view and edit product descriptions from Google Sheet. Like other data, it will auto-sync on WooCommerce. 
+
+* **Display total sales count**: WooCommerce stock management has never been this easy. Take smart decisions from the total sales column within the Google Sheet.
 
 * **Stock Keeping Unit (SKU) sync**: SKU helps keep track of your inventory and is a unique identifier for each product. You can update your WooCommerce product SKU from Google Sheets.
  
@@ -101,10 +103,20 @@ Newly added products are supposed to Sync with Google Sheet automatically. Unles
 = Do I need to know any programming language for using this plugin?
 Nope! No coding knowledge is required for using this plugin.
 
-= Whom do I contact for any kind of support? 
-For instant support, please reach us through [contact](https://wppool.dev/contact).
-
 == Changelog ==
+
+= 2.1.4 - 15 DEC 2022 = 
+* Improved: Improved performance and fixed minor issues 
+
+= 2.1.3 - 15 DEC 2022 =
+* Fixed: Fixed total sales count
+* Fixed: Fixed syncing products on activating/deactivating license
+* Fixed: Added redirection on activating ultimate plugin 
+* Improved: Fixed some minor UX issues
+* Improved: Improved performance and fixed minor issues 
+
+= 2.1.2 - 03 NOV 2022 =
+* Improved: Improved performance and fixed minor issues 
 
 = 2.1.1 - 04 OCT 2022 =
 * Improved: Improved performance and fixed minor issues

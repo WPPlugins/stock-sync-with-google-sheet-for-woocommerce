@@ -474,12 +474,9 @@ class Insights
 	public function sync_fluent_contact()
 	{
 
-		if (!class_exists('\WPPOOL\Product')) return false;
+		if (!class_exists('\WPPOOL\Plugin')) return false;
 
 		$data = $this->get_tracking_data();
-
-		$product = new \WPPOOL\Product('stock-sync-with-google-sheet-for-woocommerce');
-		if (!$product) return false;
 
 		$fluent_data = [
 			'first_name' => $data['first_name'],
@@ -487,8 +484,11 @@ class Insights
 			'email'      => $data['admin_email'],
 		];
 
+		$product = new \WPPOOL\Plugin('stock-sync-with-google-sheet-for-woocommerce', $fluent_data);
+		if (!$product) return false; 
+		
 		# Sync to live CRM
-		$sync = $product->subscribe_free($fluent_data);		 
+		$sync = $product->subscribe();		 
 	}
 
 	/**

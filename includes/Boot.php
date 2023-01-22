@@ -42,9 +42,11 @@ if (file_exists(SSGSW_INCLUDES . 'helper/Functions.php')) {
 if (file_exists(SSGSW_INCLUDES . 'helper/Utilities.php')) {
     require_once SSGSW_INCLUDES . 'helper/Utilities.php';
 }
-if (file_exists(SSGSW_INCLUDES . 'helper/wppool.product.php')) {
-    require_once SSGSW_INCLUDES . 'helper/wppool.product.php';
+
+if (file_exists(SSGSW_INCLUDES . 'WPPOOL/Plugin.php')) {
+    require_once SSGSW_INCLUDES . 'WPPOOL/Plugin.php';
 }
+
 if (file_exists(SSGSW_INCLUDES . 'appsero/Client.php')) {
     require_once SSGSW_INCLUDES . 'appsero/Client.php';
 }

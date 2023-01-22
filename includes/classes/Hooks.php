@@ -320,9 +320,7 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Hooks")) {
 
             // localize script
 
-            wp_localize_script('ssgsw-admin-js', 'ssgsw_script', $this->app->localized_script());
-
-            add_action('admin_footer', [$this, 'load_ssgsw_global_template']);
+            wp_localize_script('ssgsw-admin-js', 'ssgsw_script', $this->app->localized_script()); 
         }
 
         /**
@@ -494,20 +492,7 @@ if (!class_exists("\StockSyncWithGoogleSheetForWooCommerce\Hooks")) {
             $this->load_model('Product');
             $product = new Product;
             $product->sync_all();
-        }
-
-        /**
-         * Load SSGSW Global Templates at Footer
-         */
-        function load_ssgsw_global_template()
-        {
-            $wppool_product = new \WPPool\Product('stock-sync-with-google-sheet-for-woocommerce');
-            $offer = $wppool_product->offer();
-            $this->load_template('promo', [
-                'offer' => $offer
-            ]);
-        }
-
+        } 
 
         /**
          * Init appsero client
