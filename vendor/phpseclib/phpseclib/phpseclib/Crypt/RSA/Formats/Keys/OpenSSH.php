@@ -28,112 +28,109 @@ use phpseclib3\Math\BigInteger;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class OpenSSH extends Progenitor
-{
-    /**
-     * Supported Key Types
-     *
-     * @var array
-     */
-    protected static $types = ['ssh-rsa'];
+abstract class OpenSSH extends Progenitor {
 
-    /**
-     * Break a public or private key down into its constituent components
-     *
-     * @access public
-     * @param string $key
-     * @param string $password optional
-     * @return array
-     */
-    public static function load($key, $password = '')
-    {
-        static $one;
-        if (!isset($one)) {
-            $one = new BigInteger(1);
-        }
+	/**
+	 * Supported Key Types
+	 *
+	 * @var array
+	 */
+	protected static $types = [ 'ssh-rsa' ];
 
-        $parsed = parent::load($key, $password);
+	/**
+	 * Break a public or private key down into its constituent components
+	 *
+	 * @access public
+	 * @param string $key
+	 * @param string $password optional
+	 * @return array
+	 */
+	public static function load( $key, $password = '' ) {
+		static $one;
+		if ( ! isset($one) ) {
+			$one = new BigInteger(1);
+		}
 
-        if (isset($parsed['paddedKey'])) {
-            list($type) = Strings::unpackSSH2('s', $parsed['paddedKey']);
-            if ($type != $parsed['type']) {
-                throw new \RuntimeException("The public and private keys are not of the same type ($type vs $parsed[type])");
-            }
+		$parsed = parent::load($key, $password);
 
-            $primes = $coefficients = [];
+		if ( isset($parsed['paddedKey']) ) {
+			list($type) = Strings::unpackSSH2('s', $parsed['paddedKey']);
+			if ( $type != $parsed['type'] ) {
+				throw new \RuntimeException("The public and private keys are not of the same type ($type vs $parsed[type])");
+			}
 
-            list(
-                $modulus,
-                $publicExponent,
-                $privateExponent,
-                $coefficients[2],
-                $primes[1],
-                $primes[2],
-                $comment,
-            ) = Strings::unpackSSH2('i6s', $parsed['paddedKey']);
+			$primes = $coefficients = [];
 
-            $temp = $primes[1]->subtract($one);
-            $exponents = [1 => $publicExponent->modInverse($temp)];
-            $temp = $primes[2]->subtract($one);
-            $exponents[] = $publicExponent->modInverse($temp);
+			list(
+				$modulus,
+				$publicExponent,
+				$privateExponent,
+				$coefficients[2],
+				$primes[1],
+				$primes[2],
+				$comment,
+			) = Strings::unpackSSH2('i6s', $parsed['paddedKey']);
 
-            $isPublicKey = false;
+			$temp = $primes[1]->subtract($one);
+			$exponents = [ 1 => $publicExponent->modInverse($temp) ];
+			$temp = $primes[2]->subtract($one);
+			$exponents[] = $publicExponent->modInverse($temp);
 
-            return compact('publicExponent', 'modulus', 'privateExponent', 'primes', 'coefficients', 'exponents', 'comment', 'isPublicKey');
-        }
+			$isPublicKey = false;
 
-        list($publicExponent, $modulus) = Strings::unpackSSH2('ii', $parsed['publicKey']);
+			return compact('publicExponent', 'modulus', 'privateExponent', 'primes', 'coefficients', 'exponents', 'comment', 'isPublicKey');
+		}
 
-        return [
-            'isPublicKey' => true,
-            'modulus' => $modulus,
-            'publicExponent' => $publicExponent,
-            'comment' => $parsed['comment']
-        ];
-    }
+		list($publicExponent, $modulus) = Strings::unpackSSH2('ii', $parsed['publicKey']);
 
-    /**
-     * Convert a public key to the appropriate format
-     *
-     * @access public
-     * @param \phpseclib3\Math\BigInteger $n
-     * @param \phpseclib3\Math\BigInteger $e
-     * @param array $options optional
-     * @return string
-     */
-    public static function savePublicKey(BigInteger $n, BigInteger $e, array $options = [])
-    {
-        $RSAPublicKey = Strings::packSSH2('sii', 'ssh-rsa', $e, $n);
+		return [
+			'isPublicKey' => true,
+			'modulus' => $modulus,
+			'publicExponent' => $publicExponent,
+			'comment' => $parsed['comment'],
+		];
+	}
 
-        if (isset($options['binary']) ? $options['binary'] : self::$binary) {
-            return $RSAPublicKey;
-        }
+	/**
+	 * Convert a public key to the appropriate format
+	 *
+	 * @access public
+	 * @param \phpseclib3\Math\BigInteger $n
+	 * @param \phpseclib3\Math\BigInteger $e
+	 * @param array                       $options optional
+	 * @return string
+	 */
+	public static function savePublicKey( BigInteger $n, BigInteger $e, array $options = [] ) {
+		$RSAPublicKey = Strings::packSSH2('sii', 'ssh-rsa', $e, $n);
 
-        $comment = isset($options['comment']) ? $options['comment'] : self::$comment;
-        $RSAPublicKey = 'ssh-rsa ' . base64_encode($RSAPublicKey) . ' ' . $comment;
+		if ( isset($options['binary']) ? $options['binary'] : self::$binary ) {
+			return $RSAPublicKey;
+		}
 
-        return $RSAPublicKey;
-    }
+		$comment = isset($options['comment']) ? $options['comment'] : self::$comment;
+		$RSAPublicKey = 'ssh-rsa ' . base64_encode($RSAPublicKey) . ' ' . $comment;
 
-    /**
-     * Convert a private key to the appropriate format.
-     *
-     * @access public
-     * @param \phpseclib3\Math\BigInteger $n
-     * @param \phpseclib3\Math\BigInteger $e
-     * @param \phpseclib3\Math\BigInteger $d
-     * @param array $primes
-     * @param array $exponents
-     * @param array $coefficients
-     * @param string $password optional
-     * @param array $options optional
-     * @return string
-     */
-    public static function savePrivateKey(BigInteger $n, BigInteger $e, BigInteger $d, array $primes, array $exponents, array $coefficients, $password = '', array $options = [])
-    {
-        $publicKey = self::savePublicKey($n, $e, ['binary' => true]);
-        $privateKey = Strings::packSSH2('si6', 'ssh-rsa', $n, $e, $d, $coefficients[2], $primes[1], $primes[2]);
+		return $RSAPublicKey;
+	}
 
-        return self::wrapPrivateKey($publicKey, $privateKey, $password, $options);
-    }
+	/**
+	 * Convert a private key to the appropriate format.
+	 *
+	 * @access public
+	 * @param \phpseclib3\Math\BigInteger $n
+	 * @param \phpseclib3\Math\BigInteger $e
+	 * @param \phpseclib3\Math\BigInteger $d
+	 * @param array                       $primes
+	 * @param array                       $exponents
+	 * @param array                       $coefficients
+	 * @param string                      $password optional
+	 * @param array                       $options optional
+	 * @return string
+	 */
+	public static function savePrivateKey( BigInteger $n, BigInteger $e, BigInteger $d, array $primes, array $exponents, array $coefficients, $password = '', array $options = [] ) {
+		$publicKey = self::savePublicKey($n, $e, [ 'binary' => true ]);
+		$privateKey = Strings::packSSH2('si6', 'ssh-rsa', $n, $e, $d, $coefficients[2], $primes[1], $primes[2]);
+
+		return self::wrapPrivateKey($publicKey, $privateKey, $password, $options);
+	}
 }

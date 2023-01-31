@@ -24,7 +24,7 @@ use phpseclib3\File\ASN1;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class NumericUserIdentifier
-{
-    const MAP = ['type' => ASN1::TYPE_NUMERIC_STRING];
+abstract class NumericUserIdentifier {
+
+	const MAP = [ 'type' => ASN1::TYPE_NUMERIC_STRING ];
 }

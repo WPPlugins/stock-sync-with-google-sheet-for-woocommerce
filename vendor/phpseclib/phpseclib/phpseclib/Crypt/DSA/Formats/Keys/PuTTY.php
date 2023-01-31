@@ -31,88 +31,85 @@ use phpseclib3\Math\BigInteger;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class PuTTY extends Progenitor
-{
-    /**
-     * Public Handler
-     *
-     * @var string
-     * @access private
-     */
-    const PUBLIC_HANDLER = 'phpseclib3\Crypt\DSA\Formats\Keys\OpenSSH';
+abstract class PuTTY extends Progenitor {
 
-    /**
-     * Algorithm Identifier
-     *
-     * @var array
-     * @access private
-     */
-    protected static $types = ['ssh-dss'];
+	/**
+	 * Public Handler
+	 *
+	 * @var string
+	 * @access private
+	 */
+	const PUBLIC_HANDLER = 'phpseclib3\Crypt\DSA\Formats\Keys\OpenSSH';
 
-    /**
-     * Break a public or private key down into its constituent components
-     *
-     * @access public
-     * @param string $key
-     * @param string $password optional
-     * @return array
-     */
-    public static function load($key, $password = '')
-    {
-        $components = parent::load($key, $password);
-        if (!isset($components['private'])) {
-            return $components;
-        }
-        extract($components);
-        unset($components['public'], $components['private']);
+	/**
+	 * Algorithm Identifier
+	 *
+	 * @var array
+	 * @access private
+	 */
+	protected static $types = [ 'ssh-dss' ];
 
-        list($p, $q, $g, $y) = Strings::unpackSSH2('iiii', $public);
-        list($x) = Strings::unpackSSH2('i', $private);
+	/**
+	 * Break a public or private key down into its constituent components
+	 *
+	 * @access public
+	 * @param string $key
+	 * @param string $password optional
+	 * @return array
+	 */
+	public static function load( $key, $password = '' ) {
+		$components = parent::load($key, $password);
+		if ( ! isset($components['private']) ) {
+			return $components;
+		}
+		extract($components);
+		unset($components['public'], $components['private']);
 
-        return compact('p', 'q', 'g', 'y', 'x', 'comment');
-    }
+		list($p, $q, $g, $y) = Strings::unpackSSH2('iiii', $public);
+		list($x) = Strings::unpackSSH2('i', $private);
 
-    /**
-     * Convert a private key to the appropriate format.
-     *
-     * @access public
-     * @param \phpseclib3\Math\BigInteger $p
-     * @param \phpseclib3\Math\BigInteger $q
-     * @param \phpseclib3\Math\BigInteger $g
-     * @param \phpseclib3\Math\BigInteger $y
-     * @param \phpseclib3\Math\BigInteger $x
-     * @param string $password optional
-     * @param array $options optional
-     * @return string
-     */
-    public static function savePrivateKey(BigInteger $p, BigInteger $q, BigInteger $g, BigInteger $y, BigInteger $x, $password = false, array $options = [])
-    {
-        if ($q->getLength() != 160) {
-            throw new \InvalidArgumentException('SSH only supports keys with an N (length of Group Order q) of 160');
-        }
+		return compact('p', 'q', 'g', 'y', 'x', 'comment');
+	}
 
-        $public = Strings::packSSH2('iiii', $p, $q, $g, $y);
-        $private = Strings::packSSH2('i', $x);
+	/**
+	 * Convert a private key to the appropriate format.
+	 *
+	 * @access public
+	 * @param \phpseclib3\Math\BigInteger $p
+	 * @param \phpseclib3\Math\BigInteger $q
+	 * @param \phpseclib3\Math\BigInteger $g
+	 * @param \phpseclib3\Math\BigInteger $y
+	 * @param \phpseclib3\Math\BigInteger $x
+	 * @param string                      $password optional
+	 * @param array                       $options optional
+	 * @return string
+	 */
+	public static function savePrivateKey( BigInteger $p, BigInteger $q, BigInteger $g, BigInteger $y, BigInteger $x, $password = false, array $options = [] ) {
+		if ( $q->getLength() != 160 ) {
+			throw new \InvalidArgumentException('SSH only supports keys with an N (length of Group Order q) of 160');
+		}
 
-        return self::wrapPrivateKey($public, $private, 'ssh-dsa', $password, $options);
-    }
+		$public = Strings::packSSH2('iiii', $p, $q, $g, $y);
+		$private = Strings::packSSH2('i', $x);
 
-    /**
-     * Convert a public key to the appropriate format
-     *
-     * @access public
-     * @param \phpseclib3\Math\BigInteger $p
-     * @param \phpseclib3\Math\BigInteger $q
-     * @param \phpseclib3\Math\BigInteger $g
-     * @param \phpseclib3\Math\BigInteger $y
-     * @return string
-     */
-    public static function savePublicKey(BigInteger $p, BigInteger $q, BigInteger $g, BigInteger $y)
-    {
-        if ($q->getLength() != 160) {
-            throw new \InvalidArgumentException('SSH only supports keys with an N (length of Group Order q) of 160');
-        }
+		return self::wrapPrivateKey($public, $private, 'ssh-dsa', $password, $options);
+	}
 
-        return self::wrapPublicKey(Strings::packSSH2('iiii', $p, $q, $g, $y), 'ssh-dsa');
-    }
+	/**
+	 * Convert a public key to the appropriate format
+	 *
+	 * @access public
+	 * @param \phpseclib3\Math\BigInteger $p
+	 * @param \phpseclib3\Math\BigInteger $q
+	 * @param \phpseclib3\Math\BigInteger $g
+	 * @param \phpseclib3\Math\BigInteger $y
+	 * @return string
+	 */
+	public static function savePublicKey( BigInteger $p, BigInteger $q, BigInteger $g, BigInteger $y ) {
+		if ( $q->getLength() != 160 ) {
+			throw new \InvalidArgumentException('SSH only supports keys with an N (length of Group Order q) of 160');
+		}
+
+		return self::wrapPublicKey(Strings::packSSH2('iiii', $p, $q, $g, $y), 'ssh-dsa');
+	}
 }

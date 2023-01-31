@@ -53,257 +53,248 @@ use phpseclib3\Crypt\Common\StreamCipher;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-class RC4 extends StreamCipher
-{
-    /**
-     * @access private
-     * @see \phpseclib3\Crypt\RC4::_crypt()
-     */
-    const ENCRYPT = 0;
+class RC4 extends StreamCipher {
 
-    /**
-     * @access private
-     * @see \phpseclib3\Crypt\RC4::_crypt()
-     */
-    const DECRYPT = 1;
+	/**
+	 * @access private
+	 * @see \phpseclib3\Crypt\RC4::_crypt()
+	 */
+	const ENCRYPT = 0;
 
-    /**
-     * Key Length (in bytes)
-     *
-     * @see \phpseclib3\Crypt\RC4::setKeyLength()
-     * @var int
-     * @access private
-     */
-    protected $key_length = 128; // = 1024 bits
+	/**
+	 * @access private
+	 * @see \phpseclib3\Crypt\RC4::_crypt()
+	 */
+	const DECRYPT = 1;
 
-    /**
-     * The mcrypt specific name of the cipher
-     *
-     * @see \phpseclib3\Crypt\Common\SymmetricKey::cipher_name_mcrypt
-     * @var string
-     * @access private
-     */
-    protected $cipher_name_mcrypt = 'arcfour';
+	/**
+	 * Key Length (in bytes)
+	 *
+	 * @see \phpseclib3\Crypt\RC4::setKeyLength()
+	 * @var int
+	 * @access private
+	 */
+	protected $key_length = 128; // = 1024 bits
 
-    /**
-     * The Key
-     *
-     * @see self::setKey()
-     * @var string
-     * @access private
-     */
-    protected $key;
+	/**
+	 * The mcrypt specific name of the cipher
+	 *
+	 * @see \phpseclib3\Crypt\Common\SymmetricKey::cipher_name_mcrypt
+	 * @var string
+	 * @access private
+	 */
+	protected $cipher_name_mcrypt = 'arcfour';
 
-    /**
-     * The Key Stream for decryption and encryption
-     *
-     * @see self::setKey()
-     * @var array
-     * @access private
-     */
-    private $stream;
+	/**
+	 * The Key
+	 *
+	 * @see self::setKey()
+	 * @var string
+	 * @access private
+	 */
+	protected $key;
 
-    /**
-     * Test for engine validity
-     *
-     * This is mainly just a wrapper to set things up for \phpseclib3\Crypt\Common\SymmetricKey::isValidEngine()
-     *
-     * @see \phpseclib3\Crypt\Common\SymmetricKey::__construct()
-     * @param int $engine
-     * @access protected
-     * @return bool
-     */
-    protected function isValidEngineHelper($engine)
-    {
-        if ($engine == self::ENGINE_OPENSSL) {
-            if ($this->continuousBuffer) {
-                return false;
-            }
-            if (version_compare(PHP_VERSION, '5.3.7') >= 0) {
-                $this->cipher_name_openssl = 'rc4-40';
-            } else {
-                switch (strlen($this->key)) {
-                    case 5:
-                        $this->cipher_name_openssl = 'rc4-40';
-                        break;
-                    case 8:
-                        $this->cipher_name_openssl = 'rc4-64';
-                        break;
-                    case 16:
-                        $this->cipher_name_openssl = 'rc4';
-                        break;
-                    default:
-                        return false;
-                }
-            }
-        }
+	/**
+	 * The Key Stream for decryption and encryption
+	 *
+	 * @see self::setKey()
+	 * @var array
+	 * @access private
+	 */
+	private $stream;
 
-        return parent::isValidEngineHelper($engine);
-    }
+	/**
+	 * Test for engine validity
+	 *
+	 * This is mainly just a wrapper to set things up for \phpseclib3\Crypt\Common\SymmetricKey::isValidEngine()
+	 *
+	 * @see \phpseclib3\Crypt\Common\SymmetricKey::__construct()
+	 * @param int $engine
+	 * @access protected
+	 * @return bool
+	 */
+	protected function isValidEngineHelper( $engine ) {
+		if ( $engine == self::ENGINE_OPENSSL ) {
+			if ( $this->continuousBuffer ) {
+				return false;
+			}
+			if ( version_compare(PHP_VERSION, '5.3.7') >= 0 ) {
+				$this->cipher_name_openssl = 'rc4-40';
+			} else {
+				switch ( strlen($this->key) ) {
+					case 5:
+						$this->cipher_name_openssl = 'rc4-40';
+						break;
+					case 8:
+						$this->cipher_name_openssl = 'rc4-64';
+						break;
+					case 16:
+						$this->cipher_name_openssl = 'rc4';
+						break;
+					default:
+						return false;
+				}
+			}
+		}
 
-    /**
-     * Sets the key length
-     *
-     * Keys can be between 1 and 256 bytes long.
-     *
-     * @access public
-     * @param int $length
-     * @throws \LengthException if the key length is invalid
-     */
-    public function setKeyLength($length)
-    {
-        if ($length < 8 || $length > 2048) {
-            throw new \LengthException('Key size of ' . $length . ' bits is not supported by this algorithm. Only keys between 1 and 256 bytes are supported');
-        }
+		return parent::isValidEngineHelper($engine);
+	}
 
-        $this->key_length = $length >> 3;
+	/**
+	 * Sets the key length
+	 *
+	 * Keys can be between 1 and 256 bytes long.
+	 *
+	 * @access public
+	 * @param int $length
+	 * @throws \LengthException if the key length is invalid
+	 */
+	public function setKeyLength( $length ) {
+		if ( $length < 8 || $length > 2048 ) {
+			throw new \LengthException('Key size of ' . $length . ' bits is not supported by this algorithm. Only keys between 1 and 256 bytes are supported');
+		}
 
-        parent::setKeyLength($length);
-    }
+		$this->key_length = $length >> 3;
 
-    /**
-     * Sets the key length
-     *
-     * Keys can be between 1 and 256 bytes long.
-     *
-     * @access public
-     * @param string $key
-     */
-    public function setKey($key)
-    {
-        $length = strlen($key);
-        if ($length < 1 || $length > 256) {
-            throw new \LengthException('Key size of ' . $length . ' bytes is not supported by RC4. Keys must be between 1 and 256 bytes long');
-        }
+		parent::setKeyLength($length);
+	}
 
-        parent::setKey($key);
-    }
+	/**
+	 * Sets the key length
+	 *
+	 * Keys can be between 1 and 256 bytes long.
+	 *
+	 * @access public
+	 * @param string $key
+	 */
+	public function setKey( $key ) {
+		$length = strlen($key);
+		if ( $length < 1 || $length > 256 ) {
+			throw new \LengthException('Key size of ' . $length . ' bytes is not supported by RC4. Keys must be between 1 and 256 bytes long');
+		}
 
-    /**
-     * Encrypts a message.
-     *
-     * @see \phpseclib3\Crypt\Common\SymmetricKey::decrypt()
-     * @see self::crypt()
-     * @access public
-     * @param string $plaintext
-     * @return string $ciphertext
-     */
-    public function encrypt($plaintext)
-    {
-        if ($this->engine != self::ENGINE_INTERNAL) {
-            return parent::encrypt($plaintext);
-        }
-        return $this->crypt($plaintext, self::ENCRYPT);
-    }
+		parent::setKey($key);
+	}
 
-    /**
-     * Decrypts a message.
-     *
-     * $this->decrypt($this->encrypt($plaintext)) == $this->encrypt($this->encrypt($plaintext)).
-     * At least if the continuous buffer is disabled.
-     *
-     * @see \phpseclib3\Crypt\Common\SymmetricKey::encrypt()
-     * @see self::crypt()
-     * @access public
-     * @param string $ciphertext
-     * @return string $plaintext
-     */
-    public function decrypt($ciphertext)
-    {
-        if ($this->engine != self::ENGINE_INTERNAL) {
-            return parent::decrypt($ciphertext);
-        }
-        return $this->crypt($ciphertext, self::DECRYPT);
-    }
+	/**
+	 * Encrypts a message.
+	 *
+	 * @see \phpseclib3\Crypt\Common\SymmetricKey::decrypt()
+	 * @see self::crypt()
+	 * @access public
+	 * @param string $plaintext
+	 * @return string $ciphertext
+	 */
+	public function encrypt( $plaintext ) {
+		if ( $this->engine != self::ENGINE_INTERNAL ) {
+			return parent::encrypt($plaintext);
+		}
+		return $this->crypt($plaintext, self::ENCRYPT);
+	}
 
-    /**
-     * Encrypts a block
-     *
-     * @access private
-     * @param string $in
-     */
-    protected function encryptBlock($in)
-    {
-        // RC4 does not utilize this method
-    }
+	/**
+	 * Decrypts a message.
+	 *
+	 * $this->decrypt($this->encrypt($plaintext)) == $this->encrypt($this->encrypt($plaintext)).
+	 * At least if the continuous buffer is disabled.
+	 *
+	 * @see \phpseclib3\Crypt\Common\SymmetricKey::encrypt()
+	 * @see self::crypt()
+	 * @access public
+	 * @param string $ciphertext
+	 * @return string $plaintext
+	 */
+	public function decrypt( $ciphertext ) {
+		if ( $this->engine != self::ENGINE_INTERNAL ) {
+			return parent::decrypt($ciphertext);
+		}
+		return $this->crypt($ciphertext, self::DECRYPT);
+	}
 
-    /**
-     * Decrypts a block
-     *
-     * @access private
-     * @param string $in
-     */
-    protected function decryptBlock($in)
-    {
-        // RC4 does not utilize this method
-    }
+	/**
+	 * Encrypts a block
+	 *
+	 * @access private
+	 * @param string $in
+	 */
+	protected function encryptBlock( $in ) {
+		// RC4 does not utilize this method
+	}
 
-    /**
-     * Setup the key (expansion)
-     *
-     * @see \phpseclib3\Crypt\Common\SymmetricKey::_setupKey()
-     * @access private
-     */
-    protected function setupKey()
-    {
-        $key = $this->key;
-        $keyLength = strlen($key);
-        $keyStream = range(0, 255);
-        $j = 0;
-        for ($i = 0; $i < 256; $i++) {
-            $j = ($j + $keyStream[$i] + ord($key[$i % $keyLength])) & 255;
-            $temp = $keyStream[$i];
-            $keyStream[$i] = $keyStream[$j];
-            $keyStream[$j] = $temp;
-        }
+	/**
+	 * Decrypts a block
+	 *
+	 * @access private
+	 * @param string $in
+	 */
+	protected function decryptBlock( $in ) {
+		// RC4 does not utilize this method
+	}
 
-        $this->stream = [];
-        $this->stream[self::DECRYPT] = $this->stream[self::ENCRYPT] = [
-            0, // index $i
-            0, // index $j
-            $keyStream
-        ];
-    }
+	/**
+	 * Setup the key (expansion)
+	 *
+	 * @see \phpseclib3\Crypt\Common\SymmetricKey::_setupKey()
+	 * @access private
+	 */
+	protected function setupKey() {
+		$key = $this->key;
+		$keyLength = strlen($key);
+		$keyStream = range(0, 255);
+		$j = 0;
+		for ( $i = 0; $i < 256; $i++ ) {
+			$j = ( $j + $keyStream[ $i ] + ord($key[ $i % $keyLength ]) ) & 255;
+			$temp = $keyStream[ $i ];
+			$keyStream[ $i ] = $keyStream[ $j ];
+			$keyStream[ $j ] = $temp;
+		}
 
-    /**
-     * Encrypts or decrypts a message.
-     *
-     * @see self::encrypt()
-     * @see self::decrypt()
-     * @access private
-     * @param string $text
-     * @param int $mode
-     * @return string $text
-     */
-    private function crypt($text, $mode)
-    {
-        if ($this->changed) {
-            $this->setup();
-        }
+		$this->stream = [];
+		$this->stream[ self::DECRYPT ] = $this->stream[ self::ENCRYPT ] = [
+			0, // index $i
+			0, // index $j
+			$keyStream,
+		];
+	}
 
-        $stream = &$this->stream[$mode];
-        if ($this->continuousBuffer) {
-            $i = &$stream[0];
-            $j = &$stream[1];
-            $keyStream = &$stream[2];
-        } else {
-            $i = $stream[0];
-            $j = $stream[1];
-            $keyStream = $stream[2];
-        }
+	/**
+	 * Encrypts or decrypts a message.
+	 *
+	 * @see self::encrypt()
+	 * @see self::decrypt()
+	 * @access private
+	 * @param string $text
+	 * @param int    $mode
+	 * @return string $text
+	 */
+	private function crypt( $text, $mode ) {
+		if ( $this->changed ) {
+			$this->setup();
+		}
 
-        $len = strlen($text);
-        for ($k = 0; $k < $len; ++$k) {
-            $i = ($i + 1) & 255;
-            $ksi = $keyStream[$i];
-            $j = ($j + $ksi) & 255;
-            $ksj = $keyStream[$j];
+		$stream = &$this->stream[ $mode ];
+		if ( $this->continuousBuffer ) {
+			$i = &$stream[0];
+			$j = &$stream[1];
+			$keyStream = &$stream[2];
+		} else {
+			$i = $stream[0];
+			$j = $stream[1];
+			$keyStream = $stream[2];
+		}
 
-            $keyStream[$i] = $ksj;
-            $keyStream[$j] = $ksi;
-            $text[$k] = $text[$k] ^ chr($keyStream[($ksj + $ksi) & 255]);
-        }
+		$len = strlen($text);
+		for ( $k = 0; $k < $len; ++$k ) {
+			$i = ( $i + 1 ) & 255;
+			$ksi = $keyStream[ $i ];
+			$j = ( $j + $ksi ) & 255;
+			$ksj = $keyStream[ $j ];
 
-        return $text;
-    }
+			$keyStream[ $i ] = $ksj;
+			$keyStream[ $j ] = $ksi;
+			$text[ $k ] = $text[ $k ] ^ chr($keyStream[ ( $ksj + $ksi ) & 255 ]);
+		}
+
+		return $text;
+	}
 }

@@ -24,21 +24,20 @@ use phpseclib3\Math\BigInteger\Engines\GMP;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class DefaultEngine extends GMP
-{
-    /**
-     * Performs modular exponentiation.
-     *
-     * @param GMP $x
-     * @param GMP $e
-     * @param GMP $n
-     * @return GMP
-     */
-    protected static function powModHelper(GMP $x, GMP $e, GMP $n)
-    {
-        $temp = new GMP();
-        $temp->value = gmp_powm($x->value, $e->value, $n->value);
+abstract class DefaultEngine extends GMP {
 
-        return $x->normalize($temp);
-    }
+	/**
+	 * Performs modular exponentiation.
+	 *
+	 * @param GMP $x
+	 * @param GMP $e
+	 * @param GMP $n
+	 * @return GMP
+	 */
+	protected static function powModHelper( GMP $x, GMP $e, GMP $n ) {
+		$temp = new GMP();
+		$temp->value = gmp_powm($x->value, $e->value, $n->value);
+
+		return $x->normalize($temp);
+	}
 }

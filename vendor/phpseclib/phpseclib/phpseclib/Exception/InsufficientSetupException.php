@@ -21,6 +21,6 @@ namespace phpseclib3\Exception;
  * @package InsufficientSetupException
  * @author  Jim Wigginton <terrafrost@php.net>
  */
-class InsufficientSetupException extends \RuntimeException
-{
+class InsufficientSetupException extends \RuntimeException {
+
 }

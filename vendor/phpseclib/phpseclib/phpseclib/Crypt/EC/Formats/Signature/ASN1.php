@@ -29,40 +29,38 @@ use phpseclib3\Math\BigInteger;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class ASN1
-{
-    /**
-     * Loads a signature
-     *
-     * @access public
-     * @param string $sig
-     * @return array
-     */
-    public static function load($sig)
-    {
-        if (!is_string($sig)) {
-            return false;
-        }
+abstract class ASN1 {
 
-        $decoded = Encoder::decodeBER($sig);
-        if (empty($decoded)) {
-            return false;
-        }
-        $components = Encoder::asn1map($decoded[0], EcdsaSigValue::MAP);
+	/**
+	 * Loads a signature
+	 *
+	 * @access public
+	 * @param string $sig
+	 * @return array
+	 */
+	public static function load( $sig ) {
+		if ( ! is_string($sig) ) {
+			return false;
+		}
 
-        return $components;
-    }
+		$decoded = Encoder::decodeBER($sig);
+		if ( empty($decoded) ) {
+			return false;
+		}
+		$components = Encoder::asn1map($decoded[0], EcdsaSigValue::MAP);
 
-    /**
-     * Returns a signature in the appropriate format
-     *
-     * @access public
-     * @param \phpseclib3\Math\BigInteger $r
-     * @param \phpseclib3\Math\BigInteger $s
-     * @return string
-     */
-    public static function save(BigInteger $r, BigInteger $s)
-    {
-        return Encoder::encodeDER(compact('r', 's'), EcdsaSigValue::MAP);
-    }
+		return $components;
+	}
+
+	/**
+	 * Returns a signature in the appropriate format
+	 *
+	 * @access public
+	 * @param \phpseclib3\Math\BigInteger $r
+	 * @param \phpseclib3\Math\BigInteger $s
+	 * @return string
+	 */
+	public static function save( BigInteger $r, BigInteger $s ) {
+		return Encoder::encodeDER(compact('r', 's'), EcdsaSigValue::MAP);
+	}
 }

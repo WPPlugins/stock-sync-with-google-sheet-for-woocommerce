@@ -21,6 +21,6 @@ namespace phpseclib3\Exception;
  * @package UnsupportedAlgorithmException
  * @author  Jim Wigginton <terrafrost@php.net>
  */
-class UnsupportedAlgorithmException extends \RuntimeException
-{
+class UnsupportedAlgorithmException extends \RuntimeException {
+
 }

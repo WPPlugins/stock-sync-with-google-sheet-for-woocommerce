@@ -24,13 +24,13 @@ use phpseclib3\File\ASN1;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class PrivateDomainName
-{
-    const MAP = [
-        'type' => ASN1::TYPE_CHOICE,
-        'children' => [
-            'numeric' => ['type' => ASN1::TYPE_NUMERIC_STRING],
-            'printable' => ['type' => ASN1::TYPE_PRINTABLE_STRING]
-        ]
-    ];
+abstract class PrivateDomainName {
+
+	const MAP = [
+		'type' => ASN1::TYPE_CHOICE,
+		'children' => [
+			'numeric' => [ 'type' => ASN1::TYPE_NUMERIC_STRING ],
+			'printable' => [ 'type' => ASN1::TYPE_PRINTABLE_STRING ],
+		],
+	];
 }

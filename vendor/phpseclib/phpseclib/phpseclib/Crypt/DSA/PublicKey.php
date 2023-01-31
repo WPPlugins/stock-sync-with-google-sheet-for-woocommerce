@@ -24,68 +24,66 @@ use phpseclib3\Crypt\DSA\Formats\Signature\ASN1 as ASN1Signature;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-class PublicKey extends DSA implements Common\PublicKey
-{
-    use Common\Traits\Fingerprint;
+class PublicKey extends DSA implements Common\PublicKey {
 
-    /**
-     * Verify a signature
-     *
-     * @see self::verify()
-     * @access public
-     * @param string $message
-     * @param string $signature
-     * @return mixed
-     */
-    public function verify($message, $signature)
-    {
-        $format = $this->sigFormat;
+	use Common\Traits\Fingerprint;
 
-        $params = $format::load($signature);
-        if ($params === false || count($params) != 2) {
-            return false;
-        }
-        extract($params);
+	/**
+	 * Verify a signature
+	 *
+	 * @see self::verify()
+	 * @access public
+	 * @param string $message
+	 * @param string $signature
+	 * @return mixed
+	 */
+	public function verify( $message, $signature ) {
+		$format = $this->sigFormat;
 
-        if (self::$engines['OpenSSL'] && in_array($this->hash->getHash(), openssl_get_md_methods())) {
-            $sig = $format != 'ASN1' ? ASN1Signature::save($r, $s) : $signature;
+		$params = $format::load($signature);
+		if ( $params === false || count($params) != 2 ) {
+			return false;
+		}
+		extract($params);
 
-            $result = openssl_verify($message, $sig, $this->toString('PKCS8'), $this->hash->getHash());
+		if ( self::$engines['OpenSSL'] && in_array($this->hash->getHash(), openssl_get_md_methods()) ) {
+			$sig = $format != 'ASN1' ? ASN1Signature::save($r, $s) : $signature;
 
-            if ($result != -1) {
-                return (bool) $result;
-            }
-        }
+			$result = openssl_verify($message, $sig, $this->toString('PKCS8'), $this->hash->getHash());
 
-        $q_1 = $this->q->subtract(self::$one);
-        if (!$r->between(self::$one, $q_1) || !$s->between(self::$one, $q_1)) {
-            return false;
-        }
+			if ( $result != -1 ) {
+				return (bool) $result;
+			}
+		}
 
-        $w = $s->modInverse($this->q);
-        $h = $this->hash->hash($message);
-        $h = $this->bits2int($h);
-        list(, $u1) = $h->multiply($w)->divide($this->q);
-        list(, $u2) = $r->multiply($w)->divide($this->q);
-        $v1 = $this->g->powMod($u1, $this->p);
-        $v2 = $this->y->powMod($u2, $this->p);
-        list(, $v) = $v1->multiply($v2)->divide($this->p);
-        list(, $v) = $v->divide($this->q);
+		$q_1 = $this->q->subtract(self::$one);
+		if ( ! $r->between(self::$one, $q_1) || ! $s->between(self::$one, $q_1) ) {
+			return false;
+		}
 
-        return $v->equals($r);
-    }
+		$w = $s->modInverse($this->q);
+		$h = $this->hash->hash($message);
+		$h = $this->bits2int($h);
+		list(, $u1) = $h->multiply($w)->divide($this->q);
+		list(, $u2) = $r->multiply($w)->divide($this->q);
+		$v1 = $this->g->powMod($u1, $this->p);
+		$v2 = $this->y->powMod($u2, $this->p);
+		list(, $v) = $v1->multiply($v2)->divide($this->p);
+		list(, $v) = $v->divide($this->q);
 
-    /**
-     * Returns the public key
-     *
-     * @param string $type
-     * @param array $options optional
-     * @return string
-     */
-    public function toString($type, array $options = [])
-    {
-        $type = self::validatePlugin('Keys', $type, 'savePublicKey');
+		return $v->equals($r);
+	}
 
-        return $type::savePublicKey($this->p, $this->q, $this->g, $this->y, $options);
-    }
+	/**
+	 * Returns the public key
+	 *
+	 * @param string $type
+	 * @param array  $options optional
+	 * @return string
+	 */
+	public function toString( $type, array $options = [] ) {
+		$type = self::validatePlugin('Keys', $type, 'savePublicKey');
+
+		return $type::savePublicKey($this->p, $this->q, $this->g, $this->y, $options);
+	}
 }

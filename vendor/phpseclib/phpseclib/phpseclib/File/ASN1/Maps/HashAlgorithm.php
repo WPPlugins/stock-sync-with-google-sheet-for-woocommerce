@@ -24,7 +24,7 @@ use phpseclib3\File\ASN1;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class HashAlgorithm
-{
-    const MAP = AlgorithmIdentifier::MAP;
+abstract class HashAlgorithm {
+
+	const MAP = AlgorithmIdentifier::MAP;
 }

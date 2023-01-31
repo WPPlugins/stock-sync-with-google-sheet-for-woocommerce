@@ -1,33 +1,34 @@
 <?php
-
 /**
- * Plugin Name: Stock Sync with Google Sheet for WooCommerce
- * Plugin URI: https://wppool.dev/stock-sync-with-google-sheet-for-woocommerce/
- * Description: Sync your WooCommerce product stock with Google Sheets.
- * Version: 2.1.2
- * Author: WPPOOL
- * Author URI: https://wppool.dev/
- * Text Domain: stock-sync-with-google-sheet-for-woocommerce
- * Domain Path: /languages
- * WC requires at least: 3.0.0
- * WC tested up to: 3.6.0
- * License: GPLv2 or later
- * License URI: http://www.gnu.org/licenses/gpl-2.0.html
+ * Plugin Name:             Stock Sync with Google Sheet for WooCommerce
+ * Plugin URI:              https://wppool.dev/stock-sync-with-google-sheet-for-woocommerce/
+ * Description:             Sync your WooCommerce product stock with Google Sheets.
+ * Version:                 3.0.0
+ * Author:                  WPPOOL
+ * Author URI:              https://wppool.dev/
+ * Text Domain:             stock-sync-with-google-sheet-for-woocommerce
+ * Domain Path:             /languages
+ * WC requires at least:    3.0.0
+ * WC tested up to:         3.6.0
+ * License:                 GPLv2 or later
+ * License URI:             http://www.gnu.org/licenses/gpl-2.0.html
+ *
+ * @package StockSyncWithGoogleSheetForWooCommerce
+ * @since 1.0.0
  */
 
-defined('ABSPATH') or die('No script kiddies please!');
+// Exit if accessed directly.
+defined('ABSPATH') || exit;
 
-/**
- * Base File for the plugin
- */
+// Base file.
 define('SSGSW_FILE', __FILE__);
 
 /**
  * Loading base file
  * If you are a developer, please don't change this file location
  */
-if (file_exists(dirname(__FILE__) . '/includes/Boot.php')) {
-    require_once dirname(__FILE__) . '/includes/Boot.php';
+if ( file_exists(dirname(__FILE__) . '/includes/boot.php') ) {
+	require_once dirname(__FILE__) . '/includes/boot.php';
 }
 
 /**

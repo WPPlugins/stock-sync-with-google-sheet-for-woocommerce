@@ -35,74 +35,71 @@ use phpseclib3\Math\BigInteger;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class MontgomeryPrivate
-{
-    /**
-     * Is invisible flag
-     *
-     * @access private
-     */
-    const IS_INVISIBLE = true;
+abstract class MontgomeryPrivate {
 
-    /**
-     * Break a public or private key down into its constituent components
-     *
-     * @access public
-     * @param string $key
-     * @param string $password optional
-     * @return array
-     */
-    public static function load($key, $password = '')
-    {
-        switch (strlen($key)) {
-            case 32:
-                $curve = new Curve25519();
-                break;
-            case 56:
-                $curve = new Curve448();
-                break;
-            default:
-                throw new \LengthException('The only supported lengths are 32 and 56');
-        }
+	/**
+	 * Is invisible flag
+	 *
+	 * @access private
+	 */
+	const IS_INVISIBLE = true;
 
-        $components = ['curve' => $curve];
-        $components['dA'] = new BigInteger($key, 256);
-        $curve->rangeCheck($components['dA']);
-        // note that EC::getEncodedCoordinates does some additional "magic" (it does strrev on the result)
-        $components['QA'] = $components['curve']->multiplyPoint($components['curve']->getBasePoint(), $components['dA']);
+	/**
+	 * Break a public or private key down into its constituent components
+	 *
+	 * @access public
+	 * @param string $key
+	 * @param string $password optional
+	 * @return array
+	 */
+	public static function load( $key, $password = '' ) {
+		switch ( strlen($key) ) {
+			case 32:
+				$curve = new Curve25519();
+				break;
+			case 56:
+				$curve = new Curve448();
+				break;
+			default:
+				throw new \LengthException('The only supported lengths are 32 and 56');
+		}
 
-        return $components;
-    }
+		$components = [ 'curve' => $curve ];
+		$components['dA'] = new BigInteger($key, 256);
+		$curve->rangeCheck($components['dA']);
+		// note that EC::getEncodedCoordinates does some additional "magic" (it does strrev on the result)
+		$components['QA'] = $components['curve']->multiplyPoint($components['curve']->getBasePoint(), $components['dA']);
 
-    /**
-     * Convert an EC public key to the appropriate format
-     *
-     * @access public
-     * @param \phpseclib3\Crypt\EC\BaseCurves\Montgomery $curve
-     * @param \phpseclib3\Math\Common\FiniteField\Integer[] $publicKey
-     * @return string
-     */
-    public static function savePublicKey(MontgomeryCurve $curve, array $publicKey)
-    {
-        return strrev($publicKey[0]->toBytes());
-    }
+		return $components;
+	}
 
-    /**
-     * Convert a private key to the appropriate format.
-     *
-     * @access public
-     * @param \phpseclib3\Math\BigInteger $privateKey
-     * @param \phpseclib3\Crypt\EC\BaseCurves\Montgomery $curve
-     * @param \phpseclib3\Math\Common\FiniteField\Integer[] $publicKey
-     * @param string $password optional
-     * @return string
-     */
-    public static function savePrivateKey(BigInteger $privateKey, MontgomeryCurve $curve, array $publicKey, $password = '')
-    {
-        if (!empty($password) && is_string($password)) {
-            throw new UnsupportedFormatException('MontgomeryPrivate private keys do not support encryption');
-        }
+	/**
+	 * Convert an EC public key to the appropriate format
+	 *
+	 * @access public
+	 * @param \phpseclib3\Crypt\EC\BaseCurves\Montgomery    $curve
+	 * @param \phpseclib3\Math\Common\FiniteField\Integer[] $publicKey
+	 * @return string
+	 */
+	public static function savePublicKey( MontgomeryCurve $curve, array $publicKey ) {
+		return strrev($publicKey[0]->toBytes());
+	}
 
-        return $privateKey->toBytes();
-    }
+	/**
+	 * Convert a private key to the appropriate format.
+	 *
+	 * @access public
+	 * @param \phpseclib3\Math\BigInteger                   $privateKey
+	 * @param \phpseclib3\Crypt\EC\BaseCurves\Montgomery    $curve
+	 * @param \phpseclib3\Math\Common\FiniteField\Integer[] $publicKey
+	 * @param string                                        $password optional
+	 * @return string
+	 */
+	public static function savePrivateKey( BigInteger $privateKey, MontgomeryCurve $curve, array $publicKey, $password = '' ) {
+		if ( ! empty($password) && is_string($password) ) {
+			throw new UnsupportedFormatException('MontgomeryPrivate private keys do not support encryption');
+		}
+
+		return $privateKey->toBytes();
+	}
 }

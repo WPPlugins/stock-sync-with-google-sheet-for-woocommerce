@@ -1,4 +1,5 @@
-# StockSyncWithGoogleSheetForWooCommerce\Appsero - Client
+# AppSero Client Extended
+### Version 1.2.3
 
 - [Installation](#installation)
 - [Insights](#insights)
@@ -7,29 +8,29 @@
 
 ## Installation
 
-You can install AppSero Client in two ways, via composer and manually.
+You can install AppSero Client Extended in two ways, via composer and manually.
 
-### 1. Composer Installation
+<!-- ### 1. Composer Installation
 
 Add dependency in your project (theme/plugin):
 
 ```
-composer require appsero/client
+composer require appsero/client-extended
 ```
 
 Now add `autoload.php` in your file if you haven't done already.
 
 ```php
 require __DIR__ . '/vendor/autoload.php';
-```
+``` -->
 
 ### 2. Manual Installation
 
 Clone the repository in your project.
 
-```
+```bash
 cd /path/to/your/project/folder
-git clone https://github.com/AppSero/client.git appsero
+git clone https://github.com/WPPOOL/appsero-client-extended.git appsero
 ```
 
 Now include the dependencies in your plugin/theme.
@@ -42,10 +43,10 @@ require __DIR__ . '/appsero/src/Client.php';
 
 AppSero can be used in both themes and plugins.
 
-The `StockSyncWithGoogleSheetForWooCommerce\Appsero\Client` class has *three* parameters:
+The `Appsero\Client` class has *three* parameters:
 
 ```php
-$client = new StockSyncWithGoogleSheetForWooCommerce\Appsero\Client( $hash, $name, $file );
+$client = new Appsero\Client( $hash, $name, $file );
 ```
 
 - **hash** (*string*, *required*) - The unique identifier for a plugin or theme.
@@ -56,7 +57,7 @@ $client = new StockSyncWithGoogleSheetForWooCommerce\Appsero\Client( $hash, $nam
 
 Please refer to the **installation** step before start using the class.
 
-You can obtain the **hash** for your plugin for the [StockSyncWithGoogleSheetForWooCommerce\Appsero Dashboard](https://dashboard.appsero.com). The 3rd parameter **must** have to be the main file of the plugin.
+You can obtain the **hash** for your plugin for the [Appsero Dashboard](https://dashboard.appsero.com). The 3rd parameter **must** have to be the main file of the plugin.
 
 ```php
 /**
@@ -66,11 +67,11 @@ You can obtain the **hash** for your plugin for the [StockSyncWithGoogleSheetFor
  */
 function appsero_init_tracker_appsero_test() {
 
-    if ( ! class_exists( 'StockSyncWithGoogleSheetForWooCommerce\Appsero\Client' ) ) {
+    if ( ! class_exists( 'Appsero\Client' ) ) {
         require_once __DIR__ . '/appsero/src/Client.php';
     }
 
-    $client = new StockSyncWithGoogleSheetForWooCommerce\Appsero\Client( 'a4a8da5b-b419-4656-98e9-4a42e9044891', 'Akismet', __FILE__ );
+    $client = new Appsero\Client( 'a4a8da5b-b419-4656-98e9-4a42e9044891', 'Akismet', __FILE__ );
 
     // Active insights
     $client->insights()->init();
@@ -99,7 +100,7 @@ Make sure you call this function directly, never use any action hook to call thi
 ## More Usage
 
 ```php
-$client = new StockSyncWithGoogleSheetForWooCommerce\Appsero\Client( 'a4a8da5b-b419-4656-98e9-4a42e9044892', 'Twenty Twelve', __FILE__ );
+$client = new Appsero\Client( 'a4a8da5b-b419-4656-98e9-4a42e9044892', 'Twenty Twelve', __FILE__ );
 ```
 
 #### 1. Hiding the notice
@@ -122,7 +123,7 @@ $client->insights()
 
 #### 3. Adding extra data
 
-You can add extra metadata from your theme or plugin. In that case, the **keys** has to be whitelisted from the StockSyncWithGoogleSheetForWooCommerce\Appsero dashboard.
+You can add extra metadata from your theme or plugin. In that case, the **keys** has to be whitelisted from the Appsero dashboard.
 `add_extra` method also support callback as parameter, If you need database call then callback is best for you.
 
 ```php
@@ -159,6 +160,25 @@ You may set your own textdomain to translate text.
 $client->set_textdomain( 'your-project-textdomain' );
 ```
 
+
+
+
+#### 5. Get Plugin Data
+If you want to get the most used plugins with your plugin or theme, send the active plugins' data to Appsero.
+```php
+$client->insights()
+       ->add_plugin_data()
+       ->init();
+```
+---
+
+#### 6. Set Notice Message
+Change opt-in message text
+```php
+$client->insights()
+       ->notice("Your custom notice text")
+       ->init();
+```
 ---
 
 ### Check License Validity
@@ -167,7 +187,7 @@ Check your plugin/theme is using with valid license or not, First create a globa
 If you are using it outside of same function make sure you global the variable before using the condition.
 
 ```php
-$client = new StockSyncWithGoogleSheetForWooCommerce\Appsero\Client( 'a4a8da5b-b419-4656-98e9-4a42e9044892', 'Twenty Twelve', __FILE__ );
+$client = new Appsero\Client( 'a4a8da5b-b419-4656-98e9-4a42e9044892', 'Twenty Twelve', __FILE__ );
 
 $args = array(
     'type'        => 'submenu',
@@ -190,6 +210,9 @@ Or check by pricing plan title
 if ( $twenty_twelve_license->is_valid_by( 'title', 'Business' ) ) {
     // Your special code here
 }
+
+// Set custom options key for storing the license info
+$twenty_twelve_license->set_option_key( 'my_plugin_license' );
 ```
 
 ### Use your own license form
@@ -213,7 +236,7 @@ if ( ! $twenty_twelve_license->error ) {
 
 ### Set Custom Deactivation Reasons
 
-First set your deactivation reasons in StockSyncWithGoogleSheetForWooCommerce\Appsero dashboard then map them in your plugin/theme using filter hook.
+First set your deactivation reasons in Appsero dashboard then map them in your plugin/theme using filter hook.
 
 - **id** is the deactivation slug
 - **text** is the deactivation title
@@ -239,6 +262,81 @@ add_filter( 'appsero_custom_deactivation_reasons', function () {
 } );
 ```
 
+<br>
+<br>
+
+# Extended Features
+
+### Inherited Action Hooks
+
+Tracking Permission Allowed
+
+```php
+// Fires after tracking permission allowed (optin)
+function sample_tracker_optin(array $data){
+    // use data, as it's now permitted to send anywhere
+    // Like FLuentCRM
+}
+add_action('PLUGIN_OR_THEME_SLUG_tracker_optin', 'sample_tracker_optin', 10);
+```
+
+Tracking Permission Denied
+```php
+// Fires after tracking permission denied (optout)
+function sample_tracker_optout(){
+    // Don't ask for further permission, respect user's decision 
+}
+add_action('PLUGIN_OR_THEME_SLUG_tracker_optout', 'sample_tracker_optout', 10);
+```
+
+After license activated
+```php
+// Fires after license is activated successfully
+function sample_license_activated(array $response){
+    // use response
+    // response has license information
+    // Like FLuentCRM
+}
+add_action('PLUGIN_OR_THEME_SLUG_license_activated', 'sample_license_activated', 10);
+```
+
+
+After license deactivated
+```php
+// Fires after license deactivated successfully
+function sample_license_deactivated(array $response){
+    // use response
+    // response has license information
+}
+add_action('PLUGIN_OR_THEME_SLUG_license_deactivated', 'sample_license_deactivated', 10);
+```
+
+
+
+After license refreshed
+```php
+// Fires after license refreshed successfully
+function sample_license_refreshed(){
+    // license just refreshed
+}
+add_action('PLUGIN_OR_THEME_SLUG_license_refreshed', 'sample_license_refreshed', 10);
+```
+
+Uninstall reason submitted
+```php
+// Fires after uninstall reason submitted
+function sample_uninstall_reason_submitted(array $data){
+    // use the data
+    // Like FLuentCRM
+}
+add_action('PLUGIN_OR_THEME_SLUG_uninstall_reason_submitted', 'sample_uninstall_reason_submitted', 10);
+```
+
+
+
+
 ## Credits
 
-Created and maintained by [StockSyncWithGoogleSheetForWooCommerce\Appsero](https://appsero.com).
+Created and maintained by [Appsero](https://appsero.com).
+
+Appsero Client Extended improvised by [WPPOOL Developers](https://wppool.dev/about-us). 

@@ -24,18 +24,18 @@ use phpseclib3\File\ASN1;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class NoticeReference
-{
-    const MAP = [
-        'type' => ASN1::TYPE_SEQUENCE,
-        'children' => [
-            'organization' => DisplayText::MAP,
-            'noticeNumbers' => [
-                'type' => ASN1::TYPE_SEQUENCE,
-                'min' => 1,
-                'max' => 200,
-                'children' => ['type' => ASN1::TYPE_INTEGER]
-            ]
-        ]
-    ];
+abstract class NoticeReference {
+
+	const MAP = [
+		'type' => ASN1::TYPE_SEQUENCE,
+		'children' => [
+			'organization' => DisplayText::MAP,
+			'noticeNumbers' => [
+				'type' => ASN1::TYPE_SEQUENCE,
+				'min' => 1,
+				'max' => 200,
+				'children' => [ 'type' => ASN1::TYPE_INTEGER ],
+			],
+		],
+	];
 }

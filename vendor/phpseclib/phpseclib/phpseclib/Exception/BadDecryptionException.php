@@ -21,6 +21,6 @@ namespace phpseclib3\Exception;
  * @package BadDecryptionException
  * @author  Jim Wigginton <terrafrost@php.net>
  */
-class BadDecryptionException extends \RuntimeException
-{
+class BadDecryptionException extends \RuntimeException {
+
 }

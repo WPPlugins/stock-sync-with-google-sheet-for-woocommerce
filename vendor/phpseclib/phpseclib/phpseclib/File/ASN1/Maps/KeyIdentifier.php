@@ -24,7 +24,7 @@ use phpseclib3\File\ASN1;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class KeyIdentifier
-{
-    const MAP = ['type' => ASN1::TYPE_OCTET_STRING];
+abstract class KeyIdentifier {
+
+	const MAP = [ 'type' => ASN1::TYPE_OCTET_STRING ];
 }

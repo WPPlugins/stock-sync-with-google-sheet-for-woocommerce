@@ -21,6 +21,6 @@ namespace phpseclib3\Exception;
  * @package NoSupportedAlgorithmsException
  * @author  Jim Wigginton <terrafrost@php.net>
  */
-class NoSupportedAlgorithmsException extends \RuntimeException
-{
+class NoSupportedAlgorithmsException extends \RuntimeException {
+
 }

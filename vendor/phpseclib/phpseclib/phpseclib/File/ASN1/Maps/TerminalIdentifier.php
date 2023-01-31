@@ -24,7 +24,7 @@ use phpseclib3\File\ASN1;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class TerminalIdentifier
-{
-    const MAP = ['type' => ASN1::TYPE_PRINTABLE_STRING];
+abstract class TerminalIdentifier {
+
+	const MAP = [ 'type' => ASN1::TYPE_PRINTABLE_STRING ];
 }

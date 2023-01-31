@@ -24,13 +24,13 @@ use phpseclib3\File\ASN1;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class RSAPublicKey
-{
-    const MAP = [
-        'type' => ASN1::TYPE_SEQUENCE,
-        'children' => [
-            'modulus' => ['type' => ASN1::TYPE_INTEGER],
-            'publicExponent' => ['type' => ASN1::TYPE_INTEGER]
-        ]
-    ];
+abstract class RSAPublicKey {
+
+	const MAP = [
+		'type' => ASN1::TYPE_SEQUENCE,
+		'children' => [
+			'modulus' => [ 'type' => ASN1::TYPE_INTEGER ],
+			'publicExponent' => [ 'type' => ASN1::TYPE_INTEGER ],
+		],
+	];
 }

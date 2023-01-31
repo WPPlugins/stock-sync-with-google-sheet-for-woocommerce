@@ -39,111 +39,108 @@ use phpseclib3\Math\BigInteger;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class PKCS8 extends Progenitor
-{
-    /**
-     * OID Name
-     *
-     * @var string
-     * @access private
-     */
-    const OID_NAME = 'rsaEncryption';
+abstract class PKCS8 extends Progenitor {
 
-    /**
-     * OID Value
-     *
-     * @var string
-     * @access private
-     */
-    const OID_VALUE = '1.2.840.113549.1.1.1';
+	/**
+	 * OID Name
+	 *
+	 * @var string
+	 * @access private
+	 */
+	const OID_NAME = 'rsaEncryption';
 
-    /**
-     * Child OIDs loaded
-     *
-     * @var bool
-     * @access private
-     */
-    protected static $childOIDsLoaded = false;
+	/**
+	 * OID Value
+	 *
+	 * @var string
+	 * @access private
+	 */
+	const OID_VALUE = '1.2.840.113549.1.1.1';
 
-    /**
-     * Break a public or private key down into its constituent components
-     *
-     * @access public
-     * @param string $key
-     * @param string $password optional
-     * @return array
-     */
-    public static function load($key, $password = '')
-    {
-        if (!Strings::is_stringable($key)) {
-            throw new \UnexpectedValueException('Key should be a string - not a ' . gettype($key));
-        }
+	/**
+	 * Child OIDs loaded
+	 *
+	 * @var bool
+	 * @access private
+	 */
+	protected static $childOIDsLoaded = false;
 
-        if (strpos($key, 'PUBLIC') !== false) {
-            $components = ['isPublicKey' => true];
-        } elseif (strpos($key, 'PRIVATE') !== false) {
-            $components = ['isPublicKey' => false];
-        } else {
-            $components = [];
-        }
+	/**
+	 * Break a public or private key down into its constituent components
+	 *
+	 * @access public
+	 * @param string $key
+	 * @param string $password optional
+	 * @return array
+	 */
+	public static function load( $key, $password = '' ) {
+		if ( ! Strings::is_stringable($key) ) {
+			throw new \UnexpectedValueException('Key should be a string - not a ' . gettype($key));
+		}
 
-        $key = parent::load($key, $password);
+		if ( strpos($key, 'PUBLIC') !== false ) {
+			$components = [ 'isPublicKey' => true ];
+		} elseif ( strpos($key, 'PRIVATE') !== false ) {
+			$components = [ 'isPublicKey' => false ];
+		} else {
+			$components = [];
+		}
 
-        if (isset($key['privateKey'])) {
-            if (!isset($components['isPublicKey'])) {
-                $components['isPublicKey'] = false;
-            }
-            $type = 'private';
-        } else {
-            if (!isset($components['isPublicKey'])) {
-                $components['isPublicKey'] = true;
-            }
-            $type = 'public';
-        }
+		$key = parent::load($key, $password);
 
-        $result = $components + PKCS1::load($key[$type . 'Key']);
+		if ( isset($key['privateKey']) ) {
+			if ( ! isset($components['isPublicKey']) ) {
+				$components['isPublicKey'] = false;
+			}
+			$type = 'private';
+		} else {
+			if ( ! isset($components['isPublicKey']) ) {
+				$components['isPublicKey'] = true;
+			}
+			$type = 'public';
+		}
 
-        if (isset($key['meta'])) {
-            $result['meta'] = $key['meta'];
-        }
+		$result = $components + PKCS1::load($key[ $type . 'Key' ]);
 
-        return $result;
-    }
+		if ( isset($key['meta']) ) {
+			$result['meta'] = $key['meta'];
+		}
 
-    /**
-     * Convert a private key to the appropriate format.
-     *
-     * @access public
-     * @param \phpseclib3\Math\BigInteger $n
-     * @param \phpseclib3\Math\BigInteger $e
-     * @param \phpseclib3\Math\BigInteger $d
-     * @param array $primes
-     * @param array $exponents
-     * @param array $coefficients
-     * @param string $password optional
-     * @param array $options optional
-     * @return string
-     */
-    public static function savePrivateKey(BigInteger $n, BigInteger $e, BigInteger $d, array $primes, array $exponents, array $coefficients, $password = '', array $options = [])
-    {
-        $key = PKCS1::savePrivateKey($n, $e, $d, $primes, $exponents, $coefficients);
-        $key = ASN1::extractBER($key);
-        return self::wrapPrivateKey($key, [], null, $password, null, '', $options);
-    }
+		return $result;
+	}
 
-    /**
-     * Convert a public key to the appropriate format
-     *
-     * @access public
-     * @param \phpseclib3\Math\BigInteger $n
-     * @param \phpseclib3\Math\BigInteger $e
-     * @param array $options optional
-     * @return string
-     */
-    public static function savePublicKey(BigInteger $n, BigInteger $e, array $options = [])
-    {
-        $key = PKCS1::savePublicKey($n, $e);
-        $key = ASN1::extractBER($key);
-        return self::wrapPublicKey($key, null);
-    }
+	/**
+	 * Convert a private key to the appropriate format.
+	 *
+	 * @access public
+	 * @param \phpseclib3\Math\BigInteger $n
+	 * @param \phpseclib3\Math\BigInteger $e
+	 * @param \phpseclib3\Math\BigInteger $d
+	 * @param array                       $primes
+	 * @param array                       $exponents
+	 * @param array                       $coefficients
+	 * @param string                      $password optional
+	 * @param array                       $options optional
+	 * @return string
+	 */
+	public static function savePrivateKey( BigInteger $n, BigInteger $e, BigInteger $d, array $primes, array $exponents, array $coefficients, $password = '', array $options = [] ) {
+		$key = PKCS1::savePrivateKey($n, $e, $d, $primes, $exponents, $coefficients);
+		$key = ASN1::extractBER($key);
+		return self::wrapPrivateKey($key, [], null, $password, null, '', $options);
+	}
+
+	/**
+	 * Convert a public key to the appropriate format
+	 *
+	 * @access public
+	 * @param \phpseclib3\Math\BigInteger $n
+	 * @param \phpseclib3\Math\BigInteger $e
+	 * @param array                       $options optional
+	 * @return string
+	 */
+	public static function savePublicKey( BigInteger $n, BigInteger $e, array $options = [] ) {
+		$key = PKCS1::savePublicKey($n, $e);
+		$key = ASN1::extractBER($key);
+		return self::wrapPublicKey($key, null);
+	}
 }

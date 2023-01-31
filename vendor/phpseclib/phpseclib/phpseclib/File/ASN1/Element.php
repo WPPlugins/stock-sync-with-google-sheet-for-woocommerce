@@ -25,25 +25,24 @@ namespace phpseclib3\File\ASN1;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-class Element
-{
-    /**
-     * Raw element value
-     *
-     * @var string
-     * @access private
-     */
-    public $element;
+class Element {
 
-    /**
-     * Constructor
-     *
-     * @param string $encoded
-     * @return \phpseclib3\File\ASN1\Element
-     * @access public
-     */
-    public function __construct($encoded)
-    {
-        $this->element = $encoded;
-    }
+	/**
+	 * Raw element value
+	 *
+	 * @var string
+	 * @access private
+	 */
+	public $element;
+
+	/**
+	 * Constructor
+	 *
+	 * @param string $encoded
+	 * @return \phpseclib3\File\ASN1\Element
+	 * @access public
+	 */
+	public function __construct( $encoded ) {
+		$this->element = $encoded;
+	}
 }

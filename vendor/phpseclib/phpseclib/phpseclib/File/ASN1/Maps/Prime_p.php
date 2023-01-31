@@ -24,7 +24,7 @@ use phpseclib3\File\ASN1;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class Prime_p
-{
-    const MAP = ['type' => ASN1::TYPE_INTEGER];
+abstract class Prime_p {
+
+	const MAP = [ 'type' => ASN1::TYPE_INTEGER ];
 }

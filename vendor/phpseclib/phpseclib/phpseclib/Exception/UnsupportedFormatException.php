@@ -21,6 +21,6 @@ namespace phpseclib3\Exception;
  * @package UnsupportedFormatException
  * @author  Jim Wigginton <terrafrost@php.net>
  */
-class UnsupportedFormatException extends \RuntimeException
-{
+class UnsupportedFormatException extends \RuntimeException {
+
 }

@@ -24,7 +24,7 @@ use phpseclib3\File\ASN1;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class CertificateIssuer
-{
-    const MAP = GeneralNames::MAP;
+abstract class CertificateIssuer {
+
+	const MAP = GeneralNames::MAP;
 }

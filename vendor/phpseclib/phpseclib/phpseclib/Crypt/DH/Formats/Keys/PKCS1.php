@@ -35,49 +35,47 @@ use phpseclib3\Math\BigInteger;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class PKCS1 extends Progenitor
-{
-    /**
-     * Break a public or private key down into its constituent components
-     *
-     * @access public
-     * @param string $key
-     * @param string $password optional
-     * @return array
-     */
-    public static function load($key, $password = '')
-    {
-        $key = parent::load($key, $password);
+abstract class PKCS1 extends Progenitor {
 
-        $decoded = ASN1::decodeBER($key);
-        if (empty($decoded)) {
-            throw new \RuntimeException('Unable to decode BER');
-        }
+	/**
+	 * Break a public or private key down into its constituent components
+	 *
+	 * @access public
+	 * @param string $key
+	 * @param string $password optional
+	 * @return array
+	 */
+	public static function load( $key, $password = '' ) {
+		$key = parent::load($key, $password);
 
-        $components = ASN1::asn1map($decoded[0], Maps\DHParameter::MAP);
-        if (!is_array($components)) {
-            throw new \RuntimeException('Unable to perform ASN1 mapping on parameters');
-        }
+		$decoded = ASN1::decodeBER($key);
+		if ( empty($decoded) ) {
+			throw new \RuntimeException('Unable to decode BER');
+		}
 
-        return $components;
-    }
+		$components = ASN1::asn1map($decoded[0], Maps\DHParameter::MAP);
+		if ( ! is_array($components) ) {
+			throw new \RuntimeException('Unable to perform ASN1 mapping on parameters');
+		}
 
-    /**
-     * Convert EC parameters to the appropriate format
-     *
-     * @access public
-     * @return string
-     */
-    public static function saveParameters(BigInteger $prime, BigInteger $base, array $options = [])
-    {
-        $params = [
-            'prime' => $prime,
-            'base' => $base
-        ];
-        $params = ASN1::encodeDER($params, Maps\DHParameter::MAP);
+		return $components;
+	}
 
-        return "-----BEGIN DH PARAMETERS-----\r\n" .
-               chunk_split(base64_encode($params), 64) .
-               "-----END DH PARAMETERS-----\r\n";
-    }
+	/**
+	 * Convert EC parameters to the appropriate format
+	 *
+	 * @access public
+	 * @return string
+	 */
+	public static function saveParameters( BigInteger $prime, BigInteger $base, array $options = [] ) {
+		$params = [
+			'prime' => $prime,
+			'base' => $base,
+		];
+		$params = ASN1::encodeDER($params, Maps\DHParameter::MAP);
+
+		return "-----BEGIN DH PARAMETERS-----\r\n" .
+			   chunk_split(base64_encode($params), 64) .
+			   "-----END DH PARAMETERS-----\r\n";
+	}
 }

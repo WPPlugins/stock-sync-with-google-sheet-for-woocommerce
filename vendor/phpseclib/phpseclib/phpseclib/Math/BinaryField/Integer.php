@@ -34,489 +34,464 @@ use phpseclib3\Math\Common\FiniteField\Integer as Base;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-class Integer extends Base
-{
-    /**
-     * Holds the BinaryField's value
-     *
-     * @var string
-     */
-    protected $value;
+class Integer extends Base {
 
-    /**
-     * Keeps track of current instance
-     *
-     * @var int
-     */
-    protected $instanceID;
+	/**
+	 * Holds the BinaryField's value
+	 *
+	 * @var string
+	 */
+	protected $value;
 
-    /**
-     * Holds the PrimeField's modulo
-     *
-     * @var array<int, string>
-     */
-    protected static $modulo;
+	/**
+	 * Keeps track of current instance
+	 *
+	 * @var int
+	 */
+	protected $instanceID;
 
-    /**
-     * Holds a pre-generated function to perform modulo reductions
-     *
-     * @var callable[]
-     */
-    protected static $reduce;
+	/**
+	 * Holds the PrimeField's modulo
+	 *
+	 * @var array<int, string>
+	 */
+	protected static $modulo;
 
-    /**
-     * Default constructor
-     */
-    public function __construct($instanceID, $num = '')
-    {
-        $this->instanceID = $instanceID;
-        if (!strlen($num)) {
-            $this->value = '';
-        } else {
-            $reduce = static::$reduce[$instanceID];
-            $this->value = $reduce($num);
-        }
-    }
+	/**
+	 * Holds a pre-generated function to perform modulo reductions
+	 *
+	 * @var callable[]
+	 */
+	protected static $reduce;
 
-    /**
-     * Set the modulo for a given instance
-     * @param int $instanceID
-     * @param string $modulo
-     */
-    public static function setModulo($instanceID, $modulo)
-    {
-        static::$modulo[$instanceID] = $modulo;
-    }
+	/**
+	 * Default constructor
+	 */
+	public function __construct( $instanceID, $num = '' ) {
+		$this->instanceID = $instanceID;
+		if ( ! strlen($num) ) {
+			$this->value = '';
+		} else {
+			$reduce = static::$reduce[ $instanceID ];
+			$this->value = $reduce($num);
+		}
+	}
 
-    /**
-     * Set the modulo for a given instance
-     */
-    public static function setRecurringModuloFunction($instanceID, callable $function)
-    {
-        static::$reduce[$instanceID] = $function;
-    }
+	/**
+	 * Set the modulo for a given instance
+	 *
+	 * @param int    $instanceID
+	 * @param string $modulo
+	 */
+	public static function setModulo( $instanceID, $modulo ) {
+		static::$modulo[ $instanceID ] = $modulo;
+	}
 
-    /**
-     * Tests a parameter to see if it's of the right instance
-     *
-     * Throws an exception if the incorrect class is being utilized
-     */
-    private static function checkInstance(self $x, self $y)
-    {
-        if ($x->instanceID != $y->instanceID) {
-            throw new \UnexpectedValueException('The instances of the two BinaryField\Integer objects do not match');
-        }
-    }
+	/**
+	 * Set the modulo for a given instance
+	 */
+	public static function setRecurringModuloFunction( $instanceID, callable $function ) {
+		static::$reduce[ $instanceID ] = $function;
+	}
 
-    /**
-     * Tests the equality of two numbers.
-     *
-     * @return bool
-     */
-    public function equals(self $x)
-    {
-        static::checkInstance($this, $x);
+	/**
+	 * Tests a parameter to see if it's of the right instance
+	 *
+	 * Throws an exception if the incorrect class is being utilized
+	 */
+	private static function checkInstance( self $x, self $y ) {
+		if ( $x->instanceID != $y->instanceID ) {
+			throw new \UnexpectedValueException('The instances of the two BinaryField\Integer objects do not match');
+		}
+	}
 
-        return $this->value == $x->value;
-    }
+	/**
+	 * Tests the equality of two numbers.
+	 *
+	 * @return bool
+	 */
+	public function equals( self $x ) {
+		static::checkInstance($this, $x);
 
-    /**
-     * Compares two numbers.
-     *
-     * @return int
-     */
-    public function compare(self $x)
-    {
-        static::checkInstance($this, $x);
+		return $this->value == $x->value;
+	}
 
-        $a = $this->value;
-        $b = $x->value;
+	/**
+	 * Compares two numbers.
+	 *
+	 * @return int
+	 */
+	public function compare( self $x ) {
+		static::checkInstance($this, $x);
 
-        $length = max(strlen($a), strlen($b));
+		$a = $this->value;
+		$b = $x->value;
 
-        $a = str_pad($a, $length, "\0", STR_PAD_LEFT);
-        $b = str_pad($b, $length, "\0", STR_PAD_LEFT);
+		$length = max(strlen($a), strlen($b));
 
-        return strcmp($a, $b);
-    }
+		$a = str_pad($a, $length, "\0", STR_PAD_LEFT);
+		$b = str_pad($b, $length, "\0", STR_PAD_LEFT);
 
-    /**
-     * Returns the degree of the polynomial
-     *
-     * @param string $x
-     * @return int
-     */
-    private static function deg($x)
-    {
-        $x = ltrim($x, "\0");
-        $xbit = decbin(ord($x[0]));
-        $xlen = $xbit == '0' ? 0 : strlen($xbit);
-        $len = strlen($x);
-        if (!$len) {
-            return -1;
-        }
-        return 8 * strlen($x) - 9 + $xlen;
-    }
+		return strcmp($a, $b);
+	}
 
-    /**
-     * Perform polynomial division
-     *
-     * @return string[]
-     * @link https://en.wikipedia.org/wiki/Polynomial_greatest_common_divisor#Euclidean_division
-     */
-    private static function polynomialDivide($x, $y)
-    {
-        // in wikipedia's description of the algorithm, lc() is the leading coefficient. over a binary field that's
-        // always going to be 1.
+	/**
+	 * Returns the degree of the polynomial
+	 *
+	 * @param string $x
+	 * @return int
+	 */
+	private static function deg( $x ) {
+		$x = ltrim($x, "\0");
+		$xbit = decbin(ord($x[0]));
+		$xlen = $xbit == '0' ? 0 : strlen($xbit);
+		$len = strlen($x);
+		if ( ! $len ) {
+			return -1;
+		}
+		return 8 * strlen($x) - 9 + $xlen;
+	}
 
-        $q = chr(0);
-        $d = static::deg($y);
-        $r = $x;
-        while (($degr = static::deg($r)) >= $d) {
-            $s = '1' . str_repeat('0', $degr - $d);
-            $s = BinaryField::base2ToBase256($s);
-            $length = max(strlen($s), strlen($q));
-            $q = !isset($q) ? $s :
-                str_pad($q, $length, "\0", STR_PAD_LEFT) ^
-                str_pad($s, $length, "\0", STR_PAD_LEFT);
-            $s = static::polynomialMultiply($s, $y);
-            $length = max(strlen($r), strlen($s));
-            $r = str_pad($r, $length, "\0", STR_PAD_LEFT) ^
-                 str_pad($s, $length, "\0", STR_PAD_LEFT);
-        }
+	/**
+	 * Perform polynomial division
+	 *
+	 * @return string[]
+	 * @link https://en.wikipedia.org/wiki/Polynomial_greatest_common_divisor#Euclidean_division
+	 */
+	private static function polynomialDivide( $x, $y ) {
+		// in wikipedia's description of the algorithm, lc() is the leading coefficient. over a binary field that's
+		// always going to be 1.
 
-        return [ltrim($q, "\0"), ltrim($r, "\0")];
-    }
+		$q = chr(0);
+		$d = static::deg($y);
+		$r = $x;
+		while ( ( $degr = static::deg($r) ) >= $d ) {
+			$s = '1' . str_repeat('0', $degr - $d);
+			$s = BinaryField::base2ToBase256($s);
+			$length = max(strlen($s), strlen($q));
+			$q = ! isset($q) ? $s :
+				str_pad($q, $length, "\0", STR_PAD_LEFT) ^
+				str_pad($s, $length, "\0", STR_PAD_LEFT);
+			$s = static::polynomialMultiply($s, $y);
+			$length = max(strlen($r), strlen($s));
+			$r = str_pad($r, $length, "\0", STR_PAD_LEFT) ^
+				 str_pad($s, $length, "\0", STR_PAD_LEFT);
+		}
 
-    /**
-     * Perform polynomial multiplation in the traditional way
-     *
-     * @return string
-     * @link https://en.wikipedia.org/wiki/Finite_field_arithmetic#Multiplication
-     */
-    private static function regularPolynomialMultiply($x, $y)
-    {
-        $precomputed = [ltrim($x, "\0")];
-        $x = strrev(BinaryField::base256ToBase2($x));
-        $y = strrev(BinaryField::base256ToBase2($y));
-        if (strlen($x) == strlen($y)) {
-            $length = strlen($x);
-        } else {
-            $length = max(strlen($x), strlen($y));
-            $x = str_pad($x, $length, '0');
-            $y = str_pad($y, $length, '0');
-        }
-        $result = str_repeat('0', 2 * $length - 1);
-        $result = BinaryField::base2ToBase256($result);
-        $size = strlen($result);
-        $x = strrev($x);
+		return [ ltrim($q, "\0"), ltrim($r, "\0") ];
+	}
 
-        // precompute left shift 1 through 7
-        for ($i = 1; $i < 8; $i++) {
-            $precomputed[$i] = BinaryField::base2ToBase256($x . str_repeat('0', $i));
-        }
-        for ($i = 0; $i < strlen($y); $i++) {
-            if ($y[$i] == '1') {
-                $temp = $precomputed[$i & 7] . str_repeat("\0", $i >> 3);
-                $result ^= str_pad($temp, $size, "\0", STR_PAD_LEFT);
-            }
-        }
+	/**
+	 * Perform polynomial multiplation in the traditional way
+	 *
+	 * @return string
+	 * @link https://en.wikipedia.org/wiki/Finite_field_arithmetic#Multiplication
+	 */
+	private static function regularPolynomialMultiply( $x, $y ) {
+		$precomputed = [ ltrim($x, "\0") ];
+		$x = strrev(BinaryField::base256ToBase2($x));
+		$y = strrev(BinaryField::base256ToBase2($y));
+		if ( strlen($x) == strlen($y) ) {
+			$length = strlen($x);
+		} else {
+			$length = max(strlen($x), strlen($y));
+			$x = str_pad($x, $length, '0');
+			$y = str_pad($y, $length, '0');
+		}
+		$result = str_repeat('0', 2 * $length - 1);
+		$result = BinaryField::base2ToBase256($result);
+		$size = strlen($result);
+		$x = strrev($x);
 
-        return $result;
-    }
+		// precompute left shift 1 through 7
+		for ( $i = 1; $i < 8; $i++ ) {
+			$precomputed[ $i ] = BinaryField::base2ToBase256($x . str_repeat('0', $i));
+		}
+		for ( $i = 0; $i < strlen($y); $i++ ) {
+			if ( $y[ $i ] == '1' ) {
+				$temp = $precomputed[ $i & 7 ] . str_repeat("\0", $i >> 3);
+				$result ^= str_pad($temp, $size, "\0", STR_PAD_LEFT);
+			}
+		}
 
-    /**
-     * Perform polynomial multiplation
-     *
-     * Uses karatsuba multiplication to reduce x-bit multiplications to a series of 32-bit multiplications
-     *
-     * @return string
-     * @link https://en.wikipedia.org/wiki/Karatsuba_algorithm
-     */
-    private static function polynomialMultiply($x, $y)
-    {
-        if (strlen($x) == strlen($y)) {
-            $length = strlen($x);
-        } else {
-            $length = max(strlen($x), strlen($y));
-            $x = str_pad($x, $length, "\0", STR_PAD_LEFT);
-            $y = str_pad($y, $length, "\0", STR_PAD_LEFT);
-        }
+		return $result;
+	}
 
-        switch (true) {
-            case PHP_INT_SIZE == 8 && $length <= 4:
-                return $length != 4 ?
-                    self::subMultiply(str_pad($x, 4, "\0", STR_PAD_LEFT), str_pad($y, 4, "\0", STR_PAD_LEFT)) :
-                    self::subMultiply($x, $y);
-            case PHP_INT_SIZE == 4 || $length > 32:
-                return self::regularPolynomialMultiply($x, $y);
-        }
+	/**
+	 * Perform polynomial multiplation
+	 *
+	 * Uses karatsuba multiplication to reduce x-bit multiplications to a series of 32-bit multiplications
+	 *
+	 * @return string
+	 * @link https://en.wikipedia.org/wiki/Karatsuba_algorithm
+	 */
+	private static function polynomialMultiply( $x, $y ) {
+		if ( strlen($x) == strlen($y) ) {
+			$length = strlen($x);
+		} else {
+			$length = max(strlen($x), strlen($y));
+			$x = str_pad($x, $length, "\0", STR_PAD_LEFT);
+			$y = str_pad($y, $length, "\0", STR_PAD_LEFT);
+		}
 
-        $m = $length >> 1;
+		switch ( true ) {
+			case PHP_INT_SIZE == 8 && $length <= 4:
+				return $length != 4 ?
+					self::subMultiply(str_pad($x, 4, "\0", STR_PAD_LEFT), str_pad($y, 4, "\0", STR_PAD_LEFT)) :
+					self::subMultiply($x, $y);
+			case PHP_INT_SIZE == 4 || $length > 32:
+				return self::regularPolynomialMultiply($x, $y);
+		}
 
-        $x1 = substr($x, 0, -$m);
-        $x0 = substr($x, -$m);
-        $y1 = substr($y, 0, -$m);
-        $y0 = substr($y, -$m);
+		$m = $length >> 1;
 
-        $z2 = self::polynomialMultiply($x1, $y1);
-        $z0 = self::polynomialMultiply($x0, $y0);
-        $z1 = self::polynomialMultiply(
-            self::subAdd2($x1, $x0),
-            self::subAdd2($y1, $y0)
-        );
+		$x1 = substr($x, 0, -$m);
+		$x0 = substr($x, -$m);
+		$y1 = substr($y, 0, -$m);
+		$y0 = substr($y, -$m);
 
-        $z1 = self::subAdd3($z1, $z2, $z0);
+		$z2 = self::polynomialMultiply($x1, $y1);
+		$z0 = self::polynomialMultiply($x0, $y0);
+		$z1 = self::polynomialMultiply(
+			self::subAdd2($x1, $x0),
+			self::subAdd2($y1, $y0)
+		);
 
-        $xy = self::subAdd3(
-            $z2 . str_repeat("\0", 2 * $m),
-            $z1 . str_repeat("\0", $m),
-            $z0
-        );
+		$z1 = self::subAdd3($z1, $z2, $z0);
 
-        return ltrim($xy, "\0");
-    }
+		$xy = self::subAdd3(
+			$z2 . str_repeat("\0", 2 * $m),
+			$z1 . str_repeat("\0", $m),
+			$z0
+		);
 
-    /**
-     * Perform polynomial multiplication on 2x 32-bit numbers, returning
-     * a 64-bit number
-     *
-     * @param string $x
-     * @param string $y
-     * @return string
-     * @link https://www.bearssl.org/constanttime.html#ghash-for-gcm
-     */
-    private static function subMultiply($x, $y)
-    {
-        $x = unpack('N', $x)[1];
-        $y = unpack('N', $y)[1];
+		return ltrim($xy, "\0");
+	}
 
-        $x0 = $x & 0x11111111;
-        $x1 = $x & 0x22222222;
-        $x2 = $x & 0x44444444;
-        $x3 = $x & 0x88888888;
+	/**
+	 * Perform polynomial multiplication on 2x 32-bit numbers, returning
+	 * a 64-bit number
+	 *
+	 * @param string $x
+	 * @param string $y
+	 * @return string
+	 * @link https://www.bearssl.org/constanttime.html#ghash-for-gcm
+	 */
+	private static function subMultiply( $x, $y ) {
+		$x = unpack('N', $x)[1];
+		$y = unpack('N', $y)[1];
 
-        $y0 = $y & 0x11111111;
-        $y1 = $y & 0x22222222;
-        $y2 = $y & 0x44444444;
-        $y3 = $y & 0x88888888;
+		$x0 = $x & 0x11111111;
+		$x1 = $x & 0x22222222;
+		$x2 = $x & 0x44444444;
+		$x3 = $x & 0x88888888;
 
-        $z0 = ($x0 * $y0) ^ ($x1 * $y3) ^ ($x2 * $y2) ^ ($x3 * $y1);
-        $z1 = ($x0 * $y1) ^ ($x1 * $y0) ^ ($x2 * $y3) ^ ($x3 * $y2);
-        $z2 = ($x0 * $y2) ^ ($x1 * $y1) ^ ($x2 * $y0) ^ ($x3 * $y3);
-        $z3 = ($x0 * $y3) ^ ($x1 * $y2) ^ ($x2 * $y1) ^ ($x3 * $y0);
+		$y0 = $y & 0x11111111;
+		$y1 = $y & 0x22222222;
+		$y2 = $y & 0x44444444;
+		$y3 = $y & 0x88888888;
 
-        $z0 &= 0x1111111111111111;
-        $z1 &= 0x2222222222222222;
-        $z2 &= 0x4444444444444444;
-        $z3 &= -8608480567731124088; // 0x8888888888888888 gets interpreted as a float
+		$z0 = ( $x0 * $y0 ) ^ ( $x1 * $y3 ) ^ ( $x2 * $y2 ) ^ ( $x3 * $y1 );
+		$z1 = ( $x0 * $y1 ) ^ ( $x1 * $y0 ) ^ ( $x2 * $y3 ) ^ ( $x3 * $y2 );
+		$z2 = ( $x0 * $y2 ) ^ ( $x1 * $y1 ) ^ ( $x2 * $y0 ) ^ ( $x3 * $y3 );
+		$z3 = ( $x0 * $y3 ) ^ ( $x1 * $y2 ) ^ ( $x2 * $y1 ) ^ ( $x3 * $y0 );
 
-        $z = $z0 | $z1 | $z2 | $z3;
+		$z0 &= 0x1111111111111111;
+		$z1 &= 0x2222222222222222;
+		$z2 &= 0x4444444444444444;
+		$z3 &= -8608480567731124088; // 0x8888888888888888 gets interpreted as a float
 
-        return pack('J', $z);
-    }
+		$z = $z0 | $z1 | $z2 | $z3;
 
-    /**
-     * Adds two numbers
-     *
-     * @param string $x
-     * @param string $y
-     * @return string
-     */
-    private static function subAdd2($x, $y)
-    {
-        $length = max(strlen($x), strlen($y));
-        $x = str_pad($x, $length, "\0", STR_PAD_LEFT);
-        $y = str_pad($y, $length, "\0", STR_PAD_LEFT);
-        return $x ^ $y;
-    }
+		return pack('J', $z);
+	}
 
-    /**
-     * Adds three numbers
-     *
-     * @param string $x
-     * @param string $y
-     * @return string
-     */
-    private static function subAdd3($x, $y, $z)
-    {
-        $length = max(strlen($x), strlen($y), strlen($z));
-        $x = str_pad($x, $length, "\0", STR_PAD_LEFT);
-        $y = str_pad($y, $length, "\0", STR_PAD_LEFT);
-        $z = str_pad($z, $length, "\0", STR_PAD_LEFT);
-        return $x ^ $y ^ $z;
-    }
+	/**
+	 * Adds two numbers
+	 *
+	 * @param string $x
+	 * @param string $y
+	 * @return string
+	 */
+	private static function subAdd2( $x, $y ) {
+		$length = max(strlen($x), strlen($y));
+		$x = str_pad($x, $length, "\0", STR_PAD_LEFT);
+		$y = str_pad($y, $length, "\0", STR_PAD_LEFT);
+		return $x ^ $y;
+	}
 
-    /**
-     * Adds two BinaryFieldIntegers.
-     *
-     * @return static
-     */
-    public function add(self $y)
-    {
-        static::checkInstance($this, $y);
+	/**
+	 * Adds three numbers
+	 *
+	 * @param string $x
+	 * @param string $y
+	 * @return string
+	 */
+	private static function subAdd3( $x, $y, $z ) {
+		$length = max(strlen($x), strlen($y), strlen($z));
+		$x = str_pad($x, $length, "\0", STR_PAD_LEFT);
+		$y = str_pad($y, $length, "\0", STR_PAD_LEFT);
+		$z = str_pad($z, $length, "\0", STR_PAD_LEFT);
+		return $x ^ $y ^ $z;
+	}
 
-        $length = strlen(static::$modulo[$this->instanceID]);
+	/**
+	 * Adds two BinaryFieldIntegers.
+	 *
+	 * @return static
+	 */
+	public function add( self $y ) {
+		static::checkInstance($this, $y);
 
-        $x = str_pad($this->value, $length, "\0", STR_PAD_LEFT);
-        $y = str_pad($y->value, $length, "\0", STR_PAD_LEFT);
+		$length = strlen(static::$modulo[ $this->instanceID ]);
 
-        return new static($this->instanceID, $x ^ $y);
-    }
+		$x = str_pad($this->value, $length, "\0", STR_PAD_LEFT);
+		$y = str_pad($y->value, $length, "\0", STR_PAD_LEFT);
 
-    /**
-     * Subtracts two BinaryFieldIntegers.
-     *
-     * @return static
-     */
-    public function subtract(self $x)
-    {
-        return $this->add($x);
-    }
+		return new static($this->instanceID, $x ^ $y);
+	}
 
-    /**
-     * Multiplies two BinaryFieldIntegers.
-     *
-     * @return static
-     */
-    public function multiply(self $y)
-    {
-        static::checkInstance($this, $y);
+	/**
+	 * Subtracts two BinaryFieldIntegers.
+	 *
+	 * @return static
+	 */
+	public function subtract( self $x ) {
+		return $this->add($x);
+	}
 
-        return new static($this->instanceID, static::polynomialMultiply($this->value, $y->value));
-    }
+	/**
+	 * Multiplies two BinaryFieldIntegers.
+	 *
+	 * @return static
+	 */
+	public function multiply( self $y ) {
+		static::checkInstance($this, $y);
 
-    /**
-     * Returns the modular inverse of a BinaryFieldInteger
-     *
-     * @return static
-     */
-    public function modInverse()
-    {
-        $remainder0 = static::$modulo[$this->instanceID];
-        $remainder1 = $this->value;
+		return new static($this->instanceID, static::polynomialMultiply($this->value, $y->value));
+	}
 
-        if ($remainder1 == '') {
-            return new static($this->instanceID);
-        }
+	/**
+	 * Returns the modular inverse of a BinaryFieldInteger
+	 *
+	 * @return static
+	 */
+	public function modInverse() {
+		$remainder0 = static::$modulo[ $this->instanceID ];
+		$remainder1 = $this->value;
 
-        $aux0 = "\0";
-        $aux1 = "\1";
-        while ($remainder1 != "\1") {
-            list($q, $r) = static::polynomialDivide($remainder0, $remainder1);
-            $remainder0 = $remainder1;
-            $remainder1 = $r;
-            // the auxiliary in row n is given by the sum of the auxiliary in
-            // row n-2 and the product of the quotient and the auxiliary in row
-            // n-1
-            $temp = static::polynomialMultiply($aux1, $q);
-            $aux = str_pad($aux0, strlen($temp), "\0", STR_PAD_LEFT) ^
-                   str_pad($temp, strlen($aux0), "\0", STR_PAD_LEFT);
-            $aux0 = $aux1;
-            $aux1 = $aux;
-        }
+		if ( $remainder1 == '' ) {
+			return new static($this->instanceID);
+		}
 
-        $temp = new static($this->instanceID);
-        $temp->value = ltrim($aux1, "\0");
-        return $temp;
-    }
+		$aux0 = "\0";
+		$aux1 = "\1";
+		while ( $remainder1 != "\1" ) {
+			list($q, $r) = static::polynomialDivide($remainder0, $remainder1);
+			$remainder0 = $remainder1;
+			$remainder1 = $r;
+			// the auxiliary in row n is given by the sum of the auxiliary in
+			// row n-2 and the product of the quotient and the auxiliary in row
+			// n-1
+			$temp = static::polynomialMultiply($aux1, $q);
+			$aux = str_pad($aux0, strlen($temp), "\0", STR_PAD_LEFT) ^
+				   str_pad($temp, strlen($aux0), "\0", STR_PAD_LEFT);
+			$aux0 = $aux1;
+			$aux1 = $aux;
+		}
 
-    /**
-     * Divides two PrimeFieldIntegers.
-     *
-     * @return static
-     */
-    public function divide(self $x)
-    {
-        static::checkInstance($this, $x);
+		$temp = new static($this->instanceID);
+		$temp->value = ltrim($aux1, "\0");
+		return $temp;
+	}
 
-        $x = $x->modInverse();
-        return $this->multiply($x);
-    }
+	/**
+	 * Divides two PrimeFieldIntegers.
+	 *
+	 * @return static
+	 */
+	public function divide( self $x ) {
+		static::checkInstance($this, $x);
 
-    /**
-     * Negate
-     *
-     * A negative number can be written as 0-12. With modulos, 0 is the same thing as the modulo
-     * so 0-12 is the same thing as modulo-12
-     *
-     * @return object
-     */
-    public function negate()
-    {
-        $x = str_pad($this->value, strlen(static::$modulo[$this->instanceID]), "\0", STR_PAD_LEFT);
+		$x = $x->modInverse();
+		return $this->multiply($x);
+	}
 
-        return new static($this->instanceID, $x ^ static::$modulo[$this->instanceID]);
-    }
+	/**
+	 * Negate
+	 *
+	 * A negative number can be written as 0-12. With modulos, 0 is the same thing as the modulo
+	 * so 0-12 is the same thing as modulo-12
+	 *
+	 * @return object
+	 */
+	public function negate() {
+		$x = str_pad($this->value, strlen(static::$modulo[ $this->instanceID ]), "\0", STR_PAD_LEFT);
 
-    /**
-     * Returns the modulo
-     *
-     * @return string
-     */
-    public static function getModulo($instanceID)
-    {
-        return static::$modulo[$instanceID];
-    }
+		return new static($this->instanceID, $x ^ static::$modulo[ $this->instanceID ]);
+	}
 
-    /**
-     * Converts an Integer to a byte string (eg. base-256).
-     *
-     * @return string
-     */
-    public function toBytes()
-    {
-        return str_pad($this->value, strlen(static::$modulo[$this->instanceID]), "\0", STR_PAD_LEFT);
-    }
+	/**
+	 * Returns the modulo
+	 *
+	 * @return string
+	 */
+	public static function getModulo( $instanceID ) {
+		return static::$modulo[ $instanceID ];
+	}
 
-    /**
-     * Converts an Integer to a hex string (eg. base-16).
-     *
-     * @return string
-     */
-    public function toHex()
-    {
-        return Hex::encode($this->toBytes());
-    }
+	/**
+	 * Converts an Integer to a byte string (eg. base-256).
+	 *
+	 * @return string
+	 */
+	public function toBytes() {
+		return str_pad($this->value, strlen(static::$modulo[ $this->instanceID ]), "\0", STR_PAD_LEFT);
+	}
 
-    /**
-     * Converts an Integer to a bit string (eg. base-2).
-     *
-     * @return string
-     */
-    public function toBits()
-    {
-        //return str_pad(BinaryField::base256ToBase2($this->value), strlen(static::$modulo[$this->instanceID]), '0', STR_PAD_LEFT);
-        return BinaryField::base256ToBase2($this->value);
-    }
+	/**
+	 * Converts an Integer to a hex string (eg. base-16).
+	 *
+	 * @return string
+	 */
+	public function toHex() {
+		return Hex::encode($this->toBytes());
+	}
 
-    /**
-     * Converts an Integer to a BigInteger
-     *
-     * @return string
-     */
-    public function toBigInteger()
-    {
-        return new BigInteger($this->value, 256);
-    }
+	/**
+	 * Converts an Integer to a bit string (eg. base-2).
+	 *
+	 * @return string
+	 */
+	public function toBits() {
+		// return str_pad(BinaryField::base256ToBase2($this->value), strlen(static::$modulo[$this->instanceID]), '0', STR_PAD_LEFT);
+		return BinaryField::base256ToBase2($this->value);
+	}
 
-    /**
-     *  __toString() magic method
-     *
-     * @access public
-     */
-    public function __toString()
-    {
-        return (string) $this->toBigInteger();
-    }
+	/**
+	 * Converts an Integer to a BigInteger
+	 *
+	 * @return string
+	 */
+	public function toBigInteger() {
+		return new BigInteger($this->value, 256);
+	}
 
-    /**
-     *  __debugInfo() magic method
-     *
-     * @access public
-     */
-    public function __debugInfo()
-    {
-        return ['value' => $this->toHex()];
-    }
+	/**
+	 *  __toString() magic method
+	 *
+	 * @access public
+	 */
+	public function __toString() {
+		return (string) $this->toBigInteger();
+	}
+
+	/**
+	 *  __debugInfo() magic method
+	 *
+	 * @access public
+	 */
+	public function __debugInfo() {
+		return [ 'value' => $this->toHex() ];
+	}
 }

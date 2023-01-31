@@ -26,41 +26,39 @@ use phpseclib3\Math\BigInteger;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class Raw
-{
-    /**
-     * Loads a signature
-     *
-     * @access public
-     * @param array $sig
-     * @return array|bool
-     */
-    public static function load($sig)
-    {
-        switch (true) {
-            case !is_array($sig):
-            case !isset($sig['r']) || !isset($sig['s']):
-            case !$sig['r'] instanceof BigInteger:
-            case !$sig['s'] instanceof BigInteger:
-                return false;
-        }
+abstract class Raw {
 
-        return [
-            'r' => $sig['r'],
-            's' => $sig['s']
-        ];
-    }
+	/**
+	 * Loads a signature
+	 *
+	 * @access public
+	 * @param array $sig
+	 * @return array|bool
+	 */
+	public static function load( $sig ) {
+		switch ( true ) {
+			case ! is_array($sig):
+			case ! isset($sig['r']) || ! isset($sig['s']):
+			case ! $sig['r'] instanceof BigInteger:
+			case ! $sig['s'] instanceof BigInteger:
+				return false;
+		}
 
-    /**
-     * Returns a signature in the appropriate format
-     *
-     * @access public
-     * @param \phpseclib3\Math\BigInteger $r
-     * @param \phpseclib3\Math\BigInteger $s
-     * @return string
-     */
-    public static function save(BigInteger $r, BigInteger $s)
-    {
-        return compact('r', 's');
-    }
+		return [
+			'r' => $sig['r'],
+			's' => $sig['s'],
+		];
+	}
+
+	/**
+	 * Returns a signature in the appropriate format
+	 *
+	 * @access public
+	 * @param \phpseclib3\Math\BigInteger $r
+	 * @param \phpseclib3\Math\BigInteger $s
+	 * @return string
+	 */
+	public static function save( BigInteger $r, BigInteger $s ) {
+		return compact('r', 's');
+	}
 }

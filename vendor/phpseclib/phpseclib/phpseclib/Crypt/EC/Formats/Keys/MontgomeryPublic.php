@@ -27,52 +27,50 @@ use phpseclib3\Math\BigInteger;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class MontgomeryPublic
-{
-    /**
-     * Is invisible flag
-     *
-     * @access private
-     */
-    const IS_INVISIBLE = true;
+abstract class MontgomeryPublic {
 
-    /**
-     * Break a public or private key down into its constituent components
-     *
-     * @access public
-     * @param string $key
-     * @param string $password optional
-     * @return array
-     */
-    public static function load($key, $password = '')
-    {
-        switch (strlen($key)) {
-            case 32:
-                $curve = new Curve25519();
-                break;
-            case 56:
-                $curve = new Curve448();
-                break;
-            default:
-                throw new \LengthException('The only supported lengths are 32 and 56');
-        }
+	/**
+	 * Is invisible flag
+	 *
+	 * @access private
+	 */
+	const IS_INVISIBLE = true;
 
-        $components = ['curve' => $curve];
-        $components['QA'] = [$components['curve']->convertInteger(new BigInteger(strrev($key), 256))];
+	/**
+	 * Break a public or private key down into its constituent components
+	 *
+	 * @access public
+	 * @param string $key
+	 * @param string $password optional
+	 * @return array
+	 */
+	public static function load( $key, $password = '' ) {
+		switch ( strlen($key) ) {
+			case 32:
+				$curve = new Curve25519();
+				break;
+			case 56:
+				$curve = new Curve448();
+				break;
+			default:
+				throw new \LengthException('The only supported lengths are 32 and 56');
+		}
 
-        return $components;
-    }
+		$components = [ 'curve' => $curve ];
+		$components['QA'] = [ $components['curve']->convertInteger(new BigInteger(strrev($key), 256)) ];
 
-    /**
-     * Convert an EC public key to the appropriate format
-     *
-     * @access public
-     * @param \phpseclib3\Crypt\EC\BaseCurves\Montgomery $curve
-     * @param \phpseclib3\Math\Common\FiniteField\Integer[] $publicKey
-     * @return string
-     */
-    public static function savePublicKey(MontgomeryCurve $curve, array $publicKey)
-    {
-        return strrev($publicKey[0]->toBytes());
-    }
+		return $components;
+	}
+
+	/**
+	 * Convert an EC public key to the appropriate format
+	 *
+	 * @access public
+	 * @param \phpseclib3\Crypt\EC\BaseCurves\Montgomery    $curve
+	 * @param \phpseclib3\Math\Common\FiniteField\Integer[] $publicKey
+	 * @return string
+	 */
+	public static function savePublicKey( MontgomeryCurve $curve, array $publicKey ) {
+		return strrev($publicKey[0]->toBytes());
+	}
 }

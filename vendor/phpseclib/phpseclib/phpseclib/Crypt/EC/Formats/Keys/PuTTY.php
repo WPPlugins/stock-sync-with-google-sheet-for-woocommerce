@@ -29,117 +29,114 @@ use phpseclib3\Math\BigInteger;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class PuTTY extends Progenitor
-{
-    use Common;
+abstract class PuTTY extends Progenitor {
 
-    /**
-     * Public Handler
-     *
-     * @var string
-     * @access private
-     */
-    const PUBLIC_HANDLER = 'phpseclib3\Crypt\EC\Formats\Keys\OpenSSH';
+	use Common;
 
-    /**
-     * Supported Key Types
-     *
-     * @var array
-     * @access private
-     */
-    protected static $types = [
-        'ecdsa-sha2-nistp256',
-        'ecdsa-sha2-nistp384',
-        'ecdsa-sha2-nistp521',
-        'ssh-ed25519'
-    ];
+	/**
+	 * Public Handler
+	 *
+	 * @var string
+	 * @access private
+	 */
+	const PUBLIC_HANDLER = 'phpseclib3\Crypt\EC\Formats\Keys\OpenSSH';
 
-    /**
-     * Break a public or private key down into its constituent components
-     *
-     * @access public
-     * @param string $key
-     * @param string $password optional
-     * @return array
-     */
-    public static function load($key, $password = '')
-    {
-        $components = parent::load($key, $password);
-        if (!isset($components['private'])) {
-            return $components;
-        }
+	/**
+	 * Supported Key Types
+	 *
+	 * @var array
+	 * @access private
+	 */
+	protected static $types = [
+		'ecdsa-sha2-nistp256',
+		'ecdsa-sha2-nistp384',
+		'ecdsa-sha2-nistp521',
+		'ssh-ed25519',
+	];
 
-        $private = $components['private'];
+	/**
+	 * Break a public or private key down into its constituent components
+	 *
+	 * @access public
+	 * @param string $key
+	 * @param string $password optional
+	 * @return array
+	 */
+	public static function load( $key, $password = '' ) {
+		$components = parent::load($key, $password);
+		if ( ! isset($components['private']) ) {
+			return $components;
+		}
 
-        $temp = Base64::encode(Strings::packSSH2('s', $components['type']) . $components['public']);
-        $components = OpenSSH::load($components['type'] . ' ' . $temp . ' ' . $components['comment']);
+		$private = $components['private'];
 
-        if ($components['curve'] instanceof TwistedEdwardsCurve) {
-            if (Strings::shift($private, 4) != "\0\0\0\x20") {
-                throw new \RuntimeException('Length of ssh-ed25519 key should be 32');
-            }
-            $components['dA'] = $components['curve']->extractSecret($private);
-        } else {
-            list($components['dA']) = Strings::unpackSSH2('i', $private);
-            $components['curve']->rangeCheck($components['dA']);
-        }
+		$temp = Base64::encode(Strings::packSSH2('s', $components['type']) . $components['public']);
+		$components = OpenSSH::load($components['type'] . ' ' . $temp . ' ' . $components['comment']);
 
-        return $components;
-    }
+		if ( $components['curve'] instanceof TwistedEdwardsCurve ) {
+			if ( Strings::shift($private, 4) != "\0\0\0\x20" ) {
+				throw new \RuntimeException('Length of ssh-ed25519 key should be 32');
+			}
+			$components['dA'] = $components['curve']->extractSecret($private);
+		} else {
+			list($components['dA']) = Strings::unpackSSH2('i', $private);
+			$components['curve']->rangeCheck($components['dA']);
+		}
 
-    /**
-     * Convert a private key to the appropriate format.
-     *
-     * @access public
-     * @param \phpseclib3\Math\BigInteger $privateKey
-     * @param \phpseclib3\Crypt\EC\BaseCurves\Base $curve
-     * @param \phpseclib3\Math\Common\FiniteField\Integer[] $publicKey
-     * @param string $password optional
-     * @param array $options optional
-     * @return string
-     */
-    public static function savePrivateKey(BigInteger $privateKey, BaseCurve $curve, array $publicKey, $password = false, array $options = [])
-    {
-        self::initialize_static_variables();
+		return $components;
+	}
 
-        $public = explode(' ', OpenSSH::savePublicKey($curve, $publicKey));
-        $name = $public[0];
-        $public = Base64::decode($public[1]);
-        list(, $length) = unpack('N', Strings::shift($public, 4));
-        Strings::shift($public, $length);
+	/**
+	 * Convert a private key to the appropriate format.
+	 *
+	 * @access public
+	 * @param \phpseclib3\Math\BigInteger                   $privateKey
+	 * @param \phpseclib3\Crypt\EC\BaseCurves\Base          $curve
+	 * @param \phpseclib3\Math\Common\FiniteField\Integer[] $publicKey
+	 * @param string                                        $password optional
+	 * @param array                                         $options optional
+	 * @return string
+	 */
+	public static function savePrivateKey( BigInteger $privateKey, BaseCurve $curve, array $publicKey, $password = false, array $options = [] ) {
+		self::initialize_static_variables();
 
-        // PuTTY pads private keys with a null byte per the following:
-        // https://github.com/github/putty/blob/a3d14d77f566a41fc61dfdc5c2e0e384c9e6ae8b/sshecc.c#L1926
-        if (!$curve instanceof TwistedEdwardsCurve) {
-            $private = $privateKey->toBytes();
-            if (!(strlen($privateKey->toBits()) & 7)) {
-                $private = "\0$private";
-            }
-        }
+		$public = explode(' ', OpenSSH::savePublicKey($curve, $publicKey));
+		$name = $public[0];
+		$public = Base64::decode($public[1]);
+		list(, $length) = unpack('N', Strings::shift($public, 4));
+		Strings::shift($public, $length);
 
-        $private = $curve instanceof TwistedEdwardsCurve ?
-            Strings::packSSH2('s', $privateKey->secret) :
-            Strings::packSSH2('s', $private);
+		// PuTTY pads private keys with a null byte per the following:
+		// https://github.com/github/putty/blob/a3d14d77f566a41fc61dfdc5c2e0e384c9e6ae8b/sshecc.c#L1926
+		if ( ! $curve instanceof TwistedEdwardsCurve ) {
+			$private = $privateKey->toBytes();
+			if ( ! ( strlen($privateKey->toBits()) & 7 ) ) {
+				$private = "\0$private";
+			}
+		}
 
-        return self::wrapPrivateKey($public, $private, $name, $password, $options);
-    }
+		$private = $curve instanceof TwistedEdwardsCurve ?
+			Strings::packSSH2('s', $privateKey->secret) :
+			Strings::packSSH2('s', $private);
 
-    /**
-     * Convert an EC public key to the appropriate format
-     *
-     * @access public
-     * @param \phpseclib3\Crypt\EC\BaseCurves\Base $curve
-     * @param \phpseclib3\Math\Common\FiniteField[] $publicKey
-     * @return string
-     */
-    public static function savePublicKey(BaseCurve $curve, array $publicKey)
-    {
-        $public = explode(' ', OpenSSH::savePublicKey($curve, $publicKey));
-        $type = $public[0];
-        $public = Base64::decode($public[1]);
-        list(, $length) = unpack('N', Strings::shift($public, 4));
-        Strings::shift($public, $length);
+		return self::wrapPrivateKey($public, $private, $name, $password, $options);
+	}
 
-        return self::wrapPublicKey($public, $type);
-    }
+	/**
+	 * Convert an EC public key to the appropriate format
+	 *
+	 * @access public
+	 * @param \phpseclib3\Crypt\EC\BaseCurves\Base  $curve
+	 * @param \phpseclib3\Math\Common\FiniteField[] $publicKey
+	 * @return string
+	 */
+	public static function savePublicKey( BaseCurve $curve, array $publicKey ) {
+		$public = explode(' ', OpenSSH::savePublicKey($curve, $publicKey));
+		$type = $public[0];
+		$public = Base64::decode($public[1]);
+		list(, $length) = unpack('N', Strings::shift($public, 4));
+		Strings::shift($public, $length);
+
+		return self::wrapPublicKey($public, $type);
+	}
 }

@@ -15,6 +15,6 @@
 
 namespace phpseclib3\Crypt\EC\Curves;
 
-final class nistb233 extends sect233r1
-{
+final class nistb233 extends sect233r1 {
+
 }

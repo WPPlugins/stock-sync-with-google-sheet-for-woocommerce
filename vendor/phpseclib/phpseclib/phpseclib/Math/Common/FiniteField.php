@@ -21,6 +21,6 @@ namespace phpseclib3\Math\Common;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class FiniteField
-{
+abstract class FiniteField {
+
 }

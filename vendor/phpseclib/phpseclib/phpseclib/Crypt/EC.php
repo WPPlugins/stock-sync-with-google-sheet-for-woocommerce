@@ -55,426 +55,412 @@ use phpseclib3\Math\BigInteger;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class EC extends AsymmetricKey
-{
-    /**
-     * Algorithm Name
-     *
-     * @var string
-     * @access private
-     */
-    const ALGORITHM = 'EC';
+abstract class EC extends AsymmetricKey {
 
-    /**
-     * Public Key QA
-     *
-     * @var object[]
-     */
-    protected $QA;
+	/**
+	 * Algorithm Name
+	 *
+	 * @var string
+	 * @access private
+	 */
+	const ALGORITHM = 'EC';
 
-    /**
-     * Curve
-     *
-     * @var \phpseclib3\Crypt\EC\BaseCurves\Base
-     */
-    protected $curve;
+	/**
+	 * Public Key QA
+	 *
+	 * @var object[]
+	 */
+	protected $QA;
 
-    /**
-     * Signature Format
-     *
-     * @var string
-     * @access private
-     */
-    protected $format;
+	/**
+	 * Curve
+	 *
+	 * @var \phpseclib3\Crypt\EC\BaseCurves\Base
+	 */
+	protected $curve;
 
-    /**
-     * Signature Format (Short)
-     *
-     * @var string
-     * @access private
-     */
-    protected $shortFormat;
+	/**
+	 * Signature Format
+	 *
+	 * @var string
+	 * @access private
+	 */
+	protected $format;
 
-    /**
-     * Curve Name
-     *
-     * @var string
-     */
-    private $curveName;
+	/**
+	 * Signature Format (Short)
+	 *
+	 * @var string
+	 * @access private
+	 */
+	protected $shortFormat;
 
-    /**
-     * Curve Order
-     *
-     * Used for deterministic ECDSA
-     *
-     * @var \phpseclib3\Math\BigInteger
-     */
-    protected $q;
+	/**
+	 * Curve Name
+	 *
+	 * @var string
+	 */
+	private $curveName;
 
-    /**
-     * Alias for the private key
-     *
-     * Used for deterministic ECDSA. AsymmetricKey expects $x. I don't like x because
-     * with x you have x * the base point yielding an (x, y)-coordinate that is the
-     * public key. But the x is different depending on which side of the equal sign
-     * you're on. It's less ambiguous if you do dA * base point = (x, y)-coordinate.
-     *
-     * @var \phpseclib3\Math\BigInteger
-     */
-    protected $x;
+	/**
+	 * Curve Order
+	 *
+	 * Used for deterministic ECDSA
+	 *
+	 * @var \phpseclib3\Math\BigInteger
+	 */
+	protected $q;
 
-    /**
-     * Context
-     *
-     * @var string
-     */
-    protected $context;
+	/**
+	 * Alias for the private key
+	 *
+	 * Used for deterministic ECDSA. AsymmetricKey expects $x. I don't like x because
+	 * with x you have x * the base point yielding an (x, y)-coordinate that is the
+	 * public key. But the x is different depending on which side of the equal sign
+	 * you're on. It's less ambiguous if you do dA * base point = (x, y)-coordinate.
+	 *
+	 * @var \phpseclib3\Math\BigInteger
+	 */
+	protected $x;
 
-    /**
-     * Create public / private key pair.
-     *
-     * @access public
-     * @param string $curve
-     * @return \phpseclib3\Crypt\EC\PrivateKey
-     */
-    public static function createKey($curve)
-    {
-        self::initialize_static_variables();
+	/**
+	 * Context
+	 *
+	 * @var string
+	 */
+	protected $context;
 
-        if (!isset(self::$engines['PHP'])) {
-            self::useBestEngine();
-        }
+	/**
+	 * Create public / private key pair.
+	 *
+	 * @access public
+	 * @param string $curve
+	 * @return \phpseclib3\Crypt\EC\PrivateKey
+	 */
+	public static function createKey( $curve ) {
+		self::initialize_static_variables();
 
-        $curve = strtolower($curve);
-        if (self::$engines['libsodium'] && $curve == 'ed25519' && function_exists('sodium_crypto_sign_keypair')) {
-            $kp = sodium_crypto_sign_keypair();
+		if ( ! isset(self::$engines['PHP']) ) {
+			self::useBestEngine();
+		}
 
-            $privatekey = EC::loadFormat('libsodium', sodium_crypto_sign_secretkey($kp));
-            //$publickey = EC::loadFormat('libsodium', sodium_crypto_sign_publickey($kp));
+		$curve = strtolower($curve);
+		if ( self::$engines['libsodium'] && $curve == 'ed25519' && function_exists('sodium_crypto_sign_keypair') ) {
+			$kp = sodium_crypto_sign_keypair();
 
-            $privatekey->curveName = 'Ed25519';
-            //$publickey->curveName = $curve;
+			$privatekey = self::loadFormat('libsodium', sodium_crypto_sign_secretkey($kp));
+			// $publickey = EC::loadFormat('libsodium', sodium_crypto_sign_publickey($kp));
 
-            return $privatekey;
-        }
+			$privatekey->curveName = 'Ed25519';
+			// $publickey->curveName = $curve;
 
-        $privatekey = new PrivateKey();
+			return $privatekey;
+		}
 
-        $curveName = $curve;
-        if (preg_match('#(?:^curve|^ed)\d+$#', $curveName)) {
-            $curveName = ucfirst($curveName);
-        } elseif (substr($curveName, 0, 10) == 'brainpoolp') {
-            $curveName = 'brainpoolP' . substr($curveName, 10);
-        }
-        $curve = '\phpseclib3\Crypt\EC\Curves\\' . $curveName;
+		$privatekey = new PrivateKey();
 
-        if (!class_exists($curve)) {
-            throw new UnsupportedCurveException('Named Curve of ' . $curveName . ' is not supported');
-        }
+		$curveName = $curve;
+		if ( preg_match('#(?:^curve|^ed)\d+$#', $curveName) ) {
+			$curveName = ucfirst($curveName);
+		} elseif ( substr($curveName, 0, 10) == 'brainpoolp' ) {
+			$curveName = 'brainpoolP' . substr($curveName, 10);
+		}
+		$curve = '\phpseclib3\Crypt\EC\Curves\\' . $curveName;
 
-        $reflect = new \ReflectionClass($curve);
-        $curveName = $reflect->isFinal() ?
-            $reflect->getParentClass()->getShortName() :
-            $reflect->getShortName();
+		if ( ! class_exists($curve) ) {
+			throw new UnsupportedCurveException('Named Curve of ' . $curveName . ' is not supported');
+		}
 
-        $curve = new $curve();
-        $privatekey->dA = $dA = $curve->createRandomMultiplier();
-        if ($curve instanceof Curve25519 && self::$engines['libsodium']) {
-            //$r = pack('H*', '0900000000000000000000000000000000000000000000000000000000000000');
-            //$QA = sodium_crypto_scalarmult($dA->toBytes(), $r);
-            $QA = sodium_crypto_box_publickey_from_secretkey($dA->toBytes());
-            $privatekey->QA = [$curve->convertInteger(new BigInteger(strrev($QA), 256))];
-        } else {
-            $privatekey->QA = $curve->multiplyPoint($curve->getBasePoint(), $dA);
-        }
-        $privatekey->curve = $curve;
+		$reflect = new \ReflectionClass($curve);
+		$curveName = $reflect->isFinal() ?
+			$reflect->getParentClass()->getShortName() :
+			$reflect->getShortName();
 
-        //$publickey = clone $privatekey;
-        //unset($publickey->dA);
-        //unset($publickey->x);
+		$curve = new $curve();
+		$privatekey->dA = $dA = $curve->createRandomMultiplier();
+		if ( $curve instanceof Curve25519 && self::$engines['libsodium'] ) {
+			// $r = pack('H*', '0900000000000000000000000000000000000000000000000000000000000000');
+			// $QA = sodium_crypto_scalarmult($dA->toBytes(), $r);
+			$QA = sodium_crypto_box_publickey_from_secretkey($dA->toBytes());
+			$privatekey->QA = [ $curve->convertInteger(new BigInteger(strrev($QA), 256)) ];
+		} else {
+			$privatekey->QA = $curve->multiplyPoint($curve->getBasePoint(), $dA);
+		}
+		$privatekey->curve = $curve;
 
-        $privatekey->curveName = $curveName;
-        //$publickey->curveName = $curveName;
+		// $publickey = clone $privatekey;
+		// unset($publickey->dA);
+		// unset($publickey->x);
 
-        if ($privatekey->curve instanceof TwistedEdwardsCurve) {
-            return $privatekey->withHash($curve::HASH);
-        }
+		$privatekey->curveName = $curveName;
+		// $publickey->curveName = $curveName;
 
-        return $privatekey;
-    }
+		if ( $privatekey->curve instanceof TwistedEdwardsCurve ) {
+			return $privatekey->withHash($curve::HASH);
+		}
 
-    /**
-     * OnLoad Handler
-     *
-     * @return bool
-     * @access protected
-     * @param array $components
-     */
-    protected static function onLoad($components)
-    {
-        if (!isset(self::$engines['PHP'])) {
-            self::useBestEngine();
-        }
+		return $privatekey;
+	}
 
-        if (!isset($components['dA']) && !isset($components['QA'])) {
-            $new = new Parameters();
-            $new->curve = $components['curve'];
-            return $new;
-        }
+	/**
+	 * OnLoad Handler
+	 *
+	 * @return bool
+	 * @access protected
+	 * @param array $components
+	 */
+	protected static function onLoad( $components ) {
+		if ( ! isset(self::$engines['PHP']) ) {
+			self::useBestEngine();
+		}
 
-        $new = isset($components['dA']) ?
-            new PrivateKey() :
-            new PublicKey();
-        $new->curve = $components['curve'];
-        $new->QA = $components['QA'];
+		if ( ! isset($components['dA']) && ! isset($components['QA']) ) {
+			$new = new Parameters();
+			$new->curve = $components['curve'];
+			return $new;
+		}
 
-        if (isset($components['dA'])) {
-            $new->dA = $components['dA'];
-        }
+		$new = isset($components['dA']) ?
+			new PrivateKey() :
+			new PublicKey();
+		$new->curve = $components['curve'];
+		$new->QA = $components['QA'];
 
-        if ($new->curve instanceof TwistedEdwardsCurve) {
-            return $new->withHash($components['curve']::HASH);
-        }
+		if ( isset($components['dA']) ) {
+			$new->dA = $components['dA'];
+		}
 
-        return $new;
-    }
+		if ( $new->curve instanceof TwistedEdwardsCurve ) {
+			return $new->withHash($components['curve']::HASH);
+		}
 
-    /**
-     * Constructor
-     *
-     * PublicKey and PrivateKey objects can only be created from abstract RSA class
-     */
-    protected function __construct()
-    {
-        $this->sigFormat = self::validatePlugin('Signature', 'ASN1');
-        $this->shortFormat = 'ASN1';
+		return $new;
+	}
 
-        parent::__construct();
-    }
+	/**
+	 * Constructor
+	 *
+	 * PublicKey and PrivateKey objects can only be created from abstract RSA class
+	 */
+	protected function __construct() {
+		$this->sigFormat = self::validatePlugin('Signature', 'ASN1');
+		$this->shortFormat = 'ASN1';
 
-    /**
-     * Returns the curve
-     *
-     * Returns a string if it's a named curve, an array if not
-     *
-     * @access public
-     * @return string|array
-     */
-    public function getCurve()
-    {
-        if ($this->curveName) {
-            return $this->curveName;
-        }
+		parent::__construct();
+	}
 
-        if ($this->curve instanceof MontgomeryCurve) {
-            $this->curveName = $this->curve instanceof Curve25519 ? 'Curve25519' : 'Curve448';
-            return $this->curveName;
-        }
+	/**
+	 * Returns the curve
+	 *
+	 * Returns a string if it's a named curve, an array if not
+	 *
+	 * @access public
+	 * @return string|array
+	 */
+	public function getCurve() {
+		if ( $this->curveName ) {
+			return $this->curveName;
+		}
 
-        if ($this->curve instanceof TwistedEdwardsCurve) {
-            $this->curveName = $this->curve instanceof Ed25519 ? 'Ed25519' : 'Ed448';
-            return $this->curveName;
-        }
+		if ( $this->curve instanceof MontgomeryCurve ) {
+			$this->curveName = $this->curve instanceof Curve25519 ? 'Curve25519' : 'Curve448';
+			return $this->curveName;
+		}
 
-        $params = $this->getParameters()->toString('PKCS8', ['namedCurve' => true]);
-        $decoded = ASN1::extractBER($params);
-        $decoded = ASN1::decodeBER($decoded);
-        $decoded = ASN1::asn1map($decoded[0], ECParameters::MAP);
-        if (isset($decoded['namedCurve'])) {
-            $this->curveName = $decoded['namedCurve'];
-            return $decoded['namedCurve'];
-        }
+		if ( $this->curve instanceof TwistedEdwardsCurve ) {
+			$this->curveName = $this->curve instanceof Ed25519 ? 'Ed25519' : 'Ed448';
+			return $this->curveName;
+		}
 
-        if (!$namedCurves) {
-            PKCS1::useSpecifiedCurve();
-        }
+		$params = $this->getParameters()->toString('PKCS8', [ 'namedCurve' => true ]);
+		$decoded = ASN1::extractBER($params);
+		$decoded = ASN1::decodeBER($decoded);
+		$decoded = ASN1::asn1map($decoded[0], ECParameters::MAP);
+		if ( isset($decoded['namedCurve']) ) {
+			$this->curveName = $decoded['namedCurve'];
+			return $decoded['namedCurve'];
+		}
 
-        return $decoded;
-    }
+		if ( ! $namedCurves ) {
+			PKCS1::useSpecifiedCurve();
+		}
 
-    /**
-     * Returns the key size
-     *
-     * Quoting https://tools.ietf.org/html/rfc5656#section-2,
-     *
-     * "The size of a set of elliptic curve domain parameters on a prime
-     *  curve is defined as the number of bits in the binary representation
-     *  of the field order, commonly denoted by p.  Size on a
-     *  characteristic-2 curve is defined as the number of bits in the binary
-     *  representation of the field, commonly denoted by m.  A set of
-     *  elliptic curve domain parameters defines a group of order n generated
-     *  by a base point P"
-     *
-     * @access public
-     * @return int
-     */
-    public function getLength()
-    {
-        return $this->curve->getLength();
-    }
+		return $decoded;
+	}
 
-    /**
-     * Returns the current engine being used
-     *
-     * @see self::useInternalEngine()
-     * @see self::useBestEngine()
-     * @access public
-     * @return string
-     */
-    public function getEngine()
-    {
-        if (!isset(self::$engines['PHP'])) {
-            self::useBestEngine();
-        }
-        if ($this->curve instanceof TwistedEdwardsCurve) {
-            return $this->curve instanceof Ed25519 && self::$engines['libsodium'] && !isset($this->context) ?
-                'libsodium' : 'PHP';
-        }
+	/**
+	 * Returns the key size
+	 *
+	 * Quoting https://tools.ietf.org/html/rfc5656#section-2,
+	 *
+	 * "The size of a set of elliptic curve domain parameters on a prime
+	 *  curve is defined as the number of bits in the binary representation
+	 *  of the field order, commonly denoted by p.  Size on a
+	 *  characteristic-2 curve is defined as the number of bits in the binary
+	 *  representation of the field, commonly denoted by m.  A set of
+	 *  elliptic curve domain parameters defines a group of order n generated
+	 *  by a base point P"
+	 *
+	 * @access public
+	 * @return int
+	 */
+	public function getLength() {
+		return $this->curve->getLength();
+	}
 
-        return self::$engines['OpenSSL'] && in_array($this->hash->getHash(), openssl_get_md_methods()) ?
-            'OpenSSL' : 'PHP';
-    }
+	/**
+	 * Returns the current engine being used
+	 *
+	 * @see self::useInternalEngine()
+	 * @see self::useBestEngine()
+	 * @access public
+	 * @return string
+	 */
+	public function getEngine() {
+		if ( ! isset(self::$engines['PHP']) ) {
+			self::useBestEngine();
+		}
+		if ( $this->curve instanceof TwistedEdwardsCurve ) {
+			return $this->curve instanceof Ed25519 && self::$engines['libsodium'] && ! isset($this->context) ?
+				'libsodium' : 'PHP';
+		}
 
-    /**
-     * Returns the public key coordinates as a string
-     *
-     * Used by ECDH
-     *
-     * @return string
-     */
-    public function getEncodedCoordinates()
-    {
-        if ($this->curve instanceof MontgomeryCurve) {
-            return strrev($this->QA[0]->toBytes(true));
-        }
-        if ($this->curve instanceof TwistedEdwardsCurve) {
-            return $this->curve->encodePoint($this->QA);
-        }
-        return "\4" . $this->QA[0]->toBytes(true) . $this->QA[1]->toBytes(true);
-    }
+		return self::$engines['OpenSSL'] && in_array($this->hash->getHash(), openssl_get_md_methods()) ?
+			'OpenSSL' : 'PHP';
+	}
 
-    /**
-     * Returns the parameters
-     *
-     * @see self::getPublicKey()
-     * @access public
-     * @param string $type optional
-     * @return mixed
-     */
-    public function getParameters($type = 'PKCS1')
-    {
-        $type = self::validatePlugin('Keys', $type, 'saveParameters');
+	/**
+	 * Returns the public key coordinates as a string
+	 *
+	 * Used by ECDH
+	 *
+	 * @return string
+	 */
+	public function getEncodedCoordinates() {
+		if ( $this->curve instanceof MontgomeryCurve ) {
+			return strrev($this->QA[0]->toBytes(true));
+		}
+		if ( $this->curve instanceof TwistedEdwardsCurve ) {
+			return $this->curve->encodePoint($this->QA);
+		}
+		return "\4" . $this->QA[0]->toBytes(true) . $this->QA[1]->toBytes(true);
+	}
 
-        $key = $type::saveParameters($this->curve);
+	/**
+	 * Returns the parameters
+	 *
+	 * @see self::getPublicKey()
+	 * @access public
+	 * @param string $type optional
+	 * @return mixed
+	 */
+	public function getParameters( $type = 'PKCS1' ) {
+		$type = self::validatePlugin('Keys', $type, 'saveParameters');
 
-        return EC::load($key, 'PKCS1')
-            ->withHash($this->hash->getHash())
-            ->withSignatureFormat($this->shortFormat);
-    }
+		$key = $type::saveParameters($this->curve);
 
-    /**
-     * Determines the signature padding mode
-     *
-     * Valid values are: ASN1, SSH2, Raw
-     *
-     * @access public
-     * @param string $format
-     */
-    public function withSignatureFormat($format)
-    {
-        if ($this->curve instanceof MontgomeryCurve) {
-            throw new UnsupportedOperationException('Montgomery Curves cannot be used to create signatures');
-        }
+		return self::load($key, 'PKCS1')
+			->withHash($this->hash->getHash())
+			->withSignatureFormat($this->shortFormat);
+	}
 
-        $new = clone $this;
-        $new->shortFormat = $format;
-        $new->sigFormat = self::validatePlugin('Signature', $format);
-        return $new;
-    }
+	/**
+	 * Determines the signature padding mode
+	 *
+	 * Valid values are: ASN1, SSH2, Raw
+	 *
+	 * @access public
+	 * @param string $format
+	 */
+	public function withSignatureFormat( $format ) {
+		if ( $this->curve instanceof MontgomeryCurve ) {
+			throw new UnsupportedOperationException('Montgomery Curves cannot be used to create signatures');
+		}
 
-    /**
-     * Returns the signature format currently being used
-     *
-     * @access public
-     */
-    public function getSignatureFormat()
-    {
-        return $this->shortFormat;
-    }
+		$new = clone $this;
+		$new->shortFormat = $format;
+		$new->sigFormat = self::validatePlugin('Signature', $format);
+		return $new;
+	}
 
-    /**
-     * Sets the context
-     *
-     * Used by Ed25519 / Ed448.
-     *
-     * @see self::sign()
-     * @see self::verify()
-     * @access public
-     * @param string $context optional
-     */
-    public function withContext($context = null)
-    {
-        if (!$this->curve instanceof TwistedEdwardsCurve) {
-            throw new UnsupportedCurveException('Only Ed25519 and Ed448 support contexts');
-        }
+	/**
+	 * Returns the signature format currently being used
+	 *
+	 * @access public
+	 */
+	public function getSignatureFormat() {
+		return $this->shortFormat;
+	}
 
-        $new = clone $this;
-        if (!isset($context)) {
-            $new->context = null;
-            return $new;
-        }
-        if (!is_string($context)) {
-            throw new \InvalidArgumentException('setContext expects a string');
-        }
-        if (strlen($context) > 255) {
-            throw new \LengthException('The context is supposed to be, at most, 255 bytes long');
-        }
-        $new->context = $context;
-        return $new;
-    }
+	/**
+	 * Sets the context
+	 *
+	 * Used by Ed25519 / Ed448.
+	 *
+	 * @see self::sign()
+	 * @see self::verify()
+	 * @access public
+	 * @param string $context optional
+	 */
+	public function withContext( $context = null ) {
+		if ( ! $this->curve instanceof TwistedEdwardsCurve ) {
+			throw new UnsupportedCurveException('Only Ed25519 and Ed448 support contexts');
+		}
 
-    /**
-     * Returns the signature format currently being used
-     *
-     * @access public
-     */
-    public function getContext()
-    {
-        return $this->context;
-    }
+		$new = clone $this;
+		if ( ! isset($context) ) {
+			$new->context = null;
+			return $new;
+		}
+		if ( ! is_string($context) ) {
+			throw new \InvalidArgumentException('setContext expects a string');
+		}
+		if ( strlen($context) > 255 ) {
+			throw new \LengthException('The context is supposed to be, at most, 255 bytes long');
+		}
+		$new->context = $context;
+		return $new;
+	}
 
-    /**
-     * Determines which hashing function should be used
-     *
-     * @access public
-     * @param string $hash
-     */
-    public function withHash($hash)
-    {
-        if ($this->curve instanceof MontgomeryCurve) {
-            throw new UnsupportedOperationException('Montgomery Curves cannot be used to create signatures');
-        }
-        if ($this->curve instanceof Ed25519 && $hash != 'sha512') {
-            throw new UnsupportedAlgorithmException('Ed25519 only supports sha512 as a hash');
-        }
-        if ($this->curve instanceof Ed448 && $hash != 'shake256-912') {
-            throw new UnsupportedAlgorithmException('Ed448 only supports shake256 with a length of 114 bytes');
-        }
+	/**
+	 * Returns the signature format currently being used
+	 *
+	 * @access public
+	 */
+	public function getContext() {
+		return $this->context;
+	}
 
-        return parent::withHash($hash);
-    }
+	/**
+	 * Determines which hashing function should be used
+	 *
+	 * @access public
+	 * @param string $hash
+	 */
+	public function withHash( $hash ) {
+		if ( $this->curve instanceof MontgomeryCurve ) {
+			throw new UnsupportedOperationException('Montgomery Curves cannot be used to create signatures');
+		}
+		if ( $this->curve instanceof Ed25519 && $hash != 'sha512' ) {
+			throw new UnsupportedAlgorithmException('Ed25519 only supports sha512 as a hash');
+		}
+		if ( $this->curve instanceof Ed448 && $hash != 'shake256-912' ) {
+			throw new UnsupportedAlgorithmException('Ed448 only supports shake256 with a length of 114 bytes');
+		}
 
-    /**
-     * __toString() magic method
-     *
-     * @return string
-     */
-    public function __toString()
-    {
-        if ($this->curve instanceof MontgomeryCurve) {
-            return '';
-        }
+		return parent::withHash($hash);
+	}
 
-        return parent::__toString();
-    }
+	/**
+	 * __toString() magic method
+	 *
+	 * @return string
+	 */
+	public function __toString() {
+		if ( $this->curve instanceof MontgomeryCurve ) {
+			return '';
+		}
+
+		return parent::__toString();
+	}
 }

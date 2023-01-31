@@ -23,60 +23,58 @@ use phpseclib3\Crypt\DH;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-class PrivateKey extends DH
-{
-    use Common\Traits\PasswordProtected;
+class PrivateKey extends DH {
 
-    /**
-     * Private Key
-     *
-     * @var \phpseclib3\Math\BigInteger
-     * @access private
-     */
-    protected $privateKey;
+	use Common\Traits\PasswordProtected;
 
-    /**
-     * Public Key
-     *
-     * @var \phpseclib3\Math\BigInteger
-     * @access private
-     */
-    protected $publicKey;
+	/**
+	 * Private Key
+	 *
+	 * @var \phpseclib3\Math\BigInteger
+	 * @access private
+	 */
+	protected $privateKey;
 
-    /**
-     * Returns the public key
-     *
-     * @access public
-     * @return DH\PublicKey
-     */
-    public function getPublicKey()
-    {
-        $type = self::validatePlugin('Keys', 'PKCS8', 'savePublicKey');
+	/**
+	 * Public Key
+	 *
+	 * @var \phpseclib3\Math\BigInteger
+	 * @access private
+	 */
+	protected $publicKey;
 
-        if (!isset($this->publicKey)) {
-            $this->publicKey = $this->base->powMod($this->privateKey, $this->prime);
-        }
+	/**
+	 * Returns the public key
+	 *
+	 * @access public
+	 * @return DH\PublicKey
+	 */
+	public function getPublicKey() {
+		$type = self::validatePlugin('Keys', 'PKCS8', 'savePublicKey');
 
-        $key = $type::savePublicKey($this->prime, $this->base, $this->publicKey);
+		if ( ! isset($this->publicKey) ) {
+			$this->publicKey = $this->base->powMod($this->privateKey, $this->prime);
+		}
 
-        return DH::loadFormat('PKCS8', $key);
-    }
+		$key = $type::savePublicKey($this->prime, $this->base, $this->publicKey);
 
-    /**
-     * Returns the private key
-     *
-     * @param string $type
-     * @param array $options optional
-     * @return string
-     */
-    public function toString($type, array $options = [])
-    {
-        $type = self::validatePlugin('Keys', $type, 'savePrivateKey');
+		return DH::loadFormat('PKCS8', $key);
+	}
 
-        if (!isset($this->publicKey)) {
-            $this->publicKey = $this->base->powMod($this->privateKey, $this->prime);
-        }
+	/**
+	 * Returns the private key
+	 *
+	 * @param string $type
+	 * @param array  $options optional
+	 * @return string
+	 */
+	public function toString( $type, array $options = [] ) {
+		$type = self::validatePlugin('Keys', $type, 'savePrivateKey');
 
-        return $type::savePrivateKey($this->prime, $this->base, $this->privateKey, $this->publicKey, $this->password, $options);
-    }
+		if ( ! isset($this->publicKey) ) {
+			$this->publicKey = $this->base->powMod($this->privateKey, $this->prime);
+		}
+
+		return $type::savePrivateKey($this->prime, $this->base, $this->privateKey, $this->publicKey, $this->password, $options);
+	}
 }

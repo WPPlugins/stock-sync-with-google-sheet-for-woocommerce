@@ -32,146 +32,144 @@ use phpseclib3\Math\BigInteger;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-class PublicKey extends EC implements Common\PublicKey
-{
-    use Common\Traits\Fingerprint;
+class PublicKey extends EC implements Common\PublicKey {
 
-    /**
-     * Verify a signature
-     *
-     * @see self::verify()
-     * @access public
-     * @param string $message
-     * @param string $signature
-     * @return mixed
-     */
-    public function verify($message, $signature)
-    {
-        if ($this->curve instanceof MontgomeryCurve) {
-            throw new UnsupportedOperationException('Montgomery Curves cannot be used to create signatures');
-        }
+	use Common\Traits\Fingerprint;
 
-        $shortFormat = $this->shortFormat;
-        $format = $this->sigFormat;
-        if ($format === false) {
-            return false;
-        }
+	/**
+	 * Verify a signature
+	 *
+	 * @see self::verify()
+	 * @access public
+	 * @param string $message
+	 * @param string $signature
+	 * @return mixed
+	 */
+	public function verify( $message, $signature ) {
+		if ( $this->curve instanceof MontgomeryCurve ) {
+			throw new UnsupportedOperationException('Montgomery Curves cannot be used to create signatures');
+		}
 
-        $order = $this->curve->getOrder();
+		$shortFormat = $this->shortFormat;
+		$format = $this->sigFormat;
+		if ( $format === false ) {
+			return false;
+		}
 
-        if ($this->curve instanceof TwistedEdwardsCurve) {
-            if ($shortFormat == 'SSH2') {
-                list(, $signature) = Strings::unpackSSH2('ss', $signature);
-            }
+		$order = $this->curve->getOrder();
 
-            if ($this->curve instanceof Ed25519 && self::$engines['libsodium'] && !isset($this->context)) {
-                return sodium_crypto_sign_verify_detached($signature, $message, $this->toString('libsodium'));
-            }
+		if ( $this->curve instanceof TwistedEdwardsCurve ) {
+			if ( $shortFormat == 'SSH2' ) {
+				list(, $signature) = Strings::unpackSSH2('ss', $signature);
+			}
 
-            $curve = $this->curve;
-            if (strlen($signature) != 2 * $curve::SIZE) {
-                return false;
-            }
+			if ( $this->curve instanceof Ed25519 && self::$engines['libsodium'] && ! isset($this->context) ) {
+				return sodium_crypto_sign_verify_detached($signature, $message, $this->toString('libsodium'));
+			}
 
-            $R = substr($signature, 0, $curve::SIZE);
-            $S = substr($signature, $curve::SIZE);
+			$curve = $this->curve;
+			if ( strlen($signature) != 2 * $curve::SIZE ) {
+				return false;
+			}
 
-            try {
-                $R = PKCS1::extractPoint($R, $curve);
-                $R = $this->curve->convertToInternal($R);
-            } catch (\Exception $e) {
-                return false;
-            }
+			$R = substr($signature, 0, $curve::SIZE);
+			$S = substr($signature, $curve::SIZE);
 
-            $S = strrev($S);
-            $S = new BigInteger($S, 256);
+			try {
+				$R = PKCS1::extractPoint($R, $curve);
+				$R = $this->curve->convertToInternal($R);
+			} catch ( \Exception $e ) {
+				return false;
+			}
 
-            if ($S->compare($order) >= 0) {
-                return false;
-            }
+			$S = strrev($S);
+			$S = new BigInteger($S, 256);
 
-            $A = $curve->encodePoint($this->QA);
+			if ( $S->compare($order) >= 0 ) {
+				return false;
+			}
 
-            if ($curve instanceof Ed25519) {
-                $dom2 = !isset($this->context) ? '' :
-                    'SigEd25519 no Ed25519 collisions' . "\0" . chr(strlen($this->context)) . $this->context;
-            } else {
-                $context = isset($this->context) ? $this->context : '';
-                $dom2 = 'SigEd448' . "\0" . chr(strlen($context)) . $context;
-            }
+			$A = $curve->encodePoint($this->QA);
 
-            $hash = new Hash($curve::HASH);
-            $k = $hash->hash($dom2 . substr($signature, 0, $curve::SIZE) . $A . $message);
-            $k = strrev($k);
-            $k = new BigInteger($k, 256);
-            list(, $k) = $k->divide($order);
+			if ( $curve instanceof Ed25519 ) {
+				$dom2 = ! isset($this->context) ? '' :
+					'SigEd25519 no Ed25519 collisions' . "\0" . chr(strlen($this->context)) . $this->context;
+			} else {
+				$context = isset($this->context) ? $this->context : '';
+				$dom2 = 'SigEd448' . "\0" . chr(strlen($context)) . $context;
+			}
 
-            $qa = $curve->convertToInternal($this->QA);
+			$hash = new Hash($curve::HASH);
+			$k = $hash->hash($dom2 . substr($signature, 0, $curve::SIZE) . $A . $message);
+			$k = strrev($k);
+			$k = new BigInteger($k, 256);
+			list(, $k) = $k->divide($order);
 
-            $lhs = $curve->multiplyPoint($curve->getBasePoint(), $S);
-            $rhs = $curve->multiplyPoint($qa, $k);
-            $rhs = $curve->addPoint($rhs, $R);
-            $rhs = $curve->convertToAffine($rhs);
+			$qa = $curve->convertToInternal($this->QA);
 
-            return $lhs[0]->equals($rhs[0]) && $lhs[1]->equals($rhs[1]);
-        }
+			$lhs = $curve->multiplyPoint($curve->getBasePoint(), $S);
+			$rhs = $curve->multiplyPoint($qa, $k);
+			$rhs = $curve->addPoint($rhs, $R);
+			$rhs = $curve->convertToAffine($rhs);
 
-        $params = $format::load($signature);
-        if ($params === false || count($params) != 2) {
-            return false;
-        }
-        extract($params);
+			return $lhs[0]->equals($rhs[0]) && $lhs[1]->equals($rhs[1]);
+		}
 
-        if (self::$engines['OpenSSL'] && in_array($this->hash->getHash(), openssl_get_md_methods())) {
-            $sig = $format != 'ASN1' ? ASN1Signature::save($r, $s) : $signature;
+		$params = $format::load($signature);
+		if ( $params === false || count($params) != 2 ) {
+			return false;
+		}
+		extract($params);
 
-            $result = openssl_verify($message, $sig, $this->toString('PKCS8', ['namedCurve' => false]), $this->hash->getHash());
+		if ( self::$engines['OpenSSL'] && in_array($this->hash->getHash(), openssl_get_md_methods()) ) {
+			$sig = $format != 'ASN1' ? ASN1Signature::save($r, $s) : $signature;
 
-            if ($result != -1) {
-                return (bool) $result;
-            }
-        }
+			$result = openssl_verify($message, $sig, $this->toString('PKCS8', [ 'namedCurve' => false ]), $this->hash->getHash());
 
-        $n_1 = $order->subtract(self::$one);
-        if (!$r->between(self::$one, $n_1) || !$s->between(self::$one, $n_1)) {
-            return false;
-        }
+			if ( $result != -1 ) {
+				return (bool) $result;
+			}
+		}
 
-        $e = $this->hash->hash($message);
-        $e = new BigInteger($e, 256);
+		$n_1 = $order->subtract(self::$one);
+		if ( ! $r->between(self::$one, $n_1) || ! $s->between(self::$one, $n_1) ) {
+			return false;
+		}
 
-        $Ln = $this->hash->getLength() - $order->getLength();
-        $z = $Ln > 0 ? $e->bitwise_rightShift($Ln) : $e;
+		$e = $this->hash->hash($message);
+		$e = new BigInteger($e, 256);
 
-        $w = $s->modInverse($order);
-        list(, $u1) = $z->multiply($w)->divide($order);
-        list(, $u2) = $r->multiply($w)->divide($order);
+		$Ln = $this->hash->getLength() - $order->getLength();
+		$z = $Ln > 0 ? $e->bitwise_rightShift($Ln) : $e;
 
-        $u1 = $this->curve->convertInteger($u1);
-        $u2 = $this->curve->convertInteger($u2);
+		$w = $s->modInverse($order);
+		list(, $u1) = $z->multiply($w)->divide($order);
+		list(, $u2) = $r->multiply($w)->divide($order);
 
-        list($x1, $y1) = $this->curve->multiplyAddPoints(
-            [$this->curve->getBasePoint(), $this->QA],
-            [$u1, $u2]
-        );
+		$u1 = $this->curve->convertInteger($u1);
+		$u2 = $this->curve->convertInteger($u2);
 
-        $x1 = $x1->toBigInteger();
-        list(, $x1) = $x1->divide($order);
+		list($x1, $y1) = $this->curve->multiplyAddPoints(
+			[ $this->curve->getBasePoint(), $this->QA ],
+			[ $u1, $u2 ]
+		);
 
-        return $x1->equals($r);
-    }
+		$x1 = $x1->toBigInteger();
+		list(, $x1) = $x1->divide($order);
 
-    /**
-     * Returns the public key
-     *
-     * @param string $type
-     * @param array $options optional
-     * @return string
-     */
-    public function toString($type, array $options = [])
-    {
-        $type = self::validatePlugin('Keys', $type, 'savePublicKey');
+		return $x1->equals($r);
+	}
 
-        return $type::savePublicKey($this->curve, $this->QA, $options);
-    }
+	/**
+	 * Returns the public key
+	 *
+	 * @param string $type
+	 * @param array  $options optional
+	 * @return string
+	 */
+	public function toString( $type, array $options = [] ) {
+		$type = self::validatePlugin('Keys', $type, 'savePublicKey');
+
+		return $type::savePublicKey($this->curve, $this->QA, $options);
+	}
 }

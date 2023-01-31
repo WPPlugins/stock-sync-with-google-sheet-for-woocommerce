@@ -24,17 +24,17 @@ use phpseclib3\File\ASN1;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class CountryName
-{
-    const MAP = [
-        'type' => ASN1::TYPE_CHOICE,
-        // if class isn't present it's assumed to be \phpseclib3\File\ASN1::CLASS_UNIVERSAL or
-        // (if constant is present) \phpseclib3\File\ASN1::CLASS_CONTEXT_SPECIFIC
-        'class' => ASN1::CLASS_APPLICATION,
-        'cast' => 1,
-        'children' => [
-            'x121-dcc-code' => ['type' => ASN1::TYPE_NUMERIC_STRING],
-            'iso-3166-alpha2-code' => ['type' => ASN1::TYPE_PRINTABLE_STRING]
-        ]
-    ];
+abstract class CountryName {
+
+	const MAP = [
+		'type' => ASN1::TYPE_CHOICE,
+		// if class isn't present it's assumed to be \phpseclib3\File\ASN1::CLASS_UNIVERSAL or
+		// (if constant is present) \phpseclib3\File\ASN1::CLASS_CONTEXT_SPECIFIC
+		'class' => ASN1::CLASS_APPLICATION,
+		'cast' => 1,
+		'children' => [
+			'x121-dcc-code' => [ 'type' => ASN1::TYPE_NUMERIC_STRING ],
+			'iso-3166-alpha2-code' => [ 'type' => ASN1::TYPE_PRINTABLE_STRING ],
+		],
+	];
 }

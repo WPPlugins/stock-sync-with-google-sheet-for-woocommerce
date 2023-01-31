@@ -38,133 +38,130 @@ use phpseclib3\Math\BigInteger;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class PKCS8 extends Progenitor
-{
-    /**
-     * OID Name
-     *
-     * @var string
-     * @access private
-     */
-    const OID_NAME = 'id-dsa';
+abstract class PKCS8 extends Progenitor {
 
-    /**
-     * OID Value
-     *
-     * @var string
-     * @access private
-     */
-    const OID_VALUE = '1.2.840.10040.4.1';
+	/**
+	 * OID Name
+	 *
+	 * @var string
+	 * @access private
+	 */
+	const OID_NAME = 'id-dsa';
 
-    /**
-     * Child OIDs loaded
-     *
-     * @var bool
-     * @access private
-     */
-    protected static $childOIDsLoaded = false;
+	/**
+	 * OID Value
+	 *
+	 * @var string
+	 * @access private
+	 */
+	const OID_VALUE = '1.2.840.10040.4.1';
 
-    /**
-     * Break a public or private key down into its constituent components
-     *
-     * @access public
-     * @param string $key
-     * @param string $password optional
-     * @return array
-     */
-    public static function load($key, $password = '')
-    {
-        if (!Strings::is_stringable($key)) {
-            throw new \UnexpectedValueException('Key should be a string - not a ' . gettype($key));
-        }
+	/**
+	 * Child OIDs loaded
+	 *
+	 * @var bool
+	 * @access private
+	 */
+	protected static $childOIDsLoaded = false;
 
-        $isPublic = strpos($key, 'PUBLIC') !== false;
+	/**
+	 * Break a public or private key down into its constituent components
+	 *
+	 * @access public
+	 * @param string $key
+	 * @param string $password optional
+	 * @return array
+	 */
+	public static function load( $key, $password = '' ) {
+		if ( ! Strings::is_stringable($key) ) {
+			throw new \UnexpectedValueException('Key should be a string - not a ' . gettype($key));
+		}
 
-        $key = parent::load($key, $password);
+		$isPublic = strpos($key, 'PUBLIC') !== false;
 
-        $type = isset($key['privateKey']) ? 'privateKey' : 'publicKey';
+		$key = parent::load($key, $password);
 
-        switch (true) {
-            case !$isPublic && $type == 'publicKey':
-                throw new \UnexpectedValueException('Human readable string claims non-public key but DER encoded string claims public key');
-            case $isPublic && $type == 'privateKey':
-                throw new \UnexpectedValueException('Human readable string claims public key but DER encoded string claims private key');
-        }
+		$type = isset($key['privateKey']) ? 'privateKey' : 'publicKey';
 
-        $decoded = ASN1::decodeBER($key[$type . 'Algorithm']['parameters']->element);
-        if (empty($decoded)) {
-            throw new \RuntimeException('Unable to decode BER of parameters');
-        }
-        $components = ASN1::asn1map($decoded[0], Maps\DSAParams::MAP);
-        if (!is_array($components)) {
-            throw new \RuntimeException('Unable to perform ASN1 mapping on parameters');
-        }
+		switch ( true ) {
+			case ! $isPublic && $type == 'publicKey':
+				throw new \UnexpectedValueException('Human readable string claims non-public key but DER encoded string claims public key');
+			case $isPublic && $type == 'privateKey':
+				throw new \UnexpectedValueException('Human readable string claims public key but DER encoded string claims private key');
+		}
 
-        $decoded = ASN1::decodeBER($key[$type]);
-        if (empty($decoded)) {
-            throw new \RuntimeException('Unable to decode BER');
-        }
+		$decoded = ASN1::decodeBER($key[ $type . 'Algorithm' ]['parameters']->element);
+		if ( empty($decoded) ) {
+			throw new \RuntimeException('Unable to decode BER of parameters');
+		}
+		$components = ASN1::asn1map($decoded[0], Maps\DSAParams::MAP);
+		if ( ! is_array($components) ) {
+			throw new \RuntimeException('Unable to perform ASN1 mapping on parameters');
+		}
 
-        $var = $type == 'privateKey' ? 'x' : 'y';
-        $components[$var] = ASN1::asn1map($decoded[0], Maps\DSAPublicKey::MAP);
-        if (!$components[$var] instanceof BigInteger) {
-            throw new \RuntimeException('Unable to perform ASN1 mapping');
-        }
+		$decoded = ASN1::decodeBER($key[ $type ]);
+		if ( empty($decoded) ) {
+			throw new \RuntimeException('Unable to decode BER');
+		}
 
-        if (isset($key['meta'])) {
-            $components['meta'] = $key['meta'];
-        }
+		$var = $type == 'privateKey' ? 'x' : 'y';
+		$components[ $var ] = ASN1::asn1map($decoded[0], Maps\DSAPublicKey::MAP);
+		if ( ! $components[ $var ] instanceof BigInteger ) {
+			throw new \RuntimeException('Unable to perform ASN1 mapping');
+		}
 
-        return $components;
-    }
+		if ( isset($key['meta']) ) {
+			$components['meta'] = $key['meta'];
+		}
 
-    /**
-     * Convert a private key to the appropriate format.
-     *
-     * @access public
-     * @param \phpseclib3\Math\BigInteger $p
-     * @param \phpseclib3\Math\BigInteger $q
-     * @param \phpseclib3\Math\BigInteger $g
-     * @param \phpseclib3\Math\BigInteger $y
-     * @param \phpseclib3\Math\BigInteger $x
-     * @param string $password optional
-     * @param array $options optional
-     * @return string
-     */
-    public static function savePrivateKey(BigInteger $p, BigInteger $q, BigInteger $g, BigInteger $y, BigInteger $x, $password = '', array $options = [])
-    {
-        $params = [
-            'p' => $p,
-            'q' => $q,
-            'g' => $g
-        ];
-        $params = ASN1::encodeDER($params, Maps\DSAParams::MAP);
-        $params = new ASN1\Element($params);
-        $key = ASN1::encodeDER($x, Maps\DSAPublicKey::MAP);
-        return self::wrapPrivateKey($key, [], $params, $password, null, '', $options);
-    }
+		return $components;
+	}
 
-    /**
-     * Convert a public key to the appropriate format
-     *
-     * @access public
-     * @param \phpseclib3\Math\BigInteger $p
-     * @param \phpseclib3\Math\BigInteger $q
-     * @param \phpseclib3\Math\BigInteger $g
-     * @param \phpseclib3\Math\BigInteger $y
-     * @param array $options optional
-     * @return string
-     */
-    public static function savePublicKey(BigInteger $p, BigInteger $q, BigInteger $g, BigInteger $y, array $options = [])
-    {
-        $params = [
-            'p' => $p,
-            'q' => $q,
-            'g' => $g
-        ];
-        $params = ASN1::encodeDER($params, Maps\DSAParams::MAP);
-        $params = new ASN1\Element($params);
-        $key = ASN1::encodeDER($y, Maps\DSAPublicKey::MAP);
-        return self::wrapPublicKey($key, $params);
-    }
+	/**
+	 * Convert a private key to the appropriate format.
+	 *
+	 * @access public
+	 * @param \phpseclib3\Math\BigInteger $p
+	 * @param \phpseclib3\Math\BigInteger $q
+	 * @param \phpseclib3\Math\BigInteger $g
+	 * @param \phpseclib3\Math\BigInteger $y
+	 * @param \phpseclib3\Math\BigInteger $x
+	 * @param string                      $password optional
+	 * @param array                       $options optional
+	 * @return string
+	 */
+	public static function savePrivateKey( BigInteger $p, BigInteger $q, BigInteger $g, BigInteger $y, BigInteger $x, $password = '', array $options = [] ) {
+		$params = [
+			'p' => $p,
+			'q' => $q,
+			'g' => $g,
+		];
+		$params = ASN1::encodeDER($params, Maps\DSAParams::MAP);
+		$params = new ASN1\Element($params);
+		$key = ASN1::encodeDER($x, Maps\DSAPublicKey::MAP);
+		return self::wrapPrivateKey($key, [], $params, $password, null, '', $options);
+	}
+
+	/**
+	 * Convert a public key to the appropriate format
+	 *
+	 * @access public
+	 * @param \phpseclib3\Math\BigInteger $p
+	 * @param \phpseclib3\Math\BigInteger $q
+	 * @param \phpseclib3\Math\BigInteger $g
+	 * @param \phpseclib3\Math\BigInteger $y
+	 * @param array                       $options optional
+	 * @return string
+	 */
+	public static function savePublicKey( BigInteger $p, BigInteger $q, BigInteger $g, BigInteger $y, array $options = [] ) {
+		$params = [
+			'p' => $p,
+			'q' => $q,
+			'g' => $g,
+		];
+		$params = ASN1::encodeDER($params, Maps\DSAParams::MAP);
+		$params = new ASN1\Element($params);
+		$key = ASN1::encodeDER($y, Maps\DSAPublicKey::MAP);
+		return self::wrapPublicKey($key, $params);
+	}
 }

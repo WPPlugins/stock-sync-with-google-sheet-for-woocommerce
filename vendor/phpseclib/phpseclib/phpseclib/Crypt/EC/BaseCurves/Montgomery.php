@@ -38,246 +38,238 @@ use phpseclib3\Math\PrimeField\Integer as PrimeInteger;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-class Montgomery extends Base
-{
-    /**
-     * Prime Field Integer factory
-     *
-     * @var \phpseclib3\Math\PrimeField
-     */
-    protected $factory;
+class Montgomery extends Base {
 
-    /**
-     * Cofficient for x
-     *
-     * @var object
-     */
-    protected $a;
+	/**
+	 * Prime Field Integer factory
+	 *
+	 * @var \phpseclib3\Math\PrimeField
+	 */
+	protected $factory;
 
-    /**
-     * Constant used for point doubling
-     *
-     * @var object
-     */
-    protected $a24;
+	/**
+	 * Cofficient for x
+	 *
+	 * @var object
+	 */
+	protected $a;
 
-    /**
-     * The Number Zero
-     *
-     * @var object
-     */
-    protected $zero;
+	/**
+	 * Constant used for point doubling
+	 *
+	 * @var object
+	 */
+	protected $a24;
 
-    /**
-     * The Number One
-     *
-     * @var object
-     */
-    protected $one;
+	/**
+	 * The Number Zero
+	 *
+	 * @var object
+	 */
+	protected $zero;
 
-    /**
-     * Base Point
-     *
-     * @var object
-     */
-    protected $p;
+	/**
+	 * The Number One
+	 *
+	 * @var object
+	 */
+	protected $one;
 
-    /**
-     * The modulo
-     *
-     * @var BigInteger
-     */
-    protected $modulo;
+	/**
+	 * Base Point
+	 *
+	 * @var object
+	 */
+	protected $p;
 
-    /**
-     * The Order
-     *
-     * @var BigInteger
-     */
-    protected $order;
+	/**
+	 * The modulo
+	 *
+	 * @var BigInteger
+	 */
+	protected $modulo;
 
-    /**
-     * Sets the modulo
-     */
-    public function setModulo(BigInteger $modulo)
-    {
-        $this->modulo = $modulo;
-        $this->factory = new PrimeField($modulo);
-        $this->zero = $this->factory->newInteger(new BigInteger());
-        $this->one = $this->factory->newInteger(new BigInteger(1));
-    }
+	/**
+	 * The Order
+	 *
+	 * @var BigInteger
+	 */
+	protected $order;
 
-    /**
-     * Set coefficients a
-     */
-    public function setCoefficients(BigInteger $a)
-    {
-        if (!isset($this->factory)) {
-            throw new \RuntimeException('setModulo needs to be called before this method');
-        }
-        $this->a = $this->factory->newInteger($a);
-        $two = $this->factory->newInteger(new BigInteger(2));
-        $four = $this->factory->newInteger(new BigInteger(4));
-        $this->a24 = $this->a->subtract($two)->divide($four);
-    }
+	/**
+	 * Sets the modulo
+	 */
+	public function setModulo( BigInteger $modulo ) {
+		$this->modulo = $modulo;
+		$this->factory = new PrimeField($modulo);
+		$this->zero = $this->factory->newInteger(new BigInteger());
+		$this->one = $this->factory->newInteger(new BigInteger(1));
+	}
 
-    /**
-     * Set x and y coordinates for the base point
-     *
-     * @param BigInteger|PrimeInteger $x
-     * @param BigInteger|PrimeInteger $y
-     * @return PrimeInteger[]
-     */
-    public function setBasePoint($x, $y)
-    {
-        switch (true) {
-            case !$x instanceof BigInteger && !$x instanceof PrimeInteger:
-                throw new \UnexpectedValueException('Argument 1 passed to Prime::setBasePoint() must be an instance of either BigInteger or PrimeField\Integer');
-            case !$y instanceof BigInteger && !$y instanceof PrimeInteger:
-                throw new \UnexpectedValueException('Argument 2 passed to Prime::setBasePoint() must be an instance of either BigInteger or PrimeField\Integer');
-        }
-        if (!isset($this->factory)) {
-            throw new \RuntimeException('setModulo needs to be called before this method');
-        }
-        $this->p = [
-            $x instanceof BigInteger ? $this->factory->newInteger($x) : $x,
-            $y instanceof BigInteger ? $this->factory->newInteger($y) : $y
-        ];
-    }
+	/**
+	 * Set coefficients a
+	 */
+	public function setCoefficients( BigInteger $a ) {
+		if ( ! isset($this->factory) ) {
+			throw new \RuntimeException('setModulo needs to be called before this method');
+		}
+		$this->a = $this->factory->newInteger($a);
+		$two = $this->factory->newInteger(new BigInteger(2));
+		$four = $this->factory->newInteger(new BigInteger(4));
+		$this->a24 = $this->a->subtract($two)->divide($four);
+	}
 
-    /**
-     * Retrieve the base point as an array
-     *
-     * @return array
-     */
-    public function getBasePoint()
-    {
-        if (!isset($this->factory)) {
-            throw new \RuntimeException('setModulo needs to be called before this method');
-        }
-        /*
-        if (!isset($this->p)) {
-            throw new \RuntimeException('setBasePoint needs to be called before this method');
-        }
-        */
-        return $this->p;
-    }
+	/**
+	 * Set x and y coordinates for the base point
+	 *
+	 * @param BigInteger|PrimeInteger $x
+	 * @param BigInteger|PrimeInteger $y
+	 * @return PrimeInteger[]
+	 */
+	public function setBasePoint( $x, $y ) {
+		switch ( true ) {
+			case ! $x instanceof BigInteger && ! $x instanceof PrimeInteger:
+				throw new \UnexpectedValueException('Argument 1 passed to Prime::setBasePoint() must be an instance of either BigInteger or PrimeField\Integer');
+			case ! $y instanceof BigInteger && ! $y instanceof PrimeInteger:
+				throw new \UnexpectedValueException('Argument 2 passed to Prime::setBasePoint() must be an instance of either BigInteger or PrimeField\Integer');
+		}
+		if ( ! isset($this->factory) ) {
+			throw new \RuntimeException('setModulo needs to be called before this method');
+		}
+		$this->p = [
+			$x instanceof BigInteger ? $this->factory->newInteger($x) : $x,
+			$y instanceof BigInteger ? $this->factory->newInteger($y) : $y,
+		];
+	}
 
-    /**
-     * Doubles and adds a point on a curve
-     *
-     * See https://tools.ietf.org/html/draft-ietf-tls-curve25519-01#appendix-A.1.3
-     *
-     * @return FiniteField[][]
-     */
-    private function doubleAndAddPoint(array $p, array $q, PrimeInteger $x1)
-    {
-        if (!isset($this->factory)) {
-            throw new \RuntimeException('setModulo needs to be called before this method');
-        }
+	/**
+	 * Retrieve the base point as an array
+	 *
+	 * @return array
+	 */
+	public function getBasePoint() {
+		if ( ! isset($this->factory) ) {
+			throw new \RuntimeException('setModulo needs to be called before this method');
+		}
+		/*
+		if (!isset($this->p)) {
+			throw new \RuntimeException('setBasePoint needs to be called before this method');
+		}
+		*/
+		return $this->p;
+	}
 
-        if (!count($p) || !count($q)) {
-            return [];
-        }
+	/**
+	 * Doubles and adds a point on a curve
+	 *
+	 * See https://tools.ietf.org/html/draft-ietf-tls-curve25519-01#appendix-A.1.3
+	 *
+	 * @return FiniteField[][]
+	 */
+	private function doubleAndAddPoint( array $p, array $q, PrimeInteger $x1 ) {
+		if ( ! isset($this->factory) ) {
+			throw new \RuntimeException('setModulo needs to be called before this method');
+		}
 
-        if (!isset($p[1])) {
-            throw new \RuntimeException('Affine coordinates need to be manually converted to XZ coordinates');
-        }
+		if ( ! count($p) || ! count($q) ) {
+			return [];
+		}
 
-        list($x2, $z2) = $p;
-        list($x3, $z3) = $q;
+		if ( ! isset($p[1]) ) {
+			throw new \RuntimeException('Affine coordinates need to be manually converted to XZ coordinates');
+		}
 
-        $a = $x2->add($z2);
-        $aa = $a->multiply($a);
-        $b = $x2->subtract($z2);
-        $bb = $b->multiply($b);
-        $e = $aa->subtract($bb);
-        $c = $x3->add($z3);
-        $d = $x3->subtract($z3);
-        $da = $d->multiply($a);
-        $cb = $c->multiply($b);
-        $temp = $da->add($cb);
-        $x5 = $temp->multiply($temp);
-        $temp = $da->subtract($cb);
-        $z5 = $x1->multiply($temp->multiply($temp));
-        $x4 = $aa->multiply($bb);
-        $temp = static::class == Curve25519::class ? $bb : $aa;
-        $z4 = $e->multiply($temp->add($this->a24->multiply($e)));
+		list($x2, $z2) = $p;
+		list($x3, $z3) = $q;
 
-        return [
-            [$x4, $z4],
-            [$x5, $z5]
-        ];
-    }
+		$a = $x2->add($z2);
+		$aa = $a->multiply($a);
+		$b = $x2->subtract($z2);
+		$bb = $b->multiply($b);
+		$e = $aa->subtract($bb);
+		$c = $x3->add($z3);
+		$d = $x3->subtract($z3);
+		$da = $d->multiply($a);
+		$cb = $c->multiply($b);
+		$temp = $da->add($cb);
+		$x5 = $temp->multiply($temp);
+		$temp = $da->subtract($cb);
+		$z5 = $x1->multiply($temp->multiply($temp));
+		$x4 = $aa->multiply($bb);
+		$temp = static::class == Curve25519::class ? $bb : $aa;
+		$z4 = $e->multiply($temp->add($this->a24->multiply($e)));
 
-    /**
-     * Multiply a point on the curve by a scalar
-     *
-     * Uses the montgomery ladder technique as described here:
-     *
-     * https://en.wikipedia.org/wiki/Elliptic_curve_point_multiplication#Montgomery_ladder
-     * https://github.com/phpecc/phpecc/issues/16#issuecomment-59176772
-     *
-     * @return array
-     */
-    public function multiplyPoint(array $p, BigInteger $d)
-    {
-        $p1 = [$this->one, $this->zero];
-        $alreadyInternal = isset($x[1]);
-        $p2 = $this->convertToInternal($p);
-        $x = $p[0];
+		return [
+			[ $x4, $z4 ],
+			[ $x5, $z5 ],
+		];
+	}
 
-        $b = $d->toBits();
-        $b = str_pad($b, 256, '0', STR_PAD_LEFT);
-        for ($i = 0; $i < strlen($b); $i++) {
-            $b_i = (int) $b[$i];
-            if ($b_i) {
-                list($p2, $p1) = $this->doubleAndAddPoint($p2, $p1, $x);
-            } else {
-                list($p1, $p2) = $this->doubleAndAddPoint($p1, $p2, $x);
-            }
-        }
+	/**
+	 * Multiply a point on the curve by a scalar
+	 *
+	 * Uses the montgomery ladder technique as described here:
+	 *
+	 * https://en.wikipedia.org/wiki/Elliptic_curve_point_multiplication#Montgomery_ladder
+	 * https://github.com/phpecc/phpecc/issues/16#issuecomment-59176772
+	 *
+	 * @return array
+	 */
+	public function multiplyPoint( array $p, BigInteger $d ) {
+		$p1 = [ $this->one, $this->zero ];
+		$alreadyInternal = isset($x[1]);
+		$p2 = $this->convertToInternal($p);
+		$x = $p[0];
 
-        return $alreadyInternal ? $p1 : $this->convertToAffine($p1);
-    }
+		$b = $d->toBits();
+		$b = str_pad($b, 256, '0', STR_PAD_LEFT);
+		for ( $i = 0; $i < strlen($b); $i++ ) {
+			$b_i = (int) $b[ $i ];
+			if ( $b_i ) {
+				list($p2, $p1) = $this->doubleAndAddPoint($p2, $p1, $x);
+			} else {
+				list($p1, $p2) = $this->doubleAndAddPoint($p1, $p2, $x);
+			}
+		}
 
-    /**
-     * Converts an affine point to an XZ coordinate
-     *
-     * From https://hyperelliptic.org/EFD/g1p/auto-montgom-xz.html
-     *
-     * XZ coordinates represent x y as X Z satsfying the following equations:
-     *
-     *   x=X/Z
-     *
-     * @return \phpseclib3\Math\PrimeField\Integer[]
-     */
-    public function convertToInternal(array $p)
-    {
-        if (empty($p)) {
-            return [clone $this->zero, clone $this->one];
-        }
+		return $alreadyInternal ? $p1 : $this->convertToAffine($p1);
+	}
 
-        if (isset($p[1])) {
-            return $p;
-        }
+	/**
+	 * Converts an affine point to an XZ coordinate
+	 *
+	 * From https://hyperelliptic.org/EFD/g1p/auto-montgom-xz.html
+	 *
+	 * XZ coordinates represent x y as X Z satsfying the following equations:
+	 *
+	 *   x=X/Z
+	 *
+	 * @return \phpseclib3\Math\PrimeField\Integer[]
+	 */
+	public function convertToInternal( array $p ) {
+		if ( empty($p) ) {
+			return [ clone $this->zero, clone $this->one ];
+		}
 
-        $p[1] = clone $this->one;
+		if ( isset($p[1]) ) {
+			return $p;
+		}
 
-        return $p;
-    }
+		$p[1] = clone $this->one;
 
-    /**
-     * Returns the affine point
-     *
-     * @return \phpseclib3\Math\PrimeField\Integer[]
-     */
-    public function convertToAffine(array $p)
-    {
-        if (!isset($p[1])) {
-            return $p;
-        }
-        list($x, $z) = $p;
-        return [$x->divide($z)];
-    }
+		return $p;
+	}
+
+	/**
+	 * Returns the affine point
+	 *
+	 * @return \phpseclib3\Math\PrimeField\Integer[]
+	 */
+	public function convertToAffine( array $p ) {
+		if ( ! isset($p[1]) ) {
+			return $p;
+		}
+		list($x, $z) = $p;
+		return [ $x->divide($z) ];
+	}
 }

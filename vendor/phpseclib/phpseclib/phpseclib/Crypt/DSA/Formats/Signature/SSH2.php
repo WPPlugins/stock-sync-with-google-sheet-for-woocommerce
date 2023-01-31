@@ -27,54 +27,52 @@ use phpseclib3\Math\BigInteger;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class SSH2
-{
-    /**
-     * Loads a signature
-     *
-     * @access public
-     * @param string $sig
-     * @return mixed
-     */
-    public static function load($sig)
-    {
-        if (!is_string($sig)) {
-            return false;
-        }
+abstract class SSH2 {
 
-        $result = Strings::unpackSSH2('ss', $sig);
-        if ($result === false) {
-            return false;
-        }
-        list($type, $blob) = $result;
-        if ($type != 'ssh-dss' || strlen($blob) != 40) {
-            return false;
-        }
+	/**
+	 * Loads a signature
+	 *
+	 * @access public
+	 * @param string $sig
+	 * @return mixed
+	 */
+	public static function load( $sig ) {
+		if ( ! is_string($sig) ) {
+			return false;
+		}
 
-        return [
-            'r' => new BigInteger(substr($blob, 0, 20), 256),
-            's' => new BigInteger(substr($blob, 20), 256)
-        ];
-    }
+		$result = Strings::unpackSSH2('ss', $sig);
+		if ( $result === false ) {
+			return false;
+		}
+		list($type, $blob) = $result;
+		if ( $type != 'ssh-dss' || strlen($blob) != 40 ) {
+			return false;
+		}
 
-    /**
-     * Returns a signature in the appropriate format
-     *
-     * @access public
-     * @param \phpseclib3\Math\BigInteger $r
-     * @param \phpseclib3\Math\BigInteger $s
-     * @return string
-     */
-    public static function save(BigInteger $r, BigInteger $s)
-    {
-        if ($r->getLength() > 160 || $s->getLength() > 160) {
-            return false;
-        }
-        return Strings::packSSH2(
-            'ss',
-            'ssh-dss',
-            str_pad($r->toBytes(), 20, "\0", STR_PAD_LEFT) .
-            str_pad($s->toBytes(), 20, "\0", STR_PAD_LEFT)
-        );
-    }
+		return [
+			'r' => new BigInteger(substr($blob, 0, 20), 256),
+			's' => new BigInteger(substr($blob, 20), 256),
+		];
+	}
+
+	/**
+	 * Returns a signature in the appropriate format
+	 *
+	 * @access public
+	 * @param \phpseclib3\Math\BigInteger $r
+	 * @param \phpseclib3\Math\BigInteger $s
+	 * @return string
+	 */
+	public static function save( BigInteger $r, BigInteger $s ) {
+		if ( $r->getLength() > 160 || $s->getLength() > 160 ) {
+			return false;
+		}
+		return Strings::packSSH2(
+			'ss',
+			'ssh-dss',
+			str_pad($r->toBytes(), 20, "\0", STR_PAD_LEFT) .
+			str_pad($s->toBytes(), 20, "\0", STR_PAD_LEFT)
+		);
+	}
 }

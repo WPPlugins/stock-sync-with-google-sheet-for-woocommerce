@@ -24,6 +24,6 @@ use phpseclib3\Math\BigInteger\Engines\BCMath\Reductions\Barrett;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class DefaultEngine extends Barrett
-{
+abstract class DefaultEngine extends Barrett {
+
 }

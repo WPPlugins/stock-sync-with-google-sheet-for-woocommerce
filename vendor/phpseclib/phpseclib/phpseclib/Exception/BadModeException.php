@@ -21,6 +21,6 @@ namespace phpseclib3\Exception;
  * @package BadModeException
  * @author  Jim Wigginton <terrafrost@php.net>
  */
-class BadModeException extends \RuntimeException
-{
+class BadModeException extends \RuntimeException {
+
 }

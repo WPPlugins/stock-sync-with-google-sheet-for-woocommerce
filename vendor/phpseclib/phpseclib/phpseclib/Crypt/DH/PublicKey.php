@@ -23,31 +23,29 @@ use phpseclib3\Crypt\DH;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-class PublicKey extends DH
-{
-    use Common\Traits\Fingerprint;
+class PublicKey extends DH {
 
-    /**
-     * Returns the public key
-     *
-     * @param string $type
-     * @param array $options optional
-     * @return string
-     */
-    public function toString($type, array $options = [])
-    {
-        $type = self::validatePlugin('Keys', $type, 'savePublicKey');
+	use Common\Traits\Fingerprint;
 
-        return $type::savePublicKey($this->prime, $this->base, $this->publicKey, $options);
-    }
+	/**
+	 * Returns the public key
+	 *
+	 * @param string $type
+	 * @param array  $options optional
+	 * @return string
+	 */
+	public function toString( $type, array $options = [] ) {
+		$type = self::validatePlugin('Keys', $type, 'savePublicKey');
 
-    /**
-     * Returns the public key as a BigInteger
-     *
-     * @return \phpseclib3\Math\BigInteger
-     */
-    public function toBigInteger()
-    {
-        return $this->publicKey;
-    }
+		return $type::savePublicKey($this->prime, $this->base, $this->publicKey, $options);
+	}
+
+	/**
+	 * Returns the public key as a BigInteger
+	 *
+	 * @return \phpseclib3\Math\BigInteger
+	 */
+	public function toBigInteger() {
+		return $this->publicKey;
+	}
 }

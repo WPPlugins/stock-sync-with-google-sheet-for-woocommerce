@@ -21,6 +21,6 @@ namespace phpseclib3\Exception;
  * @package UnsupportedOperationException
  * @author  Jim Wigginton <terrafrost@php.net>
  */
-class UnsupportedOperationException extends \RuntimeException
-{
+class UnsupportedOperationException extends \RuntimeException {
+
 }

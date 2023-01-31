@@ -27,74 +27,72 @@ use phpseclib3\Math\BigInteger;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class SSH2
-{
-    /**
-     * Loads a signature
-     *
-     * @access public
-     * @param string $sig
-     * @return mixed
-     */
-    public static function load($sig)
-    {
-        if (!is_string($sig)) {
-            return false;
-        }
+abstract class SSH2 {
 
-        $result = Strings::unpackSSH2('ss', $sig);
-        if ($result === false) {
-            return false;
-        }
-        list($type, $blob) = $result;
-        switch ($type) {
-            // see https://tools.ietf.org/html/rfc5656#section-3.1.2
-            case 'ecdsa-sha2-nistp256':
-            case 'ecdsa-sha2-nistp384':
-            case 'ecdsa-sha2-nistp521':
-                break;
-            default:
-                return false;
-        }
+	/**
+	 * Loads a signature
+	 *
+	 * @access public
+	 * @param string $sig
+	 * @return mixed
+	 */
+	public static function load( $sig ) {
+		if ( ! is_string($sig) ) {
+			return false;
+		}
 
-        $result = Strings::unpackSSH2('ii', $blob);
-        if ($result === false) {
-            return false;
-        }
+		$result = Strings::unpackSSH2('ss', $sig);
+		if ( $result === false ) {
+			return false;
+		}
+		list($type, $blob) = $result;
+		switch ( $type ) {
+			// see https://tools.ietf.org/html/rfc5656#section-3.1.2
+			case 'ecdsa-sha2-nistp256':
+			case 'ecdsa-sha2-nistp384':
+			case 'ecdsa-sha2-nistp521':
+				break;
+			default:
+				return false;
+		}
 
-        return [
-            'r' => $result[0],
-            's' => $result[1]
-        ];
-    }
+		$result = Strings::unpackSSH2('ii', $blob);
+		if ( $result === false ) {
+			return false;
+		}
 
-    /**
-     * Returns a signature in the appropriate format
-     *
-     * @access public
-     * @param \phpseclib3\Math\BigInteger $r
-     * @param \phpseclib3\Math\BigInteger $s
-     * @param string $curve
-     * @return string
-     */
-    public static function save(BigInteger $r, BigInteger $s, $curve)
-    {
-        switch ($curve) {
-            case 'secp256r1':
-                $curve = 'nistp256';
-                break;
-            case 'secp384r1':
-                $curve = 'nistp384';
-                break;
-            case 'secp521r1':
-                $curve = 'nistp521';
-                break;
-            default:
-                return false;
-        }
+		return [
+			'r' => $result[0],
+			's' => $result[1],
+		];
+	}
 
-        $blob = Strings::packSSH2('ii', $r, $s);
+	/**
+	 * Returns a signature in the appropriate format
+	 *
+	 * @access public
+	 * @param \phpseclib3\Math\BigInteger $r
+	 * @param \phpseclib3\Math\BigInteger $s
+	 * @param string                      $curve
+	 * @return string
+	 */
+	public static function save( BigInteger $r, BigInteger $s, $curve ) {
+		switch ( $curve ) {
+			case 'secp256r1':
+				$curve = 'nistp256';
+				break;
+			case 'secp384r1':
+				$curve = 'nistp384';
+				break;
+			case 'secp521r1':
+				$curve = 'nistp521';
+				break;
+			default:
+				return false;
+		}
 
-        return Strings::packSSH2('ss', 'ecdsa-sha2-' . $curve, $blob);
-    }
+		$blob = Strings::packSSH2('ii', $r, $s);
+
+		return Strings::packSSH2('ss', 'ecdsa-sha2-' . $curve, $blob);
+	}
 }

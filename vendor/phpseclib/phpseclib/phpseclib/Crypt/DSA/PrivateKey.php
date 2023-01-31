@@ -25,135 +25,132 @@ use phpseclib3\Math\BigInteger;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-class PrivateKey extends DSA implements Common\PrivateKey
-{
-    use Common\Traits\PasswordProtected;
+class PrivateKey extends DSA implements Common\PrivateKey {
 
-    /**
-     * DSA secret exponent x
-     *
-     * @var \phpseclib3\Math\BigInteger
-     * @access private
-     */
-    protected $x;
+	use Common\Traits\PasswordProtected;
 
-    /**
-     * Returns the public key
-     *
-     * If you do "openssl rsa -in private.rsa -pubout -outform PEM" you get a PKCS8 formatted key
-     * that contains a publicKeyAlgorithm AlgorithmIdentifier and a publicKey BIT STRING.
-     * An AlgorithmIdentifier contains an OID and a parameters field. With RSA public keys this
-     * parameters field is NULL. With DSA PKCS8 public keys it is not - it contains the p, q and g
-     * variables. The publicKey BIT STRING contains, simply, the y variable. This can be verified
-     * by getting a DSA PKCS8 public key:
-     *
-     * "openssl dsa -in private.dsa -pubout -outform PEM"
-     *
-     * ie. just swap out rsa with dsa in the rsa command above.
-     *
-     * A PKCS1 public key corresponds to the publicKey portion of the PKCS8 key. In the case of RSA
-     * the publicKey portion /is/ the key. In the case of DSA it is not. You cannot verify a signature
-     * without the parameters and the PKCS1 DSA public key format does not include the parameters.
-     *
-     * @see self::getPrivateKey()
-     * @access public
-     * @return mixed
-     */
-    public function getPublicKey()
-    {
-        $type = self::validatePlugin('Keys', 'PKCS8', 'savePublicKey');
+	/**
+	 * DSA secret exponent x
+	 *
+	 * @var \phpseclib3\Math\BigInteger
+	 * @access private
+	 */
+	protected $x;
 
-        if (!isset($this->y)) {
-            $this->y = $this->g->powMod($this->x, $this->p);
-        }
+	/**
+	 * Returns the public key
+	 *
+	 * If you do "openssl rsa -in private.rsa -pubout -outform PEM" you get a PKCS8 formatted key
+	 * that contains a publicKeyAlgorithm AlgorithmIdentifier and a publicKey BIT STRING.
+	 * An AlgorithmIdentifier contains an OID and a parameters field. With RSA public keys this
+	 * parameters field is NULL. With DSA PKCS8 public keys it is not - it contains the p, q and g
+	 * variables. The publicKey BIT STRING contains, simply, the y variable. This can be verified
+	 * by getting a DSA PKCS8 public key:
+	 *
+	 * "openssl dsa -in private.dsa -pubout -outform PEM"
+	 *
+	 * ie. just swap out rsa with dsa in the rsa command above.
+	 *
+	 * A PKCS1 public key corresponds to the publicKey portion of the PKCS8 key. In the case of RSA
+	 * the publicKey portion /is/ the key. In the case of DSA it is not. You cannot verify a signature
+	 * without the parameters and the PKCS1 DSA public key format does not include the parameters.
+	 *
+	 * @see self::getPrivateKey()
+	 * @access public
+	 * @return mixed
+	 */
+	public function getPublicKey() {
+		$type = self::validatePlugin('Keys', 'PKCS8', 'savePublicKey');
 
-        $key = $type::savePublicKey($this->p, $this->q, $this->g, $this->y);
+		if ( ! isset($this->y) ) {
+			$this->y = $this->g->powMod($this->x, $this->p);
+		}
 
-        return DSA::loadFormat('PKCS8', $key)
-            ->withHash($this->hash->getHash())
-            ->withSignatureFormat($this->shortFormat);
-    }
+		$key = $type::savePublicKey($this->p, $this->q, $this->g, $this->y);
 
-    /**
-     * Create a signature
-     *
-     * @see self::verify()
-     * @access public
-     * @param string $message
-     * @return mixed
-     */
-    public function sign($message)
-    {
-        $format = $this->sigFormat;
+		return DSA::loadFormat('PKCS8', $key)
+			->withHash($this->hash->getHash())
+			->withSignatureFormat($this->shortFormat);
+	}
 
-        if (self::$engines['OpenSSL'] && in_array($this->hash->getHash(), openssl_get_md_methods())) {
-            $signature = '';
-            $result = openssl_sign($message, $signature, $this->toString('PKCS8'), $this->hash->getHash());
+	/**
+	 * Create a signature
+	 *
+	 * @see self::verify()
+	 * @access public
+	 * @param string $message
+	 * @return mixed
+	 */
+	public function sign( $message ) {
+		$format = $this->sigFormat;
 
-            if ($result) {
-                if ($this->shortFormat == 'ASN1') {
-                    return $signature;
-                }
+		if ( self::$engines['OpenSSL'] && in_array($this->hash->getHash(), openssl_get_md_methods()) ) {
+			$signature = '';
+			$result = openssl_sign($message, $signature, $this->toString('PKCS8'), $this->hash->getHash());
 
-                extract(ASN1Signature::load($signature));
+			if ( $result ) {
+				if ( $this->shortFormat == 'ASN1' ) {
+					return $signature;
+				}
 
-                return $format::save($r, $s);
-            }
-        }
+				extract(ASN1Signature::load($signature));
 
-        $h = $this->hash->hash($message);
-        $h = $this->bits2int($h);
+				return $format::save($r, $s);
+			}
+		}
 
-        while (true) {
-            $k = BigInteger::randomRange(self::$one, $this->q->subtract(self::$one));
-            $r = $this->g->powMod($k, $this->p);
-            list(, $r) = $r->divide($this->q);
-            if ($r->equals(self::$zero)) {
-                continue;
-            }
-            $kinv = $k->modInverse($this->q);
-            $temp = $h->add($this->x->multiply($r));
-            $temp = $kinv->multiply($temp);
-            list(, $s) = $temp->divide($this->q);
-            if (!$s->equals(self::$zero)) {
-                break;
-            }
-        }
+		$h = $this->hash->hash($message);
+		$h = $this->bits2int($h);
 
-        // the following is an RFC6979 compliant implementation of deterministic DSA
-        // it's unused because it's mainly intended for use when a good CSPRNG isn't
-        // available. if phpseclib's CSPRNG isn't good then even key generation is
-        // suspect
-        /*
-        $h1 = $this->hash->hash($message);
-        $k = $this->computek($h1);
-        $r = $this->g->powMod($k, $this->p);
-        list(, $r) = $r->divide($this->q);
-        $kinv = $k->modInverse($this->q);
-        $h1 = $this->bits2int($h1);
-        $temp = $h1->add($this->x->multiply($r));
-        $temp = $kinv->multiply($temp);
-        list(, $s) = $temp->divide($this->q);
-        */
+		while ( true ) {
+			$k = BigInteger::randomRange(self::$one, $this->q->subtract(self::$one));
+			$r = $this->g->powMod($k, $this->p);
+			list(, $r) = $r->divide($this->q);
+			if ( $r->equals(self::$zero) ) {
+				continue;
+			}
+			$kinv = $k->modInverse($this->q);
+			$temp = $h->add($this->x->multiply($r));
+			$temp = $kinv->multiply($temp);
+			list(, $s) = $temp->divide($this->q);
+			if ( ! $s->equals(self::$zero) ) {
+				break;
+			}
+		}
 
-        return $format::save($r, $s);
-    }
+		// the following is an RFC6979 compliant implementation of deterministic DSA
+		// it's unused because it's mainly intended for use when a good CSPRNG isn't
+		// available. if phpseclib's CSPRNG isn't good then even key generation is
+		// suspect
+		/*
+		$h1 = $this->hash->hash($message);
+		$k = $this->computek($h1);
+		$r = $this->g->powMod($k, $this->p);
+		list(, $r) = $r->divide($this->q);
+		$kinv = $k->modInverse($this->q);
+		$h1 = $this->bits2int($h1);
+		$temp = $h1->add($this->x->multiply($r));
+		$temp = $kinv->multiply($temp);
+		list(, $s) = $temp->divide($this->q);
+		*/
 
-    /**
-     * Returns the private key
-     *
-     * @param string $type
-     * @param array $options optional
-     * @return string
-     */
-    public function toString($type, array $options = [])
-    {
-        $type = self::validatePlugin('Keys', $type, 'savePrivateKey');
+		return $format::save($r, $s);
+	}
 
-        if (!isset($this->y)) {
-            $this->y = $this->g->powMod($this->x, $this->p);
-        }
+	/**
+	 * Returns the private key
+	 *
+	 * @param string $type
+	 * @param array  $options optional
+	 * @return string
+	 */
+	public function toString( $type, array $options = [] ) {
+		$type = self::validatePlugin('Keys', $type, 'savePrivateKey');
 
-        return $type::savePrivateKey($this->p, $this->q, $this->g, $this->y, $this->x, $this->password, $options);
-    }
+		if ( ! isset($this->y) ) {
+			$this->y = $this->g->powMod($this->x, $this->p);
+		}
+
+		return $type::savePrivateKey($this->p, $this->q, $this->g, $this->y, $this->x, $this->password, $options);
+	}
 }

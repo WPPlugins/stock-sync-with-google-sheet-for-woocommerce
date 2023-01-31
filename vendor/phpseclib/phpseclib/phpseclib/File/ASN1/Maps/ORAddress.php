@@ -24,14 +24,14 @@ use phpseclib3\File\ASN1;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class ORAddress
-{
-    const MAP = [
-        'type' => ASN1::TYPE_SEQUENCE,
-        'children' => [
-            'built-in-standard-attributes' => BuiltInStandardAttributes::MAP,
-            'built-in-domain-defined-attributes' => ['optional' => true] + BuiltInDomainDefinedAttributes::MAP,
-            'extension-attributes' => ['optional' => true] + ExtensionAttributes::MAP
-        ]
-    ];
+abstract class ORAddress {
+
+	const MAP = [
+		'type' => ASN1::TYPE_SEQUENCE,
+		'children' => [
+			'built-in-standard-attributes' => BuiltInStandardAttributes::MAP,
+			'built-in-domain-defined-attributes' => [ 'optional' => true ] + BuiltInDomainDefinedAttributes::MAP,
+			'extension-attributes' => [ 'optional' => true ] + ExtensionAttributes::MAP,
+		],
+	];
 }

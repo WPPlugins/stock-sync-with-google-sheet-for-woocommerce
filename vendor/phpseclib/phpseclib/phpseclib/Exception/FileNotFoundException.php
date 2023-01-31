@@ -21,6 +21,6 @@ namespace phpseclib3\Exception;
  * @package FileNotFoundException
  * @author  Jim Wigginton <terrafrost@php.net>
  */
-class FileNotFoundException extends \RuntimeException
-{
+class FileNotFoundException extends \RuntimeException {
+
 }

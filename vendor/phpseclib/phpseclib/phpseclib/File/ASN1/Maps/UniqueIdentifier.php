@@ -24,7 +24,7 @@ use phpseclib3\File\ASN1;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class UniqueIdentifier
-{
-    const MAP = ['type' => ASN1::TYPE_BIT_STRING];
+abstract class UniqueIdentifier {
+
+	const MAP = [ 'type' => ASN1::TYPE_BIT_STRING ];
 }

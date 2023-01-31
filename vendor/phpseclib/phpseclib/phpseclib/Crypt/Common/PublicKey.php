@@ -20,10 +20,10 @@ namespace phpseclib3\Crypt\Common;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-interface PublicKey
-{
-    public function verify($message, $signature);
-    //public function encrypt($plaintext);
-    public function toString($type, array $options = []);
-    public function getFingerprint($algorithm);
+interface PublicKey {
+
+	public function verify( $message, $signature);
+	// public function encrypt($plaintext);
+	public function toString( $type, array $options = []);
+	public function getFingerprint( $algorithm);
 }

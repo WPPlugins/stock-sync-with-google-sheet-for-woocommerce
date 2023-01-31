@@ -2,6 +2,7 @@ const baseURL = "{site_url}",
   accessToken = "{token}",
   sheetTab = "{sheet_tab}";
 
+
   function RunSSGSW() {
     if (!ssgsw_current_sheet()) return;
     ssgsw_add_menus();
@@ -9,7 +10,7 @@ const baseURL = "{site_url}",
   }
   
   function onOpen() {
-    RunSSGSW();
+   RunSSGSW();
   }
   
   function ssgsw_current_sheet() {
@@ -23,12 +24,13 @@ const baseURL = "{site_url}",
     if (["ID", "type", "sales", "category", "attributes"].includes(currentColumn)) return;
   
     let data = ssgsw_get_edited_data();
+    Logger.log(currentColumn);
     let message = ssgsw_columns(currentColumn, true) + " updated successfully!";
     if (data[0].ID == "") {
       message = "Product created successfully!";
     }
   
-    Logger.log(data);
+    ssgsw_apply_styles();
     ssgsw_sync_data(data, message);
   }
   
@@ -46,23 +48,23 @@ const baseURL = "{site_url}",
   function ssgsw_apply_styles() {
     const Columns = ssgsw_column_char(ssgsw_max_column());
     const Headers = "A1:" + Columns + 1;
-    const StaticColumns = ssgsw_column_index(["ID", "type", "category", "sales", "attributes"])
+    const StaticColumns = ssgsw_column_index(["ID", "type", "category", "sales", "attributes", "category"])
       .filter((index) => index >= 0)
       .map(ssgsw_column_char);
     const StockColumn = ssgsw_column_index(["stock"]).map((index) =>
       ssgsw_column_char(index)
     )[0];
   
+  
     const StaticColumnHeaders = StaticColumns.map((column) => column + 1);
-    const StaticColumnValues = StaticColumns.map(
-      (column) => column + 2 + ":" + column
-    );
+    const StaticColumnValues = StaticColumns.map((column) => column + 2 + ":" + column);
   
     const StockColumnValues = StockColumn + 2 + ":" + StockColumn;
+  
     const CenterableColumns = ssgsw_column_index([
       "stock",
-      "regularPrice",
-      "salePrice",
+      "regular_price",
+      "sale_price",
       "sales",
     ])
       .filter((index) => index >= 0)
@@ -78,11 +80,10 @@ const baseURL = "{site_url}",
       info: "purple",
       warning: "orange",
     };
-    Logger.log(CenterableColumns);
   
     const CurrentSheet = SpreadsheetApp.getActive().getSheetByName(sheetTab);
   
-    CurrentSheet.getRange("A1:J1")
+    CurrentSheet.getRange("A1:Z1")
       .setFontWeight("normal")
       .setBackground(Color.white)
       .setFontColor(Color.black);
@@ -90,57 +91,78 @@ const baseURL = "{site_url}",
       .setFontWeight("bold")
       .setBackground(Color.primary)
       .setFontColor(Color.white);
+    CurrentSheet.autoResizeColumns(1, ssgsw_max_column());
     CurrentSheet.getRangeList(StaticColumnHeaders).setBackground(Color.error);
     CurrentSheet.getRangeList(StaticColumnValues)
       .setBackground(Color.grey)
       .setFontColor(Color.black);
     CurrentSheet.getRangeList(CenterableColumns).setHorizontalAlignment("center");
   
-    let rule1 = SpreadsheetApp.newConditionalFormatRule()
+  
+    let rules = [];
+  
+    rules.push(SpreadsheetApp.newConditionalFormatRule()
       .whenTextEqualTo("In Stock")
       .setBackground("#f7fff9")
       .setFontColor("green")
       .setRanges([SpreadsheetApp.getActiveSheet().getRange(StockColumnValues)])
-      .build();
+      .build());
   
-    let rule2 = SpreadsheetApp.newConditionalFormatRule()
+    rules.push(SpreadsheetApp.newConditionalFormatRule()
       .whenTextEqualTo("Out of Stock")
       .setBackground("#fff8f7")
-      .setFontColor("indianred")
+      .setFontColor(Color.error)
       .setRanges([SpreadsheetApp.getActiveSheet().getRange(StockColumnValues)])
-      .build();
+      .build());
   
-    let rule3 = SpreadsheetApp.newConditionalFormatRule()
+    rules.push(SpreadsheetApp.newConditionalFormatRule()
       .whenTextEqualTo("On Backorder")
       .setBackground("#fffdf7")
       .setFontColor("orange")
       .setRanges([SpreadsheetApp.getActiveSheet().getRange(StockColumnValues)])
-      .build();
+      .build());
   
-    let rule4 = SpreadsheetApp.newConditionalFormatRule()
+    rules.push(SpreadsheetApp.newConditionalFormatRule()
       .whenNumberGreaterThan(0)
       .setBackground("#f7fff9")
-      .setFontColor("green")
+      .setFontColor(Color.success)
       .setRanges([SpreadsheetApp.getActiveSheet().getRange(StockColumnValues)])
-      .build();
+      .build());
   
-    let rule5 = SpreadsheetApp.newConditionalFormatRule()
+    rules.push(SpreadsheetApp.newConditionalFormatRule()
       .whenNumberLessThan(1)
       .setBackground("#fff8f7")
-      .setFontColor("indianred")
+      .setFontColor(Color.error)
       .setRanges([SpreadsheetApp.getActiveSheet().getRange(StockColumnValues)])
-      .build();
+      .build());
   
-    CurrentSheet.setConditionalFormatRules([rule1, rule2, rule3, rule4, rule5]);
+    if (ssgsw_column_index(["sales"]) >= 0) {
+      const SaleColumn = ssgsw_column_index(["sales"]).map((index) =>
+        ssgsw_column_char(index)
+      )[0];
+  
+      const SaleColumnValues = SaleColumn + 2 + ":" + SaleColumn;
+  
+      rules.push(SpreadsheetApp.newConditionalFormatRule()
+        .whenNumberLessThan(1)
+        .setFontColor(Color.error)
+        .setRanges([SpreadsheetApp.getActiveSheet().getRange(SaleColumnValues)])
+        .build());
+    }
+  
+  
+    CurrentSheet.setConditionalFormatRules(rules);
+  
+    Logger.log("Stock Sync Installed!");
   }
   
   function ssgsw_about_us() {
     let htmlOutput = HtmlService.createHtmlOutput(
       `<h3>Stock Sync with Google Sheet for WooCommerce</h3>
-          <p>Sync your WooCommerce product stock with Google Sheets.</p>
-          <p><a href="https://wordpress.org/plugins/stock-sync-with-google-sheet-for-woocommerce/" target="_blank">Download Free</a> version from WordPress.org</p>
-          <p><a href="http://wppool.dev/stock-sync-for-woocommerce-with-google-sheet" target="_blank">Get Ultimate</a> version to enjoy all premium features and official updates.</p>
-          `
+              <p>Sync your WooCommerce product stock with Google Sheets.</p>
+              <p><a href="https://wordpress.org/plugins/stock-sync-with-google-sheet-for-woocommerce/" target="_blank">Download Free</a> version from WordPress.org</p>
+              <p><a href="http://wppool.dev/stock-sync-for-woocommerce-with-google-sheet" target="_blank">Get Ultimate</a> version to enjoy all premium features and official updates.</p>
+              `
     )
       .setWidth(550)
       .setHeight(200);
@@ -153,10 +175,9 @@ const baseURL = "{site_url}",
   function ssgsw_headers() {
     let header = SpreadsheetApp.getActive()
       .getSheetByName(sheetTab)
-      .getRange("A1:I1")
+      .getRange("A1:Z1")
       .getValues();
     header = header[0].filter((column) => column.length);
-    Logger.log(header);
     return header;
   }
   
@@ -167,11 +188,11 @@ const baseURL = "{site_url}",
       Name: "name",
       Stock: "stock",
       SKU: "sku",
-      "Regular price": "regularPrice",
-      "Sale price": "salePrice",
-      "Short description": "excerpt",
+      "Regular price": "regular_price",
+      "Sale price": "sale_price",
+      "Short description": "post_excerpt",
       Category: "category",
-      Sales: "sales",
+      "No of Sales": "sales",
       Attributes: "attributes",
     };
   
@@ -201,7 +222,6 @@ const baseURL = "{site_url}",
       }
     });
   
-    Logger.log(JSON.stringify(keys));
     return keys;
   }
   
@@ -223,7 +243,6 @@ const baseURL = "{site_url}",
       .getCurrentCell()
       .getA1Notation();
     let row = currentCell.replace(/[^0-9]/g, "");
-    Logger.log(row);
     return row;
   }
   
@@ -232,13 +251,14 @@ const baseURL = "{site_url}",
       .getSheetByName(sheetTab)
       .getCurrentCell()
       .getA1Notation();
+      
     let rowNotation = currentCell.replace(/[0-9]/g, "");
     rowNotation = "abcdefghijklmnopqrstuvwxyz"
       .toUpperCase()
       .split("")
       .indexOf(rowNotation);
   
-    let column = Object.values(ssgsw_available_columns())[rowNotation];
+    let column = Object.values(ssgsw_available_columns())[rowNotation]; 
     return column;
   }
   
@@ -252,7 +272,6 @@ const baseURL = "{site_url}",
       indexes.push(index);
     });
   
-    Logger.log(indexes);
     return indexes;
   }
   
@@ -290,8 +309,6 @@ const baseURL = "{site_url}",
       .getSheetByName(sheetTab)
       .getCurrentCell()
       .getRow();
-  
-    Logger.log(row);
   
     let values = SpreadsheetApp.getActive()
       .getSheetByName(sheetTab)
@@ -345,7 +362,6 @@ const baseURL = "{site_url}",
     });
   
     response = JSON.parse(response.getContentText());
-    Logger.log(response);
   
     if (response.success) {
       ssgsw_toast(message, "Success!");
@@ -368,7 +384,6 @@ const baseURL = "{site_url}",
     );
   
     response = JSON.parse(response.getContentText());
-    Logger.log(response);
     if (response.success) {
       ssgsw_toast("Products fetched from WordPress", "Success!");
     } else if (response.message) {

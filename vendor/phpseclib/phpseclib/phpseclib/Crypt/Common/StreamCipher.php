@@ -22,38 +22,36 @@ namespace phpseclib3\Crypt\Common;
  * @package StreamCipher
  * @author  Jim Wigginton <terrafrost@php.net>
  */
-abstract class StreamCipher extends SymmetricKey
-{
-    /**
-     * Block Length of the cipher
-     *
-     * Stream ciphers do not have a block size
-     *
-     * @see \phpseclib3\Crypt\Common\SymmetricKey::block_size
-     * @var int
-     * @access private
-     */
-    protected $block_size = 0;
+abstract class StreamCipher extends SymmetricKey {
 
-    /**
-     * Default Constructor.
-     *
-     * @see \phpseclib3\Crypt\Common\SymmetricKey::__construct()
-     * @return \phpseclib3\Crypt\Common\StreamCipher
-     */
-    public function __construct()
-    {
-        parent::__construct('stream');
-    }
+	/**
+	 * Block Length of the cipher
+	 *
+	 * Stream ciphers do not have a block size
+	 *
+	 * @see \phpseclib3\Crypt\Common\SymmetricKey::block_size
+	 * @var int
+	 * @access private
+	 */
+	protected $block_size = 0;
 
-    /**
-     * Stream ciphers not use an IV
-     *
-     * @access public
-     * @return bool
-     */
-    public function usesIV()
-    {
-        return false;
-    }
+	/**
+	 * Default Constructor.
+	 *
+	 * @see \phpseclib3\Crypt\Common\SymmetricKey::__construct()
+	 * @return \phpseclib3\Crypt\Common\StreamCipher
+	 */
+	public function __construct() {
+		parent::__construct('stream');
+	}
+
+	/**
+	 * Stream ciphers not use an IV
+	 *
+	 * @access public
+	 * @return bool
+	 */
+	public function usesIV() {
+		return false;
+	}
 }

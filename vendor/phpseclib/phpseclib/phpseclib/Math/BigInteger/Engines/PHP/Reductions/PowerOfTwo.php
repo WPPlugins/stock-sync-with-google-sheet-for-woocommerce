@@ -24,40 +24,38 @@ use phpseclib3\Math\BigInteger\Engines\PHP\Base;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class PowerOfTwo extends Base
-{
-    /**
-     * Prepare a number for use in Montgomery Modular Reductions
-     *
-     * @param array $x
-     * @param array $n
-     * @param string $class
-     * @return array
-     */
-    protected static function prepareReduce(array $x, array $n, $class)
-    {
-        return self::reduce($x, $n, $class);
-    }
+abstract class PowerOfTwo extends Base {
 
-    /**
-     * Power Of Two Reduction
-     *
-     * @param array $x
-     * @param array $n
-     * @param string $class
-     * @return array
-     */
-    protected static function reduce(array $x, array $n, $class)
-    {
-        $lhs = new $class();
-        $lhs->value = $x;
-        $rhs = new $class();
-        $rhs->value = $n;
+	/**
+	 * Prepare a number for use in Montgomery Modular Reductions
+	 *
+	 * @param array  $x
+	 * @param array  $n
+	 * @param string $class
+	 * @return array
+	 */
+	protected static function prepareReduce( array $x, array $n, $class ) {
+		return self::reduce($x, $n, $class);
+	}
 
-        $temp = new $class();
-        $temp->value = [1];
+	/**
+	 * Power Of Two Reduction
+	 *
+	 * @param array  $x
+	 * @param array  $n
+	 * @param string $class
+	 * @return array
+	 */
+	protected static function reduce( array $x, array $n, $class ) {
+		$lhs = new $class();
+		$lhs->value = $x;
+		$rhs = new $class();
+		$rhs->value = $n;
 
-        $result = $lhs->bitwise_and($rhs->subtract($temp));
-        return $result->value;
-    }
+		$temp = new $class();
+		$temp->value = [ 1 ];
+
+		$result = $lhs->bitwise_and($rhs->subtract($temp));
+		return $result->value;
+	}
 }

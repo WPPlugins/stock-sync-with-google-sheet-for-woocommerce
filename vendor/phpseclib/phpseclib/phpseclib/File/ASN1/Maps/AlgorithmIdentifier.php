@@ -24,16 +24,16 @@ use phpseclib3\File\ASN1;
  * @author  Jim Wigginton <terrafrost@php.net>
  * @access  public
  */
-abstract class AlgorithmIdentifier
-{
-    const MAP = [
-        'type' => ASN1::TYPE_SEQUENCE,
-        'children' => [
-            'algorithm' => ['type' => ASN1::TYPE_OBJECT_IDENTIFIER],
-            'parameters' => [
-                'type' => ASN1::TYPE_ANY,
-                'optional' => true
-            ]
-        ]
-    ];
+abstract class AlgorithmIdentifier {
+
+	const MAP = [
+		'type' => ASN1::TYPE_SEQUENCE,
+		'children' => [
+			'algorithm' => [ 'type' => ASN1::TYPE_OBJECT_IDENTIFIER ],
+			'parameters' => [
+				'type' => ASN1::TYPE_ANY,
+				'optional' => true,
+			],
+		],
+	];
 }
