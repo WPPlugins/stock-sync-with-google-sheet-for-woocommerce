@@ -22,17 +22,12 @@ We're using Singletone architecture for this SDK. No matter how many plugins do 
 
 ## **Step 1**: Installation
 ### Download SDK
-Method 1:
 
-> Go to your project directory and run the command
-```bash
-git clone https://github.com/WPPOOL/plugin.git wppool
-```
-Method 2:
+Method 1 (Recommeneded):
 
 [Download Latest ZIP](https://github.com/WPPOOL/plugin/archive/refs/heads/master.zip) from master branch. Extract, copy and paste to to project.
 
-I prefer pasting the SDK files at `/includes/wppool/*` location, so that we can add further future libraries. 
+I prefer pasting the SDK files at `/includes/lib/wppool/*` location, so that we can add further future libraries. 
 
 ### Initialize SDK
 > Send user-allowed tracking data from appsero in simplest way
@@ -40,26 +35,17 @@ I prefer pasting the SDK files at `/includes/wppool/*` location, so that we can 
 // Include class-plugin.php to your project.
 require_once '/path/to/class-plugin.php';
 
-// Init SDK.
+// Init the SDK.
 try {
-	$wpdm = new \WPPOOL\Plugin('wp_dark_mode');
-	$wpdm->init();
-} catch (\Exception $e) {
-	// Do nothing.
-}
-```
-
-Same as:
-```php 
-// Init SDK.
-try {
-	\WPPOOL\Plugin::init('wp_dark_mode');
-} catch (\Exception $e) {
-	// Do nothing.
+    WPPOOL\Plugin::init( 'wp_dark_mode' );
+} catch (Exception $e){
+    echo $e->getMessage();
 }
 ```
 
 ### Installation complete!
+
+---
 
 ## **Step 2**: Show Popup
 ```js
@@ -260,4 +246,5 @@ git pull origin master
 <li>elementor_speed_optimizer </li>
 <li>easy_email_integraion </li>
 <li>easy_cloudflare_turnstile </li>
+<li>order_sync_with_google_sheet_for_woocommerce</li>
 </ul> 

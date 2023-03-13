@@ -55,6 +55,10 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Install') ) {
 		public function activate() {
 			$this->reset_auto_redirection();
 			$this->initialize_authorization_token();
+
+			if ( ! ssgsw_get_option( 'hide_upgrade_notice' ) ) {
+				set_transient( 'ssgsw_hide_upgrade_notice', true, DAY_IN_SECONDS * 7 );
+			}
 		}
 
 		/**
@@ -119,7 +123,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Install') ) {
 
 			$button = '<p><a href="' . $activation_url . '" class="button-primary">' . $button_text . '</a></p>';
 
-			printf('<div class="error"><p>%1$s %2$s</p></div>', esc_html( $message ), esc_html ( $button ) );
+			printf('<div class="error"><p>%1$s %2$s</p></div>', wp_kses_post( $message ), wp_kses_post ( $button ) );
 		}
 	}
 

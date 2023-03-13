@@ -33,6 +33,13 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Sheet') ) {
 		protected $credentials;
 
 		/**
+		 * Spreadsheet URL
+		 *
+		 * @var string
+		 */
+		protected $spreadsheet_url;
+
+		/**
 		 * Spreadsheet ID
 		 *
 		 * @var string
@@ -74,11 +81,19 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Sheet') ) {
 			 * Default credentials
 			 */
 			$this->credentials = ssgsw_get_option('credentials');
+
 			/**
 			 * The Spreadsheet
 			 */
+			$this->spreadsheet_url = ssgsw_get_option('spreadsheet_url');
 
 			$this->spreadsheet_id = $sheet_id ?? ssgsw_get_option('spreadsheet_id');
+
+			if ( ! $this->spreadsheet_id ) {
+				// Parse Spreadsheet ID from URL using regex.
+				preg_match('/spreadsheets\/d\/([a-zA-Z0-9-_]+)/', $this->spreadsheet_url, $matches);
+				$this->spreadsheet_id = $matches[1] ?? null;
+			}
 
 			/**
 			 * Single Sheet
@@ -132,9 +147,9 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Sheet') ) {
 				$service = new \Google_Service_Sheets($client);
 
 				return $service;
-			} catch ( \Throwable $error ) {
+			} catch ( \Exception $e ) {
 
-				return $error;
+				return $e->getMessage();
 			}
 		}
 

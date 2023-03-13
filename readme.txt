@@ -4,7 +4,7 @@ Tags: stock management, woocommerce inventory management, stock manager, invento
 Requires at least: 5.4
 Tested up to: 6.1
 Requires PHP: 5.6
-Stable tag: 3.0.0
+Stable tag: 3.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,11 +59,22 @@ https://www.youtube.com/watch?v=BKuQQMIf4-o
 
 * **Display and edit short description**: Find useful product info within Google Sheets. This option allows you to view and edit product descriptions from Google Sheets. Like other data, it will auto-sync on WooCommerce.
 
-* **Display total sales count**: WooCommerce stock management has never been this easy. Take smart decisions from the total sales column within the Google Sheets.
-
 * **Stock Keeping Unit (SKU) sync**: SKU helps keep track of your inventory and is a unique identifier for each product. You can update your WooCommerce product SKU from Google Sheets.
 
-* **Show product category (upcoming)**: Enable this feature to view product categories on the connected spreadsheet.
+* **Display total sales count**: WooCommerce stock management has never been this easy. Take smart decisions from the total sales column within the Google Sheets.
+
+* **Display product category**: Enable this feature to view product categories on the connected spreadsheet.
+
+
+**🔥 More Awesome Plugins**
+
+If you like Stock Sync for WooCommerce, then consider checking out our other awesome projects:
+
+* 🌓 **[WP Dark Mode](https://wordpress.org/plugins/wp-dark-mode/)** - Use the WP Dark Mode plugin to create a stunning dark version of your WordPress website. WP Dark Mode works automatically without going into any complicated settings.
+
+* 🔄 **[Sheets To WP Table Live Sync](https://wordpress.org/plugins/sheets-to-wp-table-live-sync/)** - Google Sheets allows you to input data on your Google sheet and show the same data on WordPress as a table effortlessly.
+
+* 📽️ **[Webinar & Video Conference with Jitsi Meet](https://wordpress.org/plugins/webinar-and-video-conference-with-jitsi-meet/)** - Experience the best WordPress video conference plugin and live video chat solution. Get shortcode support with WooCommerce and BuddyPress integration.
 
 ## Privacy Policy
 Stock Sync with Google Sheet for WooCommerce uses [Appsero](https://appsero.com) SDK to collect some telemetry data upon user's confirmation. This helps us to troubleshoot problems faster & make product improvements.
@@ -73,7 +84,6 @@ Appsero SDK **does not gather any data by default.** The SDK only starts gatheri
 Integrating Appsero SDK **DOES NOT IMMEDIATELY** start gathering data, **without confirmation from users in any case.**
 
 Learn more about how [Appsero collects and uses this data](https://appsero.com/privacy-policy/).
-
 
 == Frequently Asked Questions ==
 
@@ -102,6 +112,14 @@ Newly added products are supposed to Sync with Google Sheet automatically. Unles
 Nope! No coding knowledge is required for using this plugin.
 
 == Changelog ==
+
+= 3.0.1 - 13 MAR 2023 =
+* [New] Added 'Display Product Categoty' feature.
+* [Fixed] Fractional number as regular/sale price.
+* [Fixed] Removed Sweetalert and added our own toast library.
+* [Fixed] Failed during Google Sheet setup for the first time.
+* [Fixed] Toast hidden under another element fixed.
+* [Improved] Added error-specific messages to diagnose quickly.
 
 = 3.0.0 - 30 JAN 2023 =
 * Fixed: Security issues and patches

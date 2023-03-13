@@ -1,4 +1,4 @@
-<?php
+<?php //phpcs:ignore WordPress.Files.FileName.InvalidClassFileName
 /**
  * Appsero Updater
  *
@@ -178,7 +178,7 @@ if ( ! class_exists( '\Appsero\Updater' ) ) {
 				'name'        => $this->client->name,
 				'slug'        => $this->client->slug,
 				'basename'    => $this->client->basename,
-				'license_key' => ! empty( $license ) && isset( $license['key'] ) ? $license['key'] : ''
+				'license_key' => ! empty( $license ) && isset( $license['key'] ) ? $license['key'] : '',
 			];
 
 			$route = 'update/' . $this->client->hash . '/check';

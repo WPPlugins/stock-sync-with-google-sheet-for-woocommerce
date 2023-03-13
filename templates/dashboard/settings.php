@@ -221,9 +221,9 @@ defined( 'ABSPATH' ) || exit(); ?>
 			</div>
 
 			<div class="form-group">
-				<label :class="forUltimate" style="pointer-events: none;">
+				<label :class="forUltimate">
 					<div class="ssgs-check">
-						<input readonly="true" type="checkbox" name="show_product_category" class="check" :checked="false">
+						<input type="checkbox" name="show_product_category" class="check" x-model="option.show_product_category" :checked="option.show_product_category == 1" @change="save_checkbox_settings('show_product_category')">
 						<span class="switch"></span>
 					</div>
 					<span class="label-text">
@@ -242,10 +242,10 @@ defined( 'ABSPATH' ) || exit(); ?>
 					);
 					?>
 					</span>
-					<span class="ssgs-badge border-orange">
+					<span class="ssgs-badge green">
 					<?php
 					esc_html_e(
-						'Upcoming',
+						'New',
 						'stock-sync-with-google-sheet-for-woocommerce'
 					);
 					?>

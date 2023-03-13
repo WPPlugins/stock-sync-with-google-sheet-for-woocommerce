@@ -11,7 +11,7 @@ namespace StockSyncWithGoogleSheetForWooCommerce;
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || exit;
 
-if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Ajax') ) {
+if ( ! class_exists( __NAMESPACE__ . '\Ajax') ) {
 
 	/**
 	 * Class Ajax.
@@ -55,6 +55,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Ajax') ) {
 				'sync_sheet'           => [ $this, 'sync_sheet_callback' ],
 				'reset_sheet'          => [ $this, 'reset_sheet_callback' ],
 				'activate_woocommerce' => [ $this, 'activate_woocommerce_callback' ],
+				'hide_upgrade_notice'  => [ $this, 'hide_notice_callback' ],
 			];
 
 			foreach ( $actions as $action => $callback ) {
@@ -63,49 +64,24 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Ajax') ) {
 		}
 
 		/**
-		 * Check nonce and permission.
-		 *
-		 * @since 1.0.0
-		 */
-		public function check_nonce() {
-			if ( defined('SSGSW_DEBUG') && SSGSW_DEBUG === true ) {
-				return true;
-			}
-
-			$body     = $this->get_body();
-			$_wpnonce = $body->_wpnonce;
-			if ( ! wp_verify_nonce($_wpnonce, 'ssgsw_none') ) {
-				$this->send_json(false, 'Invalid nonce');
-			}
-		}
-
-		/**
-		 * Check permission
-		 */
-		public function check_permission() {
-			if ( defined('SSGSW_DEBUG') && SSGSW_DEBUG === true ) {
-				return true;
-			}
-
-			if ( ! current_user_can('manage_options') ) {
-				$this->send_json(false, 'You do not have permission to do this');
-			}
-		}
-
-		/**
 		 * Save options callback
 		 */
 		public function update_options_callback() {
 
-			$this->check_nonce();
-			$this->check_permission();
+			// Check nonce.
+			$body = $this->get_body();
+			if ( ! isset($body->nonce) || ! wp_verify_nonce($body->nonce, 'ssgsw_nonce') ) {
+				$this->send_json(false, __('Invalid nonce', 'stock-sync-with-google-sheet-for-woocommerce'));
+			}
+
+			// Check permission.
+			if ( ! current_user_can('manage_options') ) {
+				$this->send_json(false, __('You do not have permission to do this', 'stock-sync-with-google-sheet-for-woocommerce'));
+			}
 
 			/**
 			 * Get body from request
 			 */
-
-			$body = $this->get_body();
-
 			if ( ! isset($body->options) ) {
 				$this->send_json(false, __('Options not set', 'stock-sync-with-google-sheet-for-woocommerce'));
 			}
@@ -127,8 +103,16 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Ajax') ) {
 		 * Reset options callback
 		 */
 		public function reset_options_callback() {
-			$this->check_nonce();
-			$this->check_permission();
+			// Check nonce.
+			$body = $this->get_body();
+			if ( ! isset($body->nonce) || ! wp_verify_nonce($body->nonce, 'ssgsw_nonce') ) {
+				$this->send_json(false, __('Invalid nonce', 'stock-sync-with-google-sheet-for-woocommerce'));
+			}
+
+			// Check permission.
+			if ( ! current_user_can('manage_options') ) {
+				$this->send_json(false, __('You do not have permission to do this', 'stock-sync-with-google-sheet-for-woocommerce'));
+			}
 
 			$this->app->reset_options(true);
 
@@ -139,8 +123,16 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Ajax') ) {
 		 * Check sheet access callback
 		 */
 		public function init_sheet_callback() {
-			$this->check_nonce();
-			$this->check_permission();
+			// Check nonce.
+			$body = $this->get_body();
+			if ( ! isset($body->nonce) || ! wp_verify_nonce($body->nonce, 'ssgsw_nonce') ) {
+				$this->send_json(false, __('Invalid nonce', 'stock-sync-with-google-sheet-for-woocommerce'));
+			}
+
+			// Check permission.
+			if ( ! current_user_can('manage_options') ) {
+				$this->send_json(false, __('You do not have permission to do this', 'stock-sync-with-google-sheet-for-woocommerce'));
+			}
 
 			try {
 
@@ -155,6 +147,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Ajax') ) {
 					$this->send_json(false, $sheet_initialized);
 				}
 			} catch ( \Throwable $e ) {
+				error_log( $e->getMessage() );
 				ssgsw_update_option('setup_step', 3);
 				$this->send_json(false, $e->getMessage());
 			}
@@ -164,15 +157,23 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Ajax') ) {
 		 * Update sheet callback
 		 */
 		public function sync_sheet_callback() {
-			$this->check_nonce();
-			$this->check_permission();
+			// Check nonce.
+			$body = $this->get_body();
+			if ( ! isset($body->nonce) || ! wp_verify_nonce($body->nonce, 'ssgsw_nonce') ) {
+				$this->send_json(false, __('Invalid nonce', 'stock-sync-with-google-sheet-for-woocommerce'));
+			}
+
+			// Check permission.
+			if ( ! current_user_can('manage_options') ) {
+				$this->send_json(false, __('You do not have permission to do this', 'stock-sync-with-google-sheet-for-woocommerce'));
+			}
 
 			$product = new Product();
 
 			try {
 				$update = $product->sync_all();
 
-				if ( $update ) {
+				if ( true === $update ) {
 					$this->send_json(true, __('Sheet updated', 'stock-sync-with-google-sheet-for-woocommerce'));
 				} else {
 					$this->send_json(false, $update);
@@ -186,8 +187,16 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Ajax') ) {
 		 * Reset sheet callback
 		 */
 		public function reset_sheet_callback() {
-			$this->check_nonce();
-			$this->check_permission();
+			// Check nonce.
+			$body = $this->get_body();
+			if ( ! isset($body->nonce) || ! wp_verify_nonce($body->nonce, 'ssgsw_nonce') ) {
+				$this->send_json(false, __('Invalid nonce', 'stock-sync-with-google-sheet-for-woocommerce'));
+			}
+
+			// Check permission.
+			if ( ! current_user_can('manage_options') ) {
+				$this->send_json(false, __('You do not have permission to do this', 'stock-sync-with-google-sheet-for-woocommerce'));
+			}
 
 			$sheet = new Sheet();
 			$reset = $sheet->reset_sheet();
@@ -205,9 +214,43 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Ajax') ) {
 		 * Activate WooCommerce callback
 		 */
 		public function activate_woocommerce_callback() {
+			// Check nonce.
+			$body = $this->get_body();
+			if ( ! isset($body->nonce) || ! wp_verify_nonce($body->nonce, 'ssgsw_nonce') ) {
+				$this->send_json(false, __('Invalid nonce', 'stock-sync-with-google-sheet-for-woocommerce'));
+			}
+
+			// Check permission.
+			if ( ! current_user_can('manage_options') ) {
+				$this->send_json(false, __('You do not have permission to do this', 'stock-sync-with-google-sheet-for-woocommerce'));
+			}
+
 			$this->app->activate_woocommerce();
 
 			$this->send_json(true, __('WooCommerce activated', 'stock-sync-with-google-sheet-for-woocommerce'));
+		}
+
+		/**
+		 * Hide notice callback
+		 *
+		 * @since 1.0.0
+		 * @return void
+		 */
+		public function hide_notice_callback() {
+			// Check nonce.
+			$body = $this->get_body();
+			if ( ! isset($body->nonce) || ! wp_verify_nonce($body->nonce, 'ssgsw_nonce') ) {
+				$this->send_json(false, __('Invalid nonce', 'stock-sync-with-google-sheet-for-woocommerce'));
+			}
+
+			// Check permission.
+			if ( ! current_user_can('manage_options') ) {
+				$this->send_json(false, __('You do not have permission to do this', 'stock-sync-with-google-sheet-for-woocommerce'));
+			}
+
+			ssgsw_update_option('hide_upgrade_notice', true);
+
+			$this->send_json(true, __('Notice hidden', 'stock-sync-with-google-sheet-for-woocommerce'));
 		}
 	}
 

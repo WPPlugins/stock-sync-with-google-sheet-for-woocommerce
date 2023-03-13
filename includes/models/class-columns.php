@@ -33,32 +33,39 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Column') ) {
 				'ID'             => [
 					'label' => __('ID', 'stock-sync-with-google-sheet-for-woocommerce'),
 					'type'  => 'field',
+					'priority' => 1,
 				],
 				'product_type'   => [
 					'label' => __('Type', 'stock-sync-with-google-sheet-for-woocommerce'),
 					'type'  => 'term',
+					'priority' => 2,
 				],
 				'post_title'     => [
 					'label' => __('Name', 'stock-sync-with-google-sheet-for-woocommerce'),
 					'type'  => 'field',
+					'priority' => 3,
 				],
 				'_stock'         => [
 					'label' => __('Stock', 'stock-sync-with-google-sheet-for-woocommerce'),
 					'type'  => 'meta',
+					'priority' => 4,
 				],
 				'_stock_status'  => [
 					'label'  => __('Stock Status', 'stock-sync-with-google-sheet-for-woocommerce'),
 					'column' => false,
 					'type'   => 'meta',
+					'priority' => 5,
 				],
 				'_regular_price' => [
 					'label'  => __('Regular price', 'stock-sync-with-google-sheet-for-woocommerce'),
 					'update' => true,
 					'type'   => 'meta',
+					'priority' => 6,
 				],
 				'_sale_price'    => [
 					'label' => __('Sale price', 'stock-sync-with-google-sheet-for-woocommerce'),
 					'type'  => 'meta',
+					'priority' => 7,
 				],
 
 			];
@@ -75,7 +82,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Column') ) {
 			$columns = $this->get_all_columns();
 
 			$show_short_description = true === wp_validate_boolean( ssgsw_get_option('show_short_description', false) );
-			$show_product_category  = false;
+			$show_product_category  = true === wp_validate_boolean( ssgsw_get_option('show_product_category', false) );
 			$show_total_sales       = true === wp_validate_boolean( ssgsw_get_option('show_total_sales', false) );
 			$show_sku               = true === wp_validate_boolean( ssgsw_get_option('show_sku', false) );
 			$show_attributes        = true === wp_validate_boolean( ssgsw_get_option('show_attributes', false) );
@@ -100,6 +107,11 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Column') ) {
 				unset($columns['_product_attributes']);
 			}
 
+			// Sort columns by priority.
+			uasort($columns, function ( $a, $b ) {
+				return isset($a['priority']) && isset($b['priority']) ? $a['priority'] - $b['priority'] : 0;
+			});
+
 			return $columns;
 		}
 
@@ -110,7 +122,10 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Column') ) {
 		 * @return array
 		 */
 		public function get_column_keys() {
-			$columns = array_filter($this->get_columns(), function ( $column ) {
+			$columns = $this->get_columns();
+
+			// Remove columns which are not editable.
+			$columns = array_filter($columns, function ( $column ) {
 				return isset($column['column']) ? $column['column'] : true;
 			});
 
@@ -263,6 +278,24 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Column') ) {
 		}
 
 		/**
+		 * Get items by comma separated values.
+		 *
+		 * @param string $categories Categories.
+		 * @return string
+		 */
+		public function get_items_by_comma( $categories = 0 ) {
+			$categories = explode(',', $categories);
+
+			$items = [];
+			foreach ( $categories as $category ) {
+				$category = explode(':', $category);
+				$items[]  = isset( $category[1] ) ? $category[1] : '';
+			}
+
+			return implode(', ', $items);
+		}
+
+		/**
 		 * Get Product Type.
 		 *
 		 * @param string $product_type Product Type.
@@ -278,7 +311,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Column') ) {
 				'external' => __('External', 'stock-sync-with-google-sheet-for-woocommerce'),
 			];
 
-			return array_key_exists($product_type, $types) ? $types[ $product_type ] : ( empty($product_type) ? __('Variation', 'stock-sync-with-google-sheet-for-woocommerce') : $product_type );
+			return array_key_exists($product_type, $types) ? $types[ $product_type ] : ( empty($product_type) ? __('Simple', 'stock-sync-with-google-sheet-for-woocommerce') : $product_type );
 		}
 	}
 }

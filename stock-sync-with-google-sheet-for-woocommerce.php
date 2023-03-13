@@ -3,7 +3,7 @@
  * Plugin Name:             Stock Sync with Google Sheet for WooCommerce
  * Plugin URI:              https://wppool.dev/stock-sync-with-google-sheet-for-woocommerce/
  * Description:             Sync your WooCommerce product stock with Google Sheets.
- * Version:                 3.0.0
+ * Version:                 3.0.1
  * Author:                  WPPOOL
  * Author URI:              https://wppool.dev/
  * Text Domain:             stock-sync-with-google-sheet-for-woocommerce
@@ -20,16 +20,24 @@
 // Exit if accessed directly.
 defined('ABSPATH') || exit;
 
-// Base file.
-define('SSGSW_FILE', __FILE__);
+// If not SSGSW_FILE defined, then define it.
+if ( ! defined('SSGSW_FILE') ) {
+	// File.
+	define('SSGSW_FILE', __FILE__);
 
-/**
- * Loading base file
- * If you are a developer, please don't change this file location
- */
-if ( file_exists(dirname(__FILE__) . '/includes/boot.php') ) {
-	require_once dirname(__FILE__) . '/includes/boot.php';
+	// Version.
+	define( 'SSGSW_VERSION', '3.0.1' );
+
+
+	/**
+	 * Loading base file
+	 * If you are a developer, please don't change this file location
+	 */
+	if ( file_exists(dirname(__FILE__) . '/includes/boot.php') ) {
+		require_once dirname(__FILE__) . '/includes/boot.php';
+	}
 }
+
 
 /**
  * Manipulating the plugin code WILL NOT ALLOW you to use the premium features.

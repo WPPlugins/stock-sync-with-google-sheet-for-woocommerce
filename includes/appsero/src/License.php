@@ -1,4 +1,4 @@
-<?php
+<?php //phpcs:ignore WordPress.Files.FileName.InvalidClassFileName
 /**
  * Appsero License Checker
  * Check, active and deactive license
@@ -169,7 +169,7 @@ if ( ! class_exists( '\Appsero\License' ) ) {
 			$params = [
 				'license_key' => $license_key,
 				'url'         => esc_url( home_url() ),
-				'is_local'    => $this->client->is_local_server()
+				'is_local'    => $this->client->is_local_server(),
 			];
 
 			$response = $this->client->send_request( $params, $route, true );
@@ -177,7 +177,7 @@ if ( ! class_exists( '\Appsero\License' ) ) {
 			if ( is_wp_error( $response ) ) {
 				return [
 					'success' => false,
-					'error'   => $response->get_error_message()
+					'error'   => $response->get_error_message(),
 				];
 			}
 
@@ -186,14 +186,14 @@ if ( ! class_exists( '\Appsero\License' ) ) {
 			if ( empty( $response ) || isset( $response['exception'] ) ) {
 				return [
 					'success' => false,
-					'error'   => $this->client->__trans( 'Unknown error occurred, Please try again.' )
+					'error'   => $this->client->__trans( 'Unknown error occurred, Please try again.' ),
 				];
 			}
 
 			if ( isset( $response['errors'] ) && isset( $response['errors']['license_key'] ) ) {
 				$response = [
 					'success' => false,
-					'error'   => $response['errors']['license_key'][0]
+					'error'   => $response['errors']['license_key'][0],
 				];
 			}
 
@@ -227,7 +227,7 @@ if ( ! class_exists( '\Appsero\License' ) ) {
 				'menu_slug'   => $this->client->slug . '-manage-license',
 				'icon_url'    => '',
 				'position'    => null,
-				'parent_slug' => ''
+				'parent_slug' => '',
 			];
 
 			$this->menu_args = wp_parse_args( $args, $defaults );
@@ -264,10 +264,10 @@ if ( ! class_exists( '\Appsero\License' ) ) {
 			if ( isset( $_POST['submit'] ) ) {
 
 				if ( isset( $_POST['_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_nonce'] ) ), $this->client->name ) ) {
-					$this->license_form_submit( $_POST );			
+					$this->license_form_submit( $_POST );
 				} else {
-					$this->error = esc_html__( 'You are not allowed to do this action.', 'wp-dark-mode' );
-				}				
+					$this->error = esc_html__( 'You are not allowed to do this action.', 'stock-sync-with-google-sheet-for-woocommerce' );
+				}
 			}
 
 			$license = $this->get_license();
@@ -276,7 +276,7 @@ if ( ! class_exists( '\Appsero\License' ) ) {
 			?>
 
 			<div class="wrap appsero-license-settings-wrapper">
-				<h1><?php esc_html_e( 'License Settings', 'wp-dark-mode' ); ?></h1>
+				<h1><?php esc_html_e( 'License Settings', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></h1>
 
 				<?php
 				$this->show_license_page_notices();
@@ -288,11 +288,11 @@ if ( ! class_exists( '\Appsero\License' ) ) {
 
 					<div class="appsero-license-details">
 						
-						<?php if (  ( $license && isset( $license['status'] ) && 'activate' === sanitize_text_field( $license['status'] ) ) ) : ?> 
+						<?php if ( ( $license && isset( $license['status'] ) && 'activate' === sanitize_text_field( $license['status'] ) ) ) : ?> 
 						<p>
-						<?php echo wp_kses_post( wp_sprintf( $this->client->__trans( '<strong>%s</strong> license is activated.' ), esc_html( $license['title'] ) ) ); ?>
+							<?php echo wp_kses_post( wp_sprintf( $this->client->__trans( '<strong>%s</strong> license is activated.' ), esc_html( $license['title'] ) ) ); ?>
 						</p>
-						<?php else: ?>
+						<?php else : ?>
 						<p>
 							<?php echo wp_kses_post( wp_sprintf( $this->client->__trans( 'Activate <strong>%s</strong> by your license key to get professional support and automatic update from your WordPress dashboard.' ), esc_html( $this->client->name ) ) ); ?>
 						</p>
@@ -702,7 +702,7 @@ if ( ! class_exists( '\Appsero\License' ) ) {
 				'expiry_days'      => $response['expiry_days'],
 				'title'            => $response['title'],
 				'source_id'        => $response['source_identifier'],
-				'recurring'        => $response['recurring']
+				'recurring'        => $response['recurring'],
 			];
 
 			update_option( $this->option_key, $data, false );
@@ -733,7 +733,7 @@ if ( ! class_exists( '\Appsero\License' ) ) {
 
 			$data = [
 				'key'    => '',
-				'status' => 'deactivate'
+				'status' => 'deactivate',
 			];
 
 			update_option( $this->option_key, $data, false );

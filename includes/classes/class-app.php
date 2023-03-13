@@ -248,21 +248,21 @@ if ( ! class_exists( '\StockSyncWithGoogleSheetForWooCommerce\App' ) ) {
 			}
 
 			$keys = [
-				'ajax_url'                      => admin_url( 'admin-ajax.php' ),
-				'site_url'                      => site_url(),
-				'nonce'                         => wp_create_nonce( 'ssgsw_nonce' ),
-				'is_license_valid' => $this->is_license_valid(),
-				'is_ultimate_installed'         => $this->is_ultimate_installed(),
-				'is_woocommerce_activated'      => $this->is_woocommerce_activated(),
-				'is_woocommerce_installed'      => $this->is_woocommerce_installed(),
-				'is_setup_complete'             => $this->is_setup_complete(),
-				'is_plugin_ready'               => true === wp_validate_boolean( $this->is_plugin_ready() ),
-				'options'                       => $this->get_options(),
-				'public_url'                    => SSGSW_PUBLIC,
-				'apps_script'                   => $script,
-				'currentScreen'                 => get_current_screen(),
-				'limit'                         => apply_filters( 'ssgsw_product_limit', 20 ),
-				'is_debug'                      => defined( 'WP_DEBUG' ) && WP_DEBUG,
+				'ajax_url'                 => admin_url( 'admin-ajax.php' ),
+				'site_url'                 => site_url(),
+				'nonce'                    => wp_create_nonce( 'ssgsw_nonce' ),
+				'is_license_valid'         => $this->is_license_valid(),
+				'is_ultimate_installed'    => $this->is_ultimate_installed(),
+				'is_woocommerce_activated' => $this->is_woocommerce_activated(),
+				'is_woocommerce_installed' => $this->is_woocommerce_installed(),
+				'is_setup_complete'        => $this->is_setup_complete(),
+				'is_plugin_ready'          => true === wp_validate_boolean( $this->is_plugin_ready() ),
+				'options'                  => $this->get_options(),
+				'public_url'               => SSGSW_PUBLIC,
+				'apps_script'              => $script,
+				'currentScreen'            => get_current_screen(),
+				'limit'                    => apply_filters( 'ssgsw_product_limit', 20 ),
+				'is_debug'                 => defined( 'WP_DEBUG' ) && WP_DEBUG,
 			];
 
 			return apply_filters( 'ssgsw_localized_script', $keys );

@@ -120,34 +120,34 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 		 */
 		public function add_admin_menu() {
 			add_menu_page(
-				__('Stock Sync with Google Sheet for WooCommerce', 'stock-sync-with-google-sheet-for-woocommerce'),
-				__('Stock Sync with Google Sheet', 'stock-sync-with-google-sheet-for-woocommerce'),
-				'manage_options',
-				'ssgsw-admin',
-				[ $this, $this->app->is_setup_complete() ? 'render_admin_page' : 'render_setup_page' ],
-				SSGSW_PUBLIC . 'images/logo.svg',
-				56
+			__('Stock Sync with Google Sheet for WooCommerce', 'stock-sync-with-google-sheet-for-woocommerce'),
+			__('Stock Sync with Google Sheet', 'stock-sync-with-google-sheet-for-woocommerce'),
+			'manage_options',
+			'ssgsw-admin',
+			[ $this, $this->app->is_setup_complete() ? 'render_admin_page' : 'render_setup_page' ],
+			SSGSW_PUBLIC . 'images/logo.svg',
+			56
 			);
 
 			if ( ! $this->app->is_setup_complete() ) {
 				add_submenu_page(
-					'ssgsw-admin',
-					__('Stock Sync with Google Sheet for WooCommerce', 'stock-sync-with-google-sheet-for-woocommerce'),
-					__('Setup', 'stock-sync-with-google-sheet-for-woocommerce'),
-					'manage_options',
-					'ssgsw-admin',
-					[ $this, 'render_setup_page' ],
-					0
+				'ssgsw-admin',
+				__('Stock Sync with Google Sheet for WooCommerce', 'stock-sync-with-google-sheet-for-woocommerce'),
+				__('Setup', 'stock-sync-with-google-sheet-for-woocommerce'),
+				'manage_options',
+				'ssgsw-admin',
+				[ $this, 'render_setup_page' ],
+				0
 				);
 			} else {
 				add_submenu_page(
-					'ssgsw-admin',
-					__('Stock Sync with Google Sheet for WooCommerce', 'stock-sync-with-google-sheet-for-woocommerce'),
-					__('Settings', 'stock-sync-with-google-sheet-for-woocommerce'),
-					'manage_options',
-					'ssgsw-admin',
-					[ $this, 'render_admin_page' ],
-					99
+				'ssgsw-admin',
+				__('Stock Sync with Google Sheet for WooCommerce', 'stock-sync-with-google-sheet-for-woocommerce'),
+				__('Settings', 'stock-sync-with-google-sheet-for-woocommerce'),
+				'manage_options',
+				'ssgsw-admin',
+				[ $this, 'render_admin_page' ],
+				99
 				);
 			}
 		}
@@ -254,8 +254,8 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 				return;
 			}
 
-			wp_enqueue_style('ssgsw-admin-css', SSGSW_PUBLIC . 'css/admin.min.css', [], microtime());
-			wp_enqueue_script('ssgsw-admin-js', SSGSW_PUBLIC . 'js/admin.min.js', [ 'jquery' ], microtime(), true);
+			wp_enqueue_style('ssgsw-admin-css', SSGSW_PUBLIC . 'css/admin.min.css', [], SSGSW_VERSION);
+			wp_enqueue_script('ssgsw-admin-js', SSGSW_PUBLIC . 'js/admin.min.js', [ 'jquery' ], SSGSW_VERSION, true);
 
 			// Localize script.
 			wp_localize_script('ssgsw-admin-js', 'ssgsw_script', $this->app->localized_script());
@@ -271,20 +271,21 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 			/**
 			 * Get Sheet ID from Sheet URL Regex
 			 */
-			$sheet_id = preg_replace('/^.*\/d\/(.*)\/.*$/', '$1', $spreadsheet_url);
+			$sheet_id = preg_replace(' / ^ . * \ / d\ / ( . * )\ / . * $ / ', '$1', $spreadsheet_url);
 
 			/**
 			 * Get Sheet ID from Sheet URL
 			 */
 
 			if ( empty($sheet_id) ) {
-				$sheet_id = preg_replace('/^.*\/d\/(.*)$/', '$1', $spreadsheet_url);
+				$sheet_id = preg_replace(' / ^ . * \ / d\ / ( . * )$ / ', '$1', $spreadsheet_url);
 
 				if ( empty($sheet_id) ) {
-					$sheet_id = preg_replace('/^.*\/(.*)$/', '$1', $spreadsheet_url);
+					$sheet_id = preg_replace(' / ^ . * \ / ( . * )$ / ', '$1', $spreadsheet_url);
 				}
 			}
 
+			error_log('Spreadsheet ID: ' . $sheet_id);
 			ssgsw_update_option('spreadsheet_id', $sheet_id);
 		}
 
@@ -332,14 +333,14 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 			// Price.
 			if ( in_array( $key, [ '_sale_price', '_regular_price', '_price' ] ) ) {
 				if ( $value > 0 ) {
-					return absint ( round($value, 2) );
+					return round($value, 2);
 				}
 				return '';
 			}
 
 			// Product Category.
 			if ( 'product_cat' === $key ) {
-				return $column->get_first_term($value);
+				return $column->get_items_by_comma($value);
 			}
 
 			// Product type.
@@ -421,15 +422,23 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 		}
 
 		/**
-		 * Initiaates Appsero Client.
+		 * Initiates Appsero Client.
 		 *
-		 * @return void
+		 * @return mixed
 		 */
 		public function init_appsero_client() {
+
+			if ( ! class_exists( '\Appsero\Client' ) ) {
+				require_once SSGSW_PATH . ' / appsero / src / Client . php';
+			}
+
+			// appsero_is_local NOT.
+			add_filter( 'appsero_is_local', '__return_false' );
+
 			$client = new \Appsero\Client(
-				'2153b02c-08d6-45e0-8295-6afc39509fe5',
-				'Stock Sync with Google Sheet for WooCommerce',
-				SSGSW_FILE
+			'2153b02c - 08d6 - 45e0 - 8295 - 6afc39509fe5',
+			'Stock Sync with Google Sheet for WooCommerce',
+			SSGSW_FILE
 			);
 
 			// Active insights.
@@ -437,6 +446,11 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 
 			// Active automatic updater.
 			$client->updater();
+
+			// Init WPPOOL Plugin.
+			if ( function_exists( 'wppool_plugin_init' ) ) {
+				wppool_plugin_init( 'stock_sync_with_google_sheet_for_woocommerce' );
+			}
 		}
 
 		/**

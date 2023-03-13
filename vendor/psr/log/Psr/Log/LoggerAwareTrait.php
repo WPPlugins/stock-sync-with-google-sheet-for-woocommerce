@@ -5,21 +5,22 @@ namespace Psr\Log;
 /**
  * Basic Implementation of LoggerAwareInterface.
  */
-trait LoggerAwareTrait {
+trait LoggerAwareTrait
+{
+    /**
+     * The logger instance.
+     *
+     * @var LoggerInterface|null
+     */
+    protected $logger;
 
-	/**
-	 * The logger instance.
-	 *
-	 * @var LoggerInterface|null
-	 */
-	protected $logger;
-
-	/**
-	 * Sets a logger.
-	 *
-	 * @param LoggerInterface $logger
-	 */
-	public function setLogger( LoggerInterface $logger ) {
-		$this->logger = $logger;
-	}
+    /**
+     * Sets a logger.
+     *
+     * @param LoggerInterface $logger
+     */
+    public function setLogger(LoggerInterface $logger)
+    {
+        $this->logger = $logger;
+    }
 }

@@ -1,4 +1,4 @@
-<?php
+<?php // phpcs:ignore WordPress.Files.FileName.InvalidClassFileName
 /**
  * Appsero Client
  *
@@ -289,7 +289,7 @@ if ( ! class_exists( '\Appsero\Client' ) ) {
 		 * @param string $text Text to translate.
 		 * @return string
 		 */
-		public function __trans( $text ) {
+		public function __trans( $text ) { // phpcs:ignore
 			return call_user_func( '__', $text, $this->textdomain );
 		}
 

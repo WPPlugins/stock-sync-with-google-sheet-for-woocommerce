@@ -5,8 +5,6 @@
  *
  * PHP version 5 and 7
  *
- * @category  Crypt
- * @package   EC
  * @author    Jim Wigginton <terrafrost@php.net>
  * @copyright 2017 Jim Wigginton
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
@@ -15,6 +13,6 @@
 
 namespace phpseclib3\Crypt\EC\Curves;
 
-final class nistk163 extends sect163k1 {
-
+final class nistk163 extends sect163k1
+{
 }

@@ -74,14 +74,16 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 			if ( $taxonomy_fields && count($taxonomy_fields) > 0 ) {
 				$query .= ', ';
 				$query .= implode(', ', array_map(function ( $field ) use ( $main_table, $wpdb ) {
-					return "(SELECT GROUP_CONCAT(CONCAT_WS(':' , t.term_id, t.name)) FROM $wpdb->term_relationships tr INNER JOIN $wpdb->term_taxonomy tt ON tr.term_taxonomy_id = tt.term_taxonomy_id LEFT JOIN $wpdb->terms t ON t.term_id = tt.term_id WHERE tr.object_id = $main_table.ID AND tt.taxonomy = '$field' LIMIT 1)  as $field";
+					return "(SELECT GROUP_CONCAT(CONCAT_WS(':' , t.term_id, t.name)) FROM $wpdb->term_relationships tr INNER JOIN $wpdb->term_taxonomy tt ON tr.term_taxonomy_id = tt.term_taxonomy_id INNER JOIN $wpdb->terms t ON t.term_id = tt.term_id WHERE tr.object_id = $main_table.ID AND tt.taxonomy = '$field' LIMIT 1)  as $field";
 				}, $taxonomy_fields));
+
+					error_log( print_r( $taxonomy_fields, true ) );
 			}
 
-			$relations = $column->get_queryable_relations();
+				$relations = $column->get_queryable_relations();
 
-			// order lookup.
-			$status = apply_filters( 'ssgswc_wc_order_product_lookup_status', [ 'wc-completed', 'wc-processing', 'wc-hold', 'wc-refunded' ] );
+				// order lookup.
+				$status = apply_filters( 'ssgswc_wc_order_product_lookup_status', [ 'wc-completed', 'wc-processing', 'wc-hold', 'wc-refunded' ] );
 
 			foreach ( $relations as $relation ) {
 
@@ -100,32 +102,32 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 				}
 			}
 
-			$query .= " From $main_table";
+				$query .= " From $main_table";
 
-			// Includes variations.
-			$query .= " WHERE $main_table.post_type IN ('product', 'product_variation' )";
+				// Includes variations.
+				$query .= " WHERE $main_table.post_type IN ('product', 'product_variation' )";
 
-			// Not deleted.
-			$query .= " AND $main_table.post_status = 'publish' AND $main_table.post_status != 'trash'";
+				// Not deleted.
+				$query .= " AND $main_table.post_status = 'publish' AND $main_table.post_status != 'trash'";
 
-			// Conditional by in ID.
+				// Conditional by in ID.
 			if ( $ids && count($ids) > 0 ) {
 				$query .= " AND $main_table.ID IN (" . implode(',', $ids) . ')';
 			}
 
-			// Avoid duplicating IDs.
-			$query .= " GROUP BY $main_table.ID ";
+				// Avoid duplicating IDs.
+				$query .= " GROUP BY $main_table.ID ";
 
-			// Order and Order By.
-			$order    = esc_sql( apply_filters( 'ssgs_product_order', 'ASC' ) );
-			$order_by = esc_sql( apply_filters( 'ssgs_product_order_by', 'post_date' ) );
+				// Order and Order By.
+				$order    = esc_sql( apply_filters( 'ssgs_product_order', 'ASC' ) );
+				$order_by = esc_sql( apply_filters( 'ssgs_product_order_by', 'post_date' ) );
 
-			$query .= "ORDER BY $main_table.$order_by $order";
+				$query .= "ORDER BY $main_table.$order_by $order";
 
-			/**
-			 * Set limit
-			 */
-			$limit = apply_filters('ssgsw_product_limit', 20);
+				/**
+				 * Set limit
+				 */
+				$limit = apply_filters('ssgsw_product_limit', 20);
 			if ( $limit ) {
 				$query .= $wpdb->prepare( ' LIMIT %d', $limit );
 			}
@@ -137,7 +139,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 				return $wpdb->last_error;
 			}
 
-			return $results;
+				return $results;
 		}
 
 		/**
@@ -155,6 +157,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 
 			$column = new Column();
 			$keys   = $column->get_column_keys();
+			error_log( print_r( $keys, true ) );
 
 			$formatted_data = array_map(function ( $row ) use ( $keys ) {
 				$formatted_row = [];
@@ -195,21 +198,25 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 		/**
 		 * Sync all products.
 		 *
-		 * @return bool
+		 * @return mixed
 		 */
 		public function sync_all() {
 
 			if ( ! $this->app->is_plugin_ready() ) {
-				return false;
+				return __('Plugin is not ready to use.', 'stock-sync-with-google-sheet-for-woocommerce');
 			}
 
 			$data = $this->get_all_products();
+
+			if ( ! $data || count($data) === 0 ) {
+				return __('No products found.', 'stock-sync-with-google-sheet-for-woocommerce');
+			}
 
 			$google_sheet = new Sheet();
 
 			$updated = $google_sheet->update_values('A1', $data);
 
-			return $updated;
+			return wp_validate_boolean( $updated );
 		}
 
 		/**
@@ -339,9 +346,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 				$product->save();
 			}
 
-			$this->sync_all();
-
-			return true;
+			return $this->sync_all();
 		}
 	}
 }

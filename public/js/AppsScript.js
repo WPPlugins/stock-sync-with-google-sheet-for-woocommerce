@@ -2,7 +2,6 @@ const baseURL = "{site_url}",
   accessToken = "{token}",
   sheetTab = "{sheet_tab}";
 
-
   function RunSSGSW() {
     if (!ssgsw_current_sheet()) return;
     ssgsw_add_menus();
@@ -24,7 +23,6 @@ const baseURL = "{site_url}",
     if (["ID", "type", "sales", "category", "attributes"].includes(currentColumn)) return;
   
     let data = ssgsw_get_edited_data();
-    Logger.log(currentColumn);
     let message = ssgsw_columns(currentColumn, true) + " updated successfully!";
     if (data[0].ID == "") {
       message = "Product created successfully!";
@@ -48,9 +46,10 @@ const baseURL = "{site_url}",
   function ssgsw_apply_styles() {
     const Columns = ssgsw_column_char(ssgsw_max_column());
     const Headers = "A1:" + Columns + 1;
-    const StaticColumns = ssgsw_column_index(["ID", "type", "category", "sales", "attributes", "category"])
+    const StaticColumns = ssgsw_column_index(["ID", "type", "sales", "attributes", "category"])
       .filter((index) => index >= 0)
       .map(ssgsw_column_char);
+      Logger.log(StaticColumns);
     const StockColumn = ssgsw_column_index(["stock"]).map((index) =>
       ssgsw_column_char(index)
     )[0];
@@ -87,15 +86,20 @@ const baseURL = "{site_url}",
       .setFontWeight("normal")
       .setBackground(Color.white)
       .setFontColor(Color.black);
+
     CurrentSheet.getRange(Headers)
       .setFontWeight("bold")
       .setBackground(Color.primary)
       .setFontColor(Color.white);
+
     CurrentSheet.autoResizeColumns(1, ssgsw_max_column());
+
     CurrentSheet.getRangeList(StaticColumnHeaders).setBackground(Color.error);
+
     CurrentSheet.getRangeList(StaticColumnValues)
       .setBackground(Color.grey)
       .setFontColor(Color.black);
+
     CurrentSheet.getRangeList(CenterableColumns).setHorizontalAlignment("center");
   
   
@@ -153,7 +157,7 @@ const baseURL = "{site_url}",
   
     CurrentSheet.setConditionalFormatRules(rules);
   
-    Logger.log("Stock Sync Installed!");
+    Logger.log("Stock Sync Initialized!");
   }
   
   function ssgsw_about_us() {
@@ -191,7 +195,7 @@ const baseURL = "{site_url}",
       "Regular price": "regular_price",
       "Sale price": "sale_price",
       "Short description": "post_excerpt",
-      Category: "category",
+      Categories: "category",
       "No of Sales": "sales",
       Attributes: "attributes",
     };
