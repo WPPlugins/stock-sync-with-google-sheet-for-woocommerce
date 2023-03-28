@@ -2,9 +2,9 @@
 Contributors: wppool, iamjafran, mahfuz01
 Tags: stock management, woocommerce inventory management, stock manager, inventory manager, stock sync, stock, woocommerce stock management, bulk editor, woocommerce stock sync, woocommerce statistics
 Requires at least: 5.4
-Tested up to: 6.1
+Tested up to: 6.2
 Requires PHP: 5.6
-Stable tag: 3.0.1
+Stable tag: 3.0.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -113,13 +113,12 @@ Nope! No coding knowledge is required for using this plugin.
 
 == Changelog ==
 
-= 3.0.1 - 13 MAR 2023 =
-* [New] Added 'Display Product Categoty' feature.
-* [Fixed] Fractional number as regular/sale price.
-* [Fixed] Removed Sweetalert and added our own toast library.
-* [Fixed] Failed during Google Sheet setup for the first time.
-* [Fixed] Toast hidden under another element fixed.
-* [Improved] Added error-specific messages to diagnose quickly.
+= 3.0.2 - 28 MAR 2023 =
+* Improved: Checked compatibility with WordPress 6.2
+* Improved: Improved performance and fixed minor issues
+
+= 3.0.1 - 28 JAN 2023 =
+* Improved: Improved performance and fixed minor issues
 
 = 3.0.0 - 30 JAN 2023 =
 * Fixed: Security issues and patches
