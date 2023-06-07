@@ -4,7 +4,7 @@ Tags: stock management, woocommerce inventory management, stock manager, invento
 Requires at least: 5.4
 Tested up to: 6.2
 Requires PHP: 5.6
-Stable tag: 3.0.4
+Stable tag: 3.0.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,12 +28,6 @@ Our stock manager plugin is two-directionally synchronized. You update the sheet
 **Loved by WordPress professionals!** 🤩
 
 https://www.youtube.com/watch?v=BKuQQMIf4-o
-
-
->[Sebastián Echeverri Jaramillo](https://www.youtube.com/@Sebasweb_) ⭐⭐⭐⭐⭐
->
->As a web developer specialized in Woocommerce, finding this tool has been one of the most interesting added values I have been able to offer to my clients. It gives them the possibility to see and control everything related to their products from an easy and well known tool like google sheets.
-
 
 👁️ [View Demo](https://go.wppool.dev/GttC) | 🚀 [Get The ULTIMATE Version](https://go.wppool.dev/br4W)
 
@@ -118,6 +112,9 @@ Newly added products are supposed to Sync with Google Sheet automatically. Unles
 Nope! No coding knowledge is required for using this plugin.
 
 == Changelog ==
+
+= 3.0.5 - 7 June 2023 =
+* Improved: Improved performance and fixed minor issues
 
 = 3.0.4 - 10 May 2023 =
 * Improved: Improved performance and fixed minor issues
