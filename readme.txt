@@ -4,7 +4,7 @@ Tags: stock management, woocommerce inventory management, stock manager, invento
 Requires at least: 5.4
 Tested up to: 6.2
 Requires PHP: 5.6
-Stable tag: 3.1.0
+Stable tag: 3.1.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -115,10 +115,14 @@ Nope! No coding knowledge is required for using this plugin.
 
 == Changelog ==
 
-= 3.1.0 - 21 June 2023 =
+= 3.1.1 - 22 June 2023 =
+* Added: Syncing support of text-based custom fields of Advanced Custom Field
+* Fixed: Custom field syncing issues
+* Improved: Reserved keyword restriction for custom field
 
-* Added: Add custom fields feature for sync to Google Sheets
-* Improved: Improved AppsScript for create dynamically work
+= 3.1.0 - 22 June 2023 =
+* New: WooCommerce Custom Fields can be now synced and updated from Google Sheets
+* New: Added notice bar for old users to update the new AppScript
 
 = 3.0.5 - 7 June 2023 =
 * Improved: Improved performance and fixed minor issues

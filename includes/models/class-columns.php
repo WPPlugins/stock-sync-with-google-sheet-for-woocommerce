@@ -83,15 +83,22 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Column') ) {
 		public function custom_meta_fields() {
 			$checked_value    = ssgsw_get_option('show_custom_fileds');
 			$on_custom_fields = ssgsw_get_option('show_custom_meta_fileds');
+			$all_key          = ssgsw_get_product_custom_fields();
 			$on_custom_fields = true === wp_validate_boolean( ssgsw_get_option('show_custom_meta_fileds', false) );
 			$custom_array = [];
-			if ( $on_custom_fields ) {
-				$priority = 15;
-				if ( is_array( $checked_value ) && !empty( $checked_value) ) {
-					foreach ( $checked_value as $key => $value ) {
-						$custom_array[$value]['label']     = $value;
-						$custom_array[$value]['type']      = 'meta';
-						$custom_array[$value]['priority']  = $priority++;
+			 $license_active = osgsw_is_license_valid();
+			 if ( $license_active ) {
+				if ( $on_custom_fields ) {
+					$priority = 15;
+					if ( is_array( $checked_value ) && !empty( $checked_value) ) {
+						foreach ( $checked_value as $key => $value ) {
+							$check_type = check_ssgsw_file_type( $value );
+							if ( 'suported' == $check_type ) {
+								$custom_array[$value]['label']     = $value;
+								$custom_array[$value]['type']      = 'meta';
+								$custom_array[$value]['priority']  = $priority++;
+							}
+						}
 					}
 				}
 			}

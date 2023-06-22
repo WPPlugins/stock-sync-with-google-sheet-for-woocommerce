@@ -349,13 +349,12 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 				foreach ($data as $data_key => $data_value) {
 					foreach ($columns as $key => $value) {
 						if ($value['label'] === $data_key ) {
-							update_post_meta($product->get_id(), $key, $data_value );
+							ssgsw_meta_field_value_save( $product->get_id(), $key, $data_value );
 						}
 					}
 				}
 				$product->save();
 			}
-
 			return $this->sync_all();
 		}
 	}

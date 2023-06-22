@@ -250,7 +250,7 @@ defined( 'ABSPATH' ) || exit(); ?>
 			<div class="form-group">
 				<label :class="forUltimate">
 					<div class="ssgs-check">
-						<input type="checkbox" name="show_custom_meta_fileds" class="check" x-model="option.show_custom_meta_fileds" :checked="option.show_custom_meta_fileds == 1" @change="save_change++">
+						<input type="checkbox" name="show_custom_meta_fileds" class="check" x-model="option.show_custom_meta_fileds" :checked="option.show_custom_meta_fileds == 1 && isPro" @change="save_change++">
 						<span class="switch"></span>
 					</div>
 					<span class="label-text ssgs_custom_fileds">
@@ -288,7 +288,7 @@ defined( 'ABSPATH' ) || exit(); ?>
 					?>
 					</p>
 				</div>
-				<div class="ssgsw_description" x-show="option.show_custom_meta_fileds == 1" x-init="select2Alpine">
+				<div class="ssgsw_description" x-show="option.show_custom_meta_fileds == 1 && isPro" x-init="select2Alpine">
 					<?php 
 						$checkboxValues = ssgsw_get_product_custom_fields();
 						$checked_value  = ssgsw_get_option('show_custom_fileds');
@@ -296,10 +296,14 @@ defined( 'ABSPATH' ) || exit(); ?>
 					<select x-ref="select" class="ssgsw_custom_filed form-control" multiple="multiple" name="ssgsw_custom_fileds[]">
 						<?php
 						foreach($checkboxValues as $key=> $value ) {
-							if (is_serialized($value) || is_array($value)) {
+							$check_type = check_ssgsw_file_type( $key );
+							$key_word = ssgsw_reserved_keyword( $key );
+							if ( 'not_suported' == $check_type ) {
 								printf('<option value="%s" disabled>%s</option>', $key, $key );
+							} else if( 'yes' == $key_word ) {
+								printf('<option value="%s" disabled>%s</option>', $key,'(Custom field with reserved words are not supported yet)');
 							} else {
-								if( !empty($checked_value) ) {
+								if ( !empty($checked_value) ) {
 									if( in_array( $key, $checked_value )) {
 										printf('<option value="%s" selected>%s</option>', $key, $key);
 									} else {
