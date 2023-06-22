@@ -51,6 +51,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 
 			add_action('admin_menu', [ $this, 'add_admin_menu' ]);
 			add_action('admin_init', [ $this, 'redirect_to_admin_page' ], 1);
+			add_action('admin_init', [ $this, 'show_appscript_update_notice' ], 1);
 			add_action('init', [ $this, 'check_ssgsw_synced' ], 99999);
 
 			// Footer CSS for admin menu icon.
@@ -61,12 +62,8 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 
 			// Parse ID from Sheet URL and save for later use.
 			add_action('ssgsw_updated_spreadsheet_url', [ $this, 'updated_spreadsheet_url_callback' ]);
-			add_action('ssgsw_updated_show_sku', [ $this, 'ssgsw_sync_sheet_callback' ]);
-			add_action('ssgsw_updated_show_short_description', [ $this, 'ssgsw_sync_sheet_callback' ]);
-			add_action('ssgsw_updated_show_product_category', [ $this, 'ssgsw_sync_sheet_callback' ]);
-			add_action('ssgsw_updated_show_attributes', [ $this, 'ssgsw_sync_sheet_callback' ]);
-			add_action('ssgsw_updated_show_total_sales', [ $this, 'ssgsw_sync_sheet_callback' ]);
-
+			add_action('ssgsw_updated_save_and_sync', [ $this, 'ssgsw_sync_sheet_callback' ]);
+			add_action('admin_footer', [ $this, 'add_some_css' ] );
 			/**
 			 * Updating sheet hooks
 			 */
@@ -94,6 +91,69 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 			 * When product is created, or updated or deleted
 			 */
 			add_action('save_post', [ $this, 'save_post_callback' ], 10, 3);
+		}
+		/**
+		 * public function add some css
+		 */
+		public function add_some_css() {
+			?>
+				<style>
+					.ssgsw_appscript_notice2 {
+						padding: 1px;
+						background: #f6dade;
+						/* margin: 0px 63px -20px 1px; */
+						text-align: center;
+						border-radius: 1px;
+						font-size: 14px !important;
+					};
+					.ssgsw_remove_text_dec{
+						text-decoration: none !important;
+						font-size: 14px;
+					}
+					.ssgsw_appscript_notice2 a{
+						text-decoration: none !important;
+						font-size: 14px;
+					};
+					.ssgsw_appscript_notice2 p {
+						font-size:14px !important;
+					};
+					.ssgsw_extra_strong {
+						font-weight: 700 !important;
+					}
+				</style>
+			<?php
+		}
+		/**
+		 * Show Appscript update Notice
+		 *
+		 * @return mixed
+		 */
+		public function show_appscript_update_notice() {
+			$setup_data       = ssgsw_get_option('setup_step');
+			$appscript_update = ssgsw_get_option('apps_script__notice');
+			$show_notice = false;
+			if ( $setup_data > 4 && $appscript_update != 1 ) {
+				update_option('ssgsw_setup_step', 4 );
+				$show_notice = true;
+			} else if ( $setup_data > 1 && $appscript_update != 1 ){
+				$show_notice = true;
+			}
+			if ( ! $show_notice ) {
+				return false;
+			}
+			$get_page = isset($_GET['page']) ? $_GET['page'] : '';
+			if ( 'ssgsw-admin' !== $get_page && 'ssgsw-license' !== $get_page ) {
+				return false;
+			}
+			$in_active_notice = sprintf( __(' Hey! 👏 You got a %s new AppScript!%s Please update your new AppScript first to get all %s new changes %s😃. %s %sSetup Now %s %s', '' ), '<strong class="ssgsw_extra_strong">', '</strong>', '<strong>', '</strong>', '<strong>', '<a class="ssgsw_remove_text_dec" href="' . admin_url( 'admin.php?page=ssgsw-admin' ) . '">', '&#8594;</a>','</strong>' );
+			add_action( 'admin_notices', function () use ( $in_active_notice ) {
+				?>
+				<div class="ssgsw_appscript_notice2 notice notice-warning">
+					<p><?php printf( $in_active_notice ); ?></p>
+				</div>
+				
+				<?php
+			});
 		}
 
 		/**
@@ -232,7 +292,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 			printf('<style>%s</style>', '#adminmenu .toplevel_page_ssgsw-admin div.wp-menu-image img { 
 				width: 18px;
 				height: 18px;
-			}');
+			};');
 		}
 
 
@@ -244,7 +304,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 		 */
 		public function admin_enqueue_scripts( $hook ) {
 			$pages = [ 'toplevel_page_ssgsw-admin', 'stock-sync-with-google-sheet_page_ssgsw-settings', 'edit.php', 'plugins.php' ];
-
+			$pages2 = [ 'toplevel_page_ssgsw-admin' ];
 			if ( ! in_array($hook, $pages) ) {
 				return;
 			}
@@ -255,10 +315,16 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 			}
 
 			wp_enqueue_style('ssgsw-admin-css', SSGSW_PUBLIC . 'css/admin.min.css', [], SSGSW_VERSION);
+			if ( in_array( $hook, $pages2 ) ) {
+				wp_enqueue_style('ssgsw-custom-css', SSGSW_PUBLIC . 'css/custom.css', [], SSGSW_VERSION);
+			}
+			
+			wp_enqueue_style('ssgsw-select2-css', SSGSW_PUBLIC . 'css/select2.css', [], SSGSW_VERSION);
+			wp_enqueue_script('ssgsw-select2-js', SSGSW_PUBLIC . 'js/select2.js', [ 'jquery' ], SSGSW_VERSION, true);
 			wp_enqueue_script('ssgsw-admin-js', SSGSW_PUBLIC . 'js/admin.min.js', [ 'jquery' ], SSGSW_VERSION, true);
-
 			// Localize script.
 			wp_localize_script('ssgsw-admin-js', 'ssgsw_script', $this->app->localized_script());
+			
 		}
 
 		/**
@@ -300,8 +366,6 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 
 			return array_map('wp_unslash', $credentials);
 		}
-
-
 		/**
 		 * Get column callback.
 		 *
@@ -416,7 +480,6 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 			if ( isset( $GLOBALS['ssgs_sync_all_products'] ) && true === $GLOBALS['ssgs_sync_all_products'] ) {
 				return;
 			}
-
 			$product = new Product();
 			$product->sync_all();
 		}

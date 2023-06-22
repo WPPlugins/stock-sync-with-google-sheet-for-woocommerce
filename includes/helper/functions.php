@@ -72,3 +72,41 @@ if ( ! function_exists('ssgsw') ) {
 		return new \StockSyncWithGoogleSheetForWooCommerce\App();
 	}
 }
+
+/**
+ * Get all custom meta fields data
+ *
+ * @return array
+ */
+if ( ! function_exists('ssgsw_get_product_custom_fields') ) {
+	function ssgsw_get_product_custom_fields() {
+		global $wpdb;
+
+		// Replace 'wp_posts' with your actual posts table name if it's different.
+		$postmeta_table = $wpdb->prefix . 'postmeta';
+	
+		// Replace 'product' with your actual post type for products.
+		$post_type = 'product';
+	
+		$query = $wpdb->prepare("
+			SELECT DISTINCT meta_key, meta_value
+			FROM $postmeta_table
+			INNER JOIN $wpdb->posts ON $wpdb->posts.ID = $postmeta_table.post_id
+			WHERE $wpdb->posts.post_type = %s
+			AND $postmeta_table.meta_key NOT LIKE '\_%'
+		", $post_type);
+	
+		$results = $wpdb->get_results($query);
+	
+		$custom_fields = array();
+	
+		foreach ($results as $result) {
+			$custom_fields[$result->meta_key] = $result->meta_value;
+		}
+		
+		$valueToRemove = 'total_sales';
+		unset($custom_fields[$valueToRemove]);
+		
+		return $custom_fields;
+	}
+}

@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit(); ?>
 			<div class="form-group" :class="forUltimate">
 				<label>
 					<div class="ssgs-check" :class="forUltimate">
-						<input :readonly="!isPro" type="checkbox" name="add_products_from_sheet" class="check" x-model="option.add_products_from_sheet" :checked="option.add_products_from_sheet == 1" @change="save_checkbox_settings('add_products_from_sheet')">
+						<input :readonly="!isPro" type="checkbox" name="add_products_from_sheet" class="check" x-model="option.add_products_from_sheet" :checked="option.add_products_from_sheet == 1" @change="save_change++">
 						<span class="switch"></span>
 					</div>
 
@@ -69,7 +69,7 @@ defined( 'ABSPATH' ) || exit(); ?>
 			<div class="form-group">
 				<label :class="forUltimate">
 					<div class="ssgs-check">
-						<input :readonly="!isPro" type="checkbox" name="show_sku" class="check" x-model="option.show_sku" :checked="option.show_sku == 1" @change="save_checkbox_settings('show_sku')">
+						<input :readonly="!isPro" type="checkbox" name="show_sku" class="check" x-model="option.show_sku" :checked="option.show_sku == 1" @change="save_change++">
 						<span class="switch"></span>
 					</div>
 					<span class="label-text">
@@ -106,7 +106,7 @@ defined( 'ABSPATH' ) || exit(); ?>
 			<div class="form-group">
 				<label :class="forUltimate">
 					<div class="ssgs-check">
-						<input :readonly="!isPro" type="checkbox" name="show_short_description" class="check" x-model="option.show_short_description" :checked="option.show_short_description == 1" @change="save_checkbox_settings('show_short_description')">
+						<input :readonly="!isPro" type="checkbox" name="show_short_description" class="check" x-model="option.show_short_description" :checked="option.show_short_description == 1" @change="save_change++">
 						<span class="switch"></span>
 					</div>
 					<span class="label-text">
@@ -143,7 +143,7 @@ defined( 'ABSPATH' ) || exit(); ?>
 			<div class="form-group">
 				<label :class="forUltimate">
 					<div class="ssgs-check">
-						<input :readonly="!isPro" type="checkbox" name="show_attributes" class="check" x-model="option.show_attributes" :checked="option.show_attributes == 1" @change="save_checkbox_settings('show_attributes')">
+						<input :readonly="!isPro" type="checkbox" name="show_attributes" class="check" x-model="option.show_attributes" :checked="option.show_attributes == 1" @change="save_change++">
 						<span class="switch"></span>
 					</div>
 					<span class="label-text">
@@ -179,7 +179,7 @@ defined( 'ABSPATH' ) || exit(); ?>
 			<div class="form-group">
 				<label :class="forUltimate">
 					<div class="ssgs-check">
-						<input :readonly="!isPro" type="checkbox" name="show_total_sales" class="check" x-model="option.show_total_sales" :checked="option.show_total_sales == 1" @change="save_checkbox_settings('show_total_sales')">
+						<input :readonly="!isPro" type="checkbox" name="show_total_sales" class="check" x-model="option.show_total_sales" :checked="option.show_total_sales == 1" @change="save_change++">
 						<span class="switch"></span>
 					</div>
 					<span class="label-text">
@@ -194,14 +194,6 @@ defined( 'ABSPATH' ) || exit(); ?>
 					<?php
 					esc_html_e(
 						'Ultimate',
-						'stock-sync-with-google-sheet-for-woocommerce'
-					);
-					?>
-					</span>
-					<span class="ssgs-badge green">
-					<?php
-					esc_html_e(
-						'New',
 						'stock-sync-with-google-sheet-for-woocommerce'
 					);
 					?>
@@ -223,7 +215,7 @@ defined( 'ABSPATH' ) || exit(); ?>
 			<div class="form-group">
 				<label :class="forUltimate">
 					<div class="ssgs-check">
-						<input type="checkbox" name="show_product_category" class="check" x-model="option.show_product_category" :checked="option.show_product_category == 1" @change="save_checkbox_settings('show_product_category')">
+						<input type="checkbox" name="show_product_category" class="check" x-model="option.show_product_category" :checked="option.show_product_category == 1" @change="save_change++">
 						<span class="switch"></span>
 					</div>
 					<span class="label-text">
@@ -242,14 +234,6 @@ defined( 'ABSPATH' ) || exit(); ?>
 					);
 					?>
 					</span>
-					<span class="ssgs-badge green">
-					<?php
-					esc_html_e(
-						'New',
-						'stock-sync-with-google-sheet-for-woocommerce'
-					);
-					?>
-					</span>
 				</label>
 
 				<div class="description">
@@ -262,6 +246,115 @@ defined( 'ABSPATH' ) || exit(); ?>
 					?>
 					</p>
 				</div>
+			</div>
+			<div class="form-group">
+				<label :class="forUltimate">
+					<div class="ssgs-check">
+						<input type="checkbox" name="show_custom_meta_fileds" class="check" x-model="option.show_custom_meta_fileds" :checked="option.show_custom_meta_fileds == 1" @change="save_change++">
+						<span class="switch"></span>
+					</div>
+					<span class="label-text ssgs_custom_fileds">
+					<?php
+					esc_html_e(
+						'Sync Custom Fields',
+						'stock-sync-with-google-sheet-for-woocommerce'
+					);
+					?>
+					</span>
+					<span x-show="!isPro" class="ssgs-badge purple"> 
+					<?php
+					esc_html_e(
+						'Ultimate',
+						'stock-sync-with-google-sheet-for-woocommerce'
+					);
+					?>
+					</span>
+					<span class="ssgs-badge green" >
+					<?php
+					esc_html_e(
+						'New',
+						'stock-sync-with-google-sheet-for-woocommerce'
+					);
+					?>
+					</span>
+				</label> 
+				<div class="description">
+					<p>
+					<?php
+					esc_html_e(
+						"Enter or search your product's custom field (meta data) and enable them to display on the Spreadsheet as columns.",
+						'stock-sync-with-google-sheet-for-woocommerce'
+					);
+					?>
+					</p>
+				</div>
+				<div class="ssgsw_description" x-show="option.show_custom_meta_fileds == 1" x-init="select2Alpine">
+					<?php 
+						$checkboxValues = ssgsw_get_product_custom_fields();
+						$checked_value  = ssgsw_get_option('show_custom_fileds');
+					?>
+					<select x-ref="select" class="ssgsw_custom_filed form-control" multiple="multiple" name="ssgsw_custom_fileds[]">
+						<?php
+						foreach($checkboxValues as $key=> $value ) {
+							if (is_serialized($value) || is_array($value)) {
+								printf('<option value="%s" disabled>%s</option>', $key, $key );
+							} else {
+								if( !empty($checked_value) ) {
+									if( in_array( $key, $checked_value )) {
+										printf('<option value="%s" selected>%s</option>', $key, $key);
+									} else {
+										printf('<option value="%s">%s</option>', $key, $key);
+									}
+								} else {
+									printf('<option value="%s">%s</option>', $key, $key);
+								}
+							}
+						}
+						?>
+					</select>
+					<div class="ssgsw_show_selected_options fixed-bottom" x-bind:class="{ 'ssgsw_show_selected_option2': option.show_custom_fileds && option.show_custom_fileds.length > 0 }">
+      					<ul>
+						  <template x-if="option.show_custom_fileds && option.show_custom_fileds.length > 0">
+							<template x-for="name in option.show_custom_fileds" :key="name">
+								<li>
+									<input type="checkbox" disabled checked="checked" x-text="name" value="name"><span for="label_demo" x-text="name"></span>
+								</li>
+    						</template>
+						  </template>
+						</ul>
+    				</div>
+				</div>
+			</div>
+		</div>
+		<div class="ssgsw_button_container" x-show="save_change" style="transition: opacity 300ms ease-in-out 0ms;">
+			<button type="button" class="ssgsw_save_close"  x-on:click="show_discrad = true"><?php esc_html_e('Discrad Changes','stock-sync-with-google-sheet-for-woocommerce');?></button>
+			<button x-on:click="save_checkbox_settings('');isLoading = true" :disabled="isLoading" class="ssgsw_save_button">
+				<span x-show="!isLoading"><?php esc_html_e('Save Changes','stock-sync-with-google-sheet-for-woocommerce');?></span>
+				<span x-show="isLoading"><?php esc_html_e('Saving...','stock-sync-with-google-sheet-for-woocommerce');?></span>
+			</button>
+		</div>
+		<?php 
+		/**
+		 * Popup show
+		 */
+		?>
+		
+	</div>
+</div>
+<div id="popup1" class="ssgs_popup-container" x-show="show_discrad" style="display: none">
+	<div class="ssgs_popup-content" @click.away="show_discrad = false">
+		<a href="#" class="close ssgs_close_button" x-on:click="show_discrad = false">&times;</a>
+		<div class="profile-section">
+  			<div class="profile-image ssgsw_logo_section_popup"><span class="dashicons dashicons-warning ssgs_warning"></span></div>
+			<div class="profile-details">
+				<h3 class="profile-title"><?php esc_html_e('Discrad All Changes','stock-sync-with-google-sheet-for-woocommerce');?></h3>
+				<p class="profile-description"><?php esc_html_e('You are about to discrad all unsaved changes. All of our settings will be reset to the point where you last saved. Are you sure you want to do this?','stock-sync-with-google-sheet-for-woocommerce');?></p>
+			</div>
+		</div>
+		<div class="ssgs_first_section">
+			<div class="ssgs_button_section">
+				<button type="button" class="ssgsw_save_close1" x-on:click="show_discrad = false"><?php esc_html_e('No, continue editing','stock-sync-with-google-sheet-for-woocommerce');?></button>
+				<button type="button" class="ssgsw_save_changes" x-on:click="reload_the_page();"><?php esc_html_e('Yes, discrad changes','stock-sync-with-google-sheet-for-woocommerce');?></button>
 			</div>
 		</div>
 	</div>

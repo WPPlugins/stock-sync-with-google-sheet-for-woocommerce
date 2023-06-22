@@ -25,9 +25,8 @@ defined( 'ABSPATH' ) || exit();
 			</div>
 		</div>
 	<?php endif; ?>
-
+	
 	<section class="ssgsw-wrapper">
-
 		<?php ssgsw()->load_template( 'dashboard/header' ); ?>
 
 		<?php ssgsw()->load_template( 'dashboard/overview' ); ?>

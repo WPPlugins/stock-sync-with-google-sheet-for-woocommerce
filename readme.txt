@@ -4,7 +4,7 @@ Tags: stock management, woocommerce inventory management, stock manager, invento
 Requires at least: 5.4
 Tested up to: 6.2
 Requires PHP: 5.6
-Stable tag: 3.0.5
+Stable tag: 3.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ Auto-sync WooCommerce products from Google Sheets. An easy and powerful solution
 
 Ever thought of managing your WooCommerce store stock from a spreadsheet? Visiting the WooCommerce dashboard and manually editing each product stock every time is boring and time-consuming. It kills your productivity. So, why not make it simple? **With the help of this stock manager plugin, manage your WooCommerce stock in a snap and keep your sheet synced with your store. Experience the #1 WooCommerce inventory manager in WordPress.**
 
-https://www.youtube.com/watch?v=0DWUrcnylA0
+https://www.youtube.com/watch?v=0DWUrcnylA0?rel=0
 
 👁️ [View Demo](https://go.wppool.dev/GttC) | 🚀 [Get The ULTIMATE Version](https://go.wppool.dev/br4W)
 
@@ -58,6 +58,8 @@ https://www.youtube.com/watch?v=BKuQQMIf4-o
 * **Add new products from Google Sheet**: Take stock management to the next level and add new products to your WooCommerce store from the connected spreadsheet. It gets added to your site dashboard automatically, instantly.
 
 * **Display and edit short description**: Find useful product info within Google Sheets. This option allows you to view and edit product descriptions from Google Sheets. Like other data, it will auto-sync on WooCommerce.
+
+* **WooCommerce custom fields sync**: WooCommerce custom fields or metadata lets you display additional product data (size, color, etc.). With custom fields sync, you can edit your custom field data from Google Sheets and keep them in sync with your store.
 
 * **Stock Keeping Unit (SKU) sync**: SKU helps keep track of your inventory and is a unique identifier for each product. You can update your WooCommerce product SKU from Google Sheets.
 
@@ -112,6 +114,11 @@ Newly added products are supposed to Sync with Google Sheet automatically. Unles
 Nope! No coding knowledge is required for using this plugin.
 
 == Changelog ==
+
+= 3.1.0 - 21 June 2023 =
+
+* Added: Add custom fields feature for sync to Google Sheets
+* Improved: Improved AppsScript for create dynamically work
 
 = 3.0.5 - 7 June 2023 =
 * Improved: Improved performance and fixed minor issues

@@ -58,8 +58,9 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 				$meta_query = [];
 
 				foreach ( $meta_fields as $meta_field_key => $meta_field ) {
-					$meta_field_key_name = str_replace('-', '_', $meta_field_key);
-					$meta_query[]        = "(SELECT {$post_meta_table}.meta_value FROM $post_meta_table WHERE $post_meta_table.post_id = $main_table.ID AND $post_meta_table.meta_key " . ( $meta_field['compare'] ?? '=' ) . " '$meta_field_key' LIMIT 1) as $meta_field_key_name";
+					$meta_field_key_name = str_replace(['-', ' ', ',', '.', '?'], '_', $meta_field_key);
+					$escaped_meta_field_key = $wpdb->prepare('%s', $meta_field_key);
+					$meta_query[] = "(SELECT {$post_meta_table}.meta_value FROM $post_meta_table WHERE $post_meta_table.post_id = $main_table.ID AND $post_meta_table.meta_key = $escaped_meta_field_key LIMIT 1) as $meta_field_key_name";
 				}
 
 				$query .= implode(', ', $meta_query);
@@ -134,12 +135,11 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 
 			// phpcs:ignore
 			$results = $wpdb->get_results( $query ); // db call ok; no-cache ok.
-
 			if ( $wpdb->last_error ) {
 				return $wpdb->last_error;
 			}
 
-				return $results;
+			return $results;
 		}
 
 		/**
@@ -150,13 +150,15 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 		 */
 		public function get_formatted_data( $ids = null ) {
 			$raw_data = $this->get_raw_data($ids);
-
 			if ( ! $raw_data || count($raw_data) === 0 ) {
 				return false;
 			}
 
 			$column = new Column();
 			$keys   = $column->get_column_keys();
+			foreach ($keys as &$value) {
+				$value = str_replace(['-', ' ', ',', '.', '?'], '_', $value);
+			}
 			error_log( print_r( $keys, true ) );
 
 			$formatted_data = array_map(function ( $row ) use ( $keys ) {
@@ -165,7 +167,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 					$formatted_row[ $key ] = apply_filters('ssgs_get_column', $row->$key, $key, $row);
 				}
 				if ( '_stock_status' === $key ) {
-					unset($formatted_row[ $key ]);
+					unset($formatted_row[ $key ]);  
 				}
 				return $formatted_row;
 			}, $raw_data);
@@ -342,7 +344,15 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 						$product->set_stock_status($stock_status);
 					}
 				}
-
+				$column  = new Column();
+				$columns = $column->get_all_columns();
+				foreach ($data as $data_key => $data_value) {
+					foreach ($columns as $key => $value) {
+						if ($value['label'] === $data_key ) {
+							update_post_meta($product->get_id(), $key, $data_value );
+						}
+					}
+				}
 				$product->save();
 			}
 

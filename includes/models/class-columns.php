@@ -67,10 +67,35 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Column') ) {
 					'type'  => 'meta',
 					'priority' => 7,
 				],
-
 			];
-
+			$custom_meta_value = $this->custom_meta_fields();
+			
+			if( !empty( $custom_meta_value ) ) {
+				$columns = $columns + $custom_meta_value;
+			}
 			return apply_filters('ssgsw_columns', $columns);
+		}
+		/**
+		 * Format custom meta data
+		 *
+		 * @return array
+		 */
+		public function custom_meta_fields() {
+			$checked_value    = ssgsw_get_option('show_custom_fileds');
+			$on_custom_fields = ssgsw_get_option('show_custom_meta_fileds');
+			$on_custom_fields = true === wp_validate_boolean( ssgsw_get_option('show_custom_meta_fileds', false) );
+			$custom_array = [];
+			if ( $on_custom_fields ) {
+				$priority = 15;
+				if ( is_array( $checked_value ) && !empty( $checked_value) ) {
+					foreach ( $checked_value as $key => $value ) {
+						$custom_array[$value]['label']     = $value;
+						$custom_array[$value]['type']      = 'meta';
+						$custom_array[$value]['priority']  = $priority++;
+					}
+				}
+			}
+			return $custom_array;
 		}
 
 		/**

@@ -46,6 +46,7 @@ if ( ! class_exists( '\StockSyncWithGoogleSheetForWooCommerce\App' ) ) {
 		public function get_default_options() {
 			$options = [
 				'credentials'             => [],
+				'show_custom_fileds'	  => [],
 				'credential_file'         => '',
 				'spreadsheet_url'         => '',
 				'spreadsheet_id'          => '',
@@ -63,8 +64,10 @@ if ( ! class_exists( '\StockSyncWithGoogleSheetForWooCommerce\App' ) ) {
 				'show_product_category'   => false,
 				'show_total_sales'        => false,
 				'show_attributes'         => false,
-
+				'show_custom_meta_fileds' => false,
+				'save_and_sync'			  => false,
 				'token'                   => '',
+				'apps_script__notice'	  => 0,
 			];
 
 			return apply_filters( 'ssgsw_options', $options );

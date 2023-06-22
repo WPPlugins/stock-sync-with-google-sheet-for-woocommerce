@@ -23,7 +23,11 @@ const baseURL = "{site_url}",
     if (["ID", "type", "sales", "category", "attributes"].includes(currentColumn)) return;
   
     let data = ssgsw_get_edited_data();
-    let message = ssgsw_columns(currentColumn, true) + " updated successfully!";
+    let key_value = ssgsw_columns(currentColumn, true);
+    if (typeof key_value === "undefined") {
+      key_value = currentColumn;
+    }
+    let message = key_value + " updated successfully!";
     if (data[0].ID == "") {
       message = "Product created successfully!";
     }
@@ -223,6 +227,8 @@ const baseURL = "{site_url}",
     headers.forEach((header) => {
       if (Object.keys(columns).includes(header)) {
         keys[header] = columns[header];
+      } else {
+        keys[header] = header;
       }
     });
   
@@ -394,5 +400,4 @@ const baseURL = "{site_url}",
       ssgsw_toast(response.message, "Ops!");
     }
   }
-  
   
