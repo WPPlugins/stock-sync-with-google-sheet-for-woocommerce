@@ -1,10 +1,10 @@
 === Stock Sync for WooCommerce with Google Sheet - Easy Stock Management and Inventory Management System for WooCommerce ===
-Contributors: wppool, iamjafran, mahfuz01
+Contributors: wppool, iamjafran, mahfuz01, naeemkhan25
 Tags: stock management, woocommerce inventory management, stock manager, inventory manager, stock sync, stock, woocommerce stock management, bulk editor, woocommerce stock sync, woocommerce statistics
 Requires at least: 5.4
 Tested up to: 6.2
 Requires PHP: 5.6
-Stable tag: 3.1.1
+Stable tag: 3.1.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,7 +27,7 @@ Our stock manager plugin is two-directionally synchronized. You update the sheet
 
 **Loved by WordPress professionals!** 🤩
 
-https://www.youtube.com/watch?v=BKuQQMIf4-o
+https://www.youtube.com/watch?v=BKuQQMIf4-o?rel=0
 
 👁️ [View Demo](https://go.wppool.dev/GttC) | 🚀 [Get The ULTIMATE Version](https://go.wppool.dev/br4W)
 
@@ -39,7 +39,7 @@ https://www.youtube.com/watch?v=BKuQQMIf4-o
 
 * **Export products**: Get all your store product details in one place in an organized way with this stock manager. All you need to do is activate and configure the plugin. You will find a gorgeous and organized spreadsheet, pre-formatted for your convenience.
 
-* **Variable product**: Get different rows for variable products of your store. Variable products won't confuse you anymore while making updates. Insert different data on the expertly crafted rows for variable products. Manage every type of variable product (simple, variable, and group) stock in one place.
+* **Variable product sync**: Get different rows for variable products of your store. Variable products won't confuse you anymore while making updates. Insert different data on the expertly crafted rows for variable products. Manage every type of variable product (simple, variable, and group) stock in one place.
 
 * **1-click manual sync from WooCommerce**: Sync your WooCommerce products with a single click of the manual sync button. This button can be super handy for situations where you've made some unwanted changes on the spreadsheet.
 
@@ -115,77 +115,80 @@ Nope! No coding knowledge is required for using this plugin.
 
 == Changelog ==
 
+= 3.1.2 - 26 June 2023 =
+* Improvement: Enhanced performance and fixed minor issues
+
 = 3.1.1 - 22 June 2023 =
-* Added: Syncing support of text-based custom fields of Advanced Custom Field
-* Fixed: Custom field syncing issues
-* Improved: Reserved keyword restriction for custom field
+* New: Syncing support of text-based custom fields of Advanced Custom Field
+* Fix: Custom field syncing issues
+* Improvement: Reserved keyword restriction for custom field
 
 = 3.1.0 - 22 June 2023 =
 * New: WooCommerce Custom Fields can be now synced and updated from Google Sheets
 * New: Added notice bar for old users to update the new AppScript
 
 = 3.0.5 - 7 June 2023 =
-* Improved: Improved performance and fixed minor issues
+* Improvement: Enhanced performance and fixed minor issues
 
 = 3.0.4 - 10 May 2023 =
-* Improved: Improved performance and fixed minor issues
+* Improvement: Enhanced performance and fixed minor issues
 
 = 3.0.3 - 17 April 2023 =
-* Improved: Improved performance and fixed minor issues
+* Improvement: Enhanced performance and fixed minor issues
 
 = 3.0.2 - 28 MAR 2023 =
-* Improved: Checked compatibility with WordPress 6.2
-* Improved: Improved performance and fixed minor issues
+* Improvement: Checked compatibility with WordPress 6.2
+* Improvement: Enhanced performance and fixed minor issues
 
 = 3.0.1 - 28 JAN 2023 =
-* Improved: Improved performance and fixed minor issues
+* Improvement: Enhanced performance and fixed minor issues
 
 = 3.0.0 - 30 JAN 2023 =
-* Fixed: Security issues and patches
-* Improved: Improved code quality and standard
-* Improved: Improved performance and fixed minor issues
+* Fix: Security issues and patches
+* Improvement: Improved code quality and standard
+* Improvement: Enhanced performance and fixed minor issues
 
 = 2.1.4 - 15 DEC 2022 =
-* Improved: Improved performance and fixed minor issues
+* Improvement: Enhanced performance and fixed minor issues
 
 = 2.1.3 - 15 DEC 2022 =
 * Fixed: Fixed total sales count
 * Fixed: Fixed syncing products on activating/deactivating license
 * Fixed: Added redirection on activating ultimate plugin
 * Improved: Fixed some minor UX issues
-* Improved: Improved performance and fixed minor issues
+* Improved: Enhanced performance and fixed minor issues
 
 = 2.1.2 - 03 NOV 2022 =
-* Improved: Improved performance and fixed minor issues
+* Improvement: Enhanced performance and fixed minor issues
 
 = 2.1.1 - 04 OCT 2022 =
-* Improved: Improved performance and fixed minor issues
+* Improvement: Enhanced performance and fixed minor issues
 
 = 2.1.0 - 05 SEP 2022 =
-* Improved: Improved performance and fixed minor issues
+* Improvement: Enhanced performance and fixed minor issues
 
 = 2.0.9 - 25 AUG 2022 =
-* Improved: Improved performance and fixed minor issues
+* Improvement: Enhanced performance and fixed minor issues
 * Fixed: Class "Google\Auth\Cache\TypedItem" not found
 
 = 2.0.8 - 22 AUG 2022 =
-* Improved: Improved performance and fixed minor issues
+* Improvement: Enhanced performance and fixed minor issues
 
 = 2.0.7 - 16 AUG 2022 =
-* Improved: Improved performance and fixed minor issues
+* Improvement: Enhanced performance and fixed minor issues
 
 = 2.0.6 - 2 AUG 2022 =
 * Improved: readme file
-* Improved: Improved performance and fixed minor issues
+* Improvement: Enhanced performance and fixed minor issues
 
 = 2.0.5 - 1 AUG 2022 =
 * Fixed: Error: No product data
 
 = 2.0.4 =
-* Improved: Improved performance and fixed minor issues
+* Improvement: Enhanced performance and fixed minor issues
 
 = 2.0.3 =
-* Improved: Improved performance and fixed minor issues
+* Improvement: Enhanced performance and fixed minor issues
 
 = 2.0.2 =
 * Fixed: Fixed turning sale price forcefully zero
