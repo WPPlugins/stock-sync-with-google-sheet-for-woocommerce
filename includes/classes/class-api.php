@@ -197,7 +197,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\API') ) {
 			$body     = $request->get_params();
 			$products = $body['products'] ?? null;
 
-			if ( $products && is_array($products) && ! empty($products) ) {
+			if ( $products && (is_array($products) || is_object($products)) && ! empty($products) ) {
 
 				try {
 					$product  = new Product();
