@@ -562,8 +562,6 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 				$this->ssgsw_sync_sheet_callback();
 			}
 		}
-
-
 	}
 
 	// Initiate the class.
