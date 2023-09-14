@@ -136,6 +136,12 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Sheet') ) {
 		protected function generate_access_token() {
 			try {
 				$credentials = $this->credentials;
+				if ( ! array_key_exists( 'client_email', $credentials ) ) {
+					return __('Failed to generate access token', 'stock-sync-with-google-sheet-for-woocommerce');
+				}
+				if ( ! array_key_exists( 'private_key', $credentials ) ) {
+					return __('Failed to generate access token', 'stock-sync-with-google-sheet-for-woocommerce');
+				}
 				$client_email = $credentials['client_email'];
 				$private_key = $credentials['private_key'];
 				$now = time();
@@ -178,9 +184,12 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Sheet') ) {
 
 				$response_body = wp_remote_retrieve_body($response);
 				$token_data = json_decode($response_body, true);
-
-				$access_token = $token_data['access_token'];
-				return $access_token;
+				if ( array_key_exists( 'access_token', $token_data ) ) {
+					$access_token = $token_data['access_token'];
+					return $access_token;
+				} else {
+					return __('Failed to generate access token', 'stock-sync-with-google-sheet-for-woocommerce');
+				}
 			} catch ( \Exception $e ) {
 				return $e->getMessage();
 			}
