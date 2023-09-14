@@ -10,34 +10,35 @@
  */
 
 // Exit if accessed directly.
-defined( 'ABSPATH' ) || exit();
+defined('ABSPATH') || exit();
 
 /**
  * Plugin Class
  */
-if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
+if ( ! class_exists('WPPOOL_Plugin') ) {
 	/**
 	 * Handles all the WPPOOL Plugin related functionalities, promotions, etc.
 	 *
 	 * @version 2.0.0
 	 */
-	final class WPPOOL_Plugin {
+	class WPPOOL_Plugin {
+
 		/**
 		 * Contains instance of Plugin.
 		 *
 		 * @since 3.0.0
-		 * @var self
+		 * @var   self
 		 */
 		private static $instance = null;
 
 		/**
 		 * Returns instance of Plugin.
 		 *
-		 * @since 3.0.0
+		 * @since  3.0.0
 		 * @return self
 		 */
 		public static function get_instance() {
-			if ( is_null( self::$instance ) ) {
+			if ( is_null(self::$instance) ) {
 				self::$instance = new self();
 			}
 
@@ -173,7 +174,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		/**
 		 * Contains plugin id.
 		 *
-		 * @var string
+		 * @var     string
 		 * @example wp_dark_mode
 		 */
 		public $plugin_id = 'wp_dark_mode';
@@ -191,7 +192,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		 * @return array
 		 */
 		public function get_plugins() {
-			return apply_filters( 'wppool_plugins', $this->plugins );
+			return apply_filters('wppool_plugins', $this->plugins);
 		}
 
 		/**
@@ -202,9 +203,9 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		public function get_current_plugin() {
 			$plugins = $this->get_plugins();
 
-			return isset( $plugins[ $this->plugin_id ] )
-				? $plugins[ $this->plugin_id ]
-				: null;
+			return isset($plugins[ $this->plugin_id ])
+			? $plugins[ $this->plugin_id ]
+			: null;
 		}
 
 		/**
@@ -223,7 +224,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		public function get_tags() {
 			return apply_filters(
 				'wppool_tags',
-				array_merge( $this->tags, $this->custom_tags )
+				array_merge($this->tags, $this->custom_tags)
 			);
 		}
 		/**
@@ -245,7 +246,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 				return $this->custom_lists;
 			}
 
-			return array_merge( $this->custom_lists, [ $plugin['list_id'] ] );
+			return array_merge($this->custom_lists, [ $plugin['list_id'] ]);
 		}
 
 		/**
@@ -258,8 +259,8 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 			$product_slug = 'wp_dark_mode',
 			$user_data = []
 		) {
-			$this->plugin_id = $this->slugify( $product_slug );
-			$this->user_data = is_array( $user_data ) ? $user_data : [];
+			$this->plugin_id = $this->slugify($product_slug);
+			$this->user_data = is_array($user_data) ? $user_data : [];
 		}
 
 		/**
@@ -269,8 +270,8 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		 * @return string
 		 */
 		public function slugify( $string = '' ) {
-			$string = sanitize_title( $string );
-			$string = str_replace( '-', '_', $string );
+			$string = sanitize_title($string);
+			$string = str_replace('-', '_', $string);
 
 			return $string;
 		}
@@ -283,19 +284,22 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		public static function init_plugin_sdk() {
 			$instance = new self();
 
-			add_action( 'admin_enqueue_scripts', [ $instance, 'enqueue_scripts' ] );
-			add_action( 'admin_footer', [ $instance, 'load_popup_template' ] );
+			add_action('admin_enqueue_scripts', [ $instance, 'enqueue_scripts' ]);
+			add_action('admin_footer', [ $instance, 'load_popup_template' ]);
 
 			// Elementor support for popup.
-			add_action( 'elementor/editor/after_enqueue_scripts', [
-				$instance,
-				'enqueue_scripts',
-			] );
-			add_action( 'elementor/editor/header', [
-				$instance,
-				'load_popup_template',
-			] );
-
+			add_action(
+				'elementor/editor/after_enqueue_scripts', [
+					$instance,
+					'enqueue_scripts',
+				]
+			);
+			add_action(
+				'elementor/editor/header', [
+					$instance,
+					'load_popup_template',
+				]
+			);
 		}
 
 		/**
@@ -304,10 +308,10 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		 * @return string
 		 */
 		public function get_default_background_image_url() {
-			$image_url = file_exists( __DIR__ . '/background-image.png' )
-				? plugin_dir_url( __FILE__ ) . '/background-image.png'
-				: 'https://raw.githubusercontent.com/imjafran/sample-images/master/stock-sync-with-google-sheet-for-woocommerce.png';
-			return apply_filters( 'wppool_popup_image', $image_url );
+			$image_url = file_exists(__DIR__ . '/background-image.png')
+			? plugin_dir_url(__FILE__) . '/background-image.png'
+			: 'https://raw.githubusercontent.com/imjafran/sample-images/master/stock-sync-with-google-sheet-for-woocommerce.png';
+			return apply_filters('wppool_popup_image', $image_url);
 		}
 
 		/**
@@ -332,27 +336,27 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 												<!-- countdown  -->
 												<div class="_wppool-popup-countdown" style="display: none">
 													<span class="_wppool-popup-countdown-text">
-													<?php echo esc_html__( 'Deal Ends In', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+													<?php echo esc_html__('Deal Ends In', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 													</span>
 													<div class="_wppool-popup-countdown-time">
 														<div>
-															<span data-counter="days"><?php echo esc_html__( '00', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></span>
-															<span><?php echo esc_html__( 'Days', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></span>
+															<span data-counter="days"><?php echo esc_html__('00', 'stock-sync-with-google-sheet-for-woocommerce'); ?></span>
+															<span><?php echo esc_html__('Days', 'stock-sync-with-google-sheet-for-woocommerce'); ?></span>
 														</div>
 														<span>:</span>
 														<div>
-															<span data-counter="hours"><?php echo esc_html__( '00', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></span>
-															<span><?php echo esc_html__( 'Hours', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></span>
+															<span data-counter="hours"><?php echo esc_html__('00', 'stock-sync-with-google-sheet-for-woocommerce'); ?></span>
+															<span><?php echo esc_html__('Hours', 'stock-sync-with-google-sheet-for-woocommerce'); ?></span>
 														</div>
 														<span>:</span>
 														<div>
-															<span data-counter="minutes"><?php echo esc_html__( '00', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></span>
-															<span><?php echo esc_html__( 'Minutes', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></span>
+															<span data-counter="minutes"><?php echo esc_html__('00', 'stock-sync-with-google-sheet-for-woocommerce'); ?></span>
+															<span><?php echo esc_html__('Minutes', 'stock-sync-with-google-sheet-for-woocommerce'); ?></span>
 														</div>
 														<span>:</span>
 														<div>
-															<span data-counter="seconds"><?php echo esc_html__( '00', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></span>
-															<span><?php echo esc_html__( 'Seconds', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></span>
+															<span data-counter="seconds"><?php echo esc_html__('00', 'stock-sync-with-google-sheet-for-woocommerce'); ?></span>
+															<span><?php echo esc_html__('Seconds', 'stock-sync-with-google-sheet-for-woocommerce'); ?></span>
 														</div>
 													</div>
 												</div>
@@ -369,7 +373,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 											</div>
 										</div>
 									</div>
-							<?php
+			 <?php
 		}
 
 		/**
@@ -606,8 +610,8 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		
 							// Check if the image url is valid image url online.
 							const fallback_image_url = "' .
-				esc_url( $this->get_default_background_image_url() ) .
-				'";
+			esc_url($this->get_default_background_image_url()) .
+			'";
 		
 							if (data.background_image && data.background_image.length > 0) {
 								// check if the image url is valid image url online                     
@@ -782,7 +786,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		 */
 		public function get_inline_styles() {
 			$css =
-				':root {
+			':root {
 				--wppool-popup-color: #FF631A;
 			}
 		
@@ -823,8 +827,8 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 				max-height: 600px !important;
 				color: white;
 				background: #222 url(' .
-				esc_url( $this->get_default_background_image_url() ) .
-				') no-repeat center center;
+			esc_url($this->get_default_background_image_url()) .
+			') no-repeat center center;
 				background-position: center;
 				background-size: cover;
 				background-repeat: no-repeat;
@@ -977,7 +981,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 				}
 			}';
 
-			return apply_filters( 'wppool_inline_styles', $css );
+			return apply_filters('wppool_inline_styles', $css);
 		}
 
 		/**
@@ -986,23 +990,25 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		 * @return void
 		 */
 		public function enqueue_scripts() {
-			wp_register_script( 'wppool-plugins', '', [], time(), true );
+			wp_register_script('wppool-plugins', '', [], time(), true);
 
 			// Localize script.
-			wp_localize_script( 'wppool-plugins', 'WPPOOL_Plugins', [
-				'plugins' => $this->get_plugins(),
-				'debug'   => defined( 'WP_DEBUG' ) && WP_DEBUG,
-			] );
+			wp_localize_script(
+				'wppool-plugins', 'WPPOOL_Plugins', [
+					'plugins' => $this->get_plugins(),
+					'debug'   => defined('WP_DEBUG') && WP_DEBUG,
+				]
+			);
 
-			wp_enqueue_script( 'wppool-plugins' );
+			wp_enqueue_script('wppool-plugins');
 
 			// Enqueue inline scripts.
-			wp_add_inline_script( 'wppool-plugins', $this->get_inline_scripts() );
+			wp_add_inline_script('wppool-plugins', $this->get_inline_scripts());
 
 			// Enqueue inline styles.
-			wp_register_style( 'wppool-plugins', '', [], time() );
-			wp_enqueue_style( 'wppool-plugins' );
-			wp_add_inline_style( 'wppool-plugins', $this->get_inline_styles() );
+			wp_register_style('wppool-plugins', '', [], time());
+			wp_enqueue_style('wppool-plugins');
+			wp_add_inline_style('wppool-plugins', $this->get_inline_styles());
 		}
 
 		/**
@@ -1012,7 +1018,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		 */
 		public function listen_appsero() {
 			$hook_name =
-				str_replace( '_', '-', $this->plugin_id ) . '_tracker_optin';
+			str_replace('_', '-', $this->plugin_id) . '_tracker_optin';
 
 			add_action(
 				$hook_name,
@@ -1034,7 +1040,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		/**
 		 * Callback for Appsero tracker integration hooks.
 		 *
-		 * @param array $data The data.
+		 * @param  array $data The data.
 		 * @return void
 		 */
 		public function plugin_tracker_optin_callback( $data = [] ) {
@@ -1052,14 +1058,14 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		 * Sets custom tags IDs.
 		 * set tag
 		 *
-		 * @param int|array $tag_id The tag IDs.
+		 * @param  int|array $tag_id The tag IDs.
 		 * @return self
 		 */
 		public function set_tag( $tag_id = null ) {
 			if ( $tag_id ) {
 				$this->custom_tags = array_merge(
 					$this->custom_tags,
-					is_array( $tag_id ) ? $tag_id : [ $tag_id ]
+					is_array($tag_id) ? $tag_id : [ $tag_id ]
 				);
 			}
 
@@ -1069,14 +1075,14 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		/**
 		 * Sets custom list IDs.
 		 *
-		 * @param int|array $list_id The list IDs.
+		 * @param  int|array $list_id The list IDs.
 		 * @return self
 		 */
 		public function set_list( $list_id = null ) {
 			if ( $list_id ) {
 				$this->custom_lists = array_merge(
 					$this->custom_lists,
-					is_array( $list_id ) ? $list_id : [ $list_id ]
+					is_array($list_id) ? $list_id : [ $list_id ]
 				);
 			}
 
@@ -1086,14 +1092,14 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		/**
 		 * Removes custom tag IDs.
 		 *
-		 * @param int|array $tag_id The tag IDs.
+		 * @param  int|array $tag_id The tag IDs.
 		 * @return self
 		 */
 		public function remove_tag( $tag_id = null ) {
 			if ( $tag_id ) {
 				$this->custom_tags = array_diff(
 					$this->custom_tags,
-					is_array( $tag_id ) ? $tag_id : [ $tag_id ]
+					is_array($tag_id) ? $tag_id : [ $tag_id ]
 				);
 			}
 
@@ -1110,7 +1116,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 			if ( $list_id ) {
 				$this->custom_lists = array_diff(
 					$this->custom_lists,
-					is_array( $list_id ) ? $list_id : [ $list_id ]
+					is_array($list_id) ? $list_id : [ $list_id ]
 				);
 			}
 
@@ -1120,13 +1126,13 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		/**
 		 * Returns tag ID by tag name.
 		 *
-		 * @param string $tag The tag.
+		 * @param  string $tag The tag.
 		 * @return array
 		 */
 		public function get_tag_id( $tag = '' ) {
 			$tags = $this->get_tags();
 
-			return isset( $tags[ $tag ] ) ? $tags[ $tag ] : [];
+			return isset($tags[ $tag ]) ? $tags[ $tag ] : [];
 		}
 
 		/**
@@ -1150,11 +1156,11 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		 */
 		protected function sent_to_fluent_server( $data = [] ) {
 			// Check if email isset and email is valid.
-			if ( ! isset( $data['email'] ) || ! is_email( $data['email'] ) ) {
-				throw new \Exception( 'Email is not valid' );
+			if ( ! isset($data['email']) || ! is_email($data['email']) ) {
+				throw new \Exception('Email is not valid');
 			}
 
-			$data = isset( $data ) && $data ? $data : $this->user_data;
+			$data = isset($data) && $data ? $data : $this->user_data;
 
 			$payload = [
 				'headers' => [
@@ -1163,13 +1169,13 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 				'body'    => $data,
 			];
 
-			$response = wp_remote_post( $this->crm_endpoint, $payload );
+			$response = wp_remote_post($this->crm_endpoint, $payload);
 
-			if ( is_wp_error( $response ) ) {
-				throw new \Exception( $response->get_error_message() );
+			if ( is_wp_error($response) ) {
+				throw new \Exception($response->get_error_message());//phpcs:ignore
 			}
 
-			$response = json_decode( wp_remote_retrieve_body( $response ), true );
+			$response = json_decode(wp_remote_retrieve_body($response), true);
 
 			return $response;
 		}
@@ -1178,16 +1184,18 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		 * Subscribes to list and tag.
 		 * Data WILL BE ONLY SENT IF user allowed to send data from Admin Notice.
 		 *
-		 * @param string $tag The tag.
+		 * @param  string $tag The tag.
 		 * @return mixed
 		 */
 		public function subscribe( $tag = 'free' ) {
-			$data = array_merge( $this->user_data, [
-				'tags'  => [ $this->get_tag_id( $tag ) ],
-				'lists' => $this->get_list_id(),
-			] );
+			$data = array_merge(
+				$this->user_data, [
+					'tags'  => [ $this->get_tag_id($tag) ],
+					'lists' => $this->get_list_id(),
+				]
+			);
 
-			return $this->sent_to_fluent_server( $data );
+			return $this->sent_to_fluent_server($data);
 		}
 
 		/**
@@ -1197,26 +1205,30 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		 * @return array
 		 */
 		public function unsubscribe_plugin() {
-			$data = array_merge( $this->user_data, [
-				'remove_lists' => $this->get_list_id(),
-			] );
+			$data = array_merge(
+				$this->user_data, [
+					'remove_lists' => $this->get_list_id(),
+				]
+			);
 
-			return $this->sent_to_fluent_server( $data );
+			return $this->sent_to_fluent_server($data);
 		}
 
 		/**
 		 * Unsubscribes from tag
 		 * Data WILL BE ONLY SENT IF user allowed to send data from Admin Notice.
 		 *
-		 * @param string $tag The tag name.
+		 * @param  string $tag The tag name.
 		 * @return array
 		 */
 		public function unsubscribe_tag( $tag = 'free' ) {
-			$data = array_merge( $this->user_data, [
-				'remove_tags' => $this->get_tag_id( $tag ),
-			] );
+			$data = array_merge(
+				$this->user_data, [
+					'remove_tags' => $this->get_tag_id($tag),
+				]
+			);
 
-			return $this->sent_to_fluent_server( $data );
+			return $this->sent_to_fluent_server($data);
 		}
 
 		/**
@@ -1225,9 +1237,9 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		 * @return array
 		 */
 		public function unsubscribe() {
-			$data = array_merge( $this->user_data, [ 'status' => 'unsubscribed' ] );
+			$data = array_merge($this->user_data, [ 'status' => 'unsubscribed' ]);
 
-			return $this->sent_to_fluent_server( $data );
+			return $this->sent_to_fluent_server($data);
 		}
 
 		/**
@@ -1236,20 +1248,20 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		 * @return string
 		 */
 		public function get_plugin_image() {
-			return plugin_dir_url( __FILE__ ) . 'background-image.png';
+			return plugin_dir_url(__FILE__) . 'background-image.png';
 		}
 
 		/**
 		 * Init Plugin
 		 *
-		 * @param string $plugin_id The plugin id.
+		 * @param  string $plugin_id The plugin id.
 		 * @return self
 		 */
 		public static function init( $plugin_id = 'wp_dark_mode' ) {
-			$instance = new self( $plugin_id );
+			$instance = new self($plugin_id);
 
 			// Add plugin image.
-			add_filter('wppool_plugins', [ $instance, 'add_plugin_image' ] );
+			add_filter('wppool_plugins', [ $instance, 'add_plugin_image' ]);
 
 			// Trigger appsero.
 			$instance->appsero();
@@ -1260,7 +1272,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		/**
 		 * Add plugin image
 		 *
-		 * @param array $plugins The plugins.
+		 * @param  array $plugins The plugins.
 		 * @return array
 		 */
 		public function add_plugin_image( $plugins ) {
@@ -1271,19 +1283,19 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 	}
 
 	// Bypass Appsero Local.
-	add_filter( 'appsero_is_local', '__return_false' );
+	add_filter('appsero_is_local', '__return_false');
 
 	// Instantiate the class after plugins loaded.
-	add_action( 'plugins_loaded', [ '\WPPOOL_Plugin', 'init_plugin_sdk' ] );
+	add_action('plugins_loaded', [ '\WPPOOL_Plugin', 'init_plugin_sdk' ]);
 
 	/**
 	 * If WPPOOL_Plugin function does not exists.
 	 *
-	 * @param string $plugin_id The plugin id.
+	 * @param  string $plugin_id The plugin id.
 	 * @return void
 	 */
 	function wppool_plugin_init( $plugin_id = 'wp_dark_mode' ) {
-		\WPPOOL_Plugin::init( $plugin_id );
+		\WPPOOL_Plugin::init($plugin_id);
 	}
 }
 

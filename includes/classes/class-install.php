@@ -3,7 +3,7 @@
  * Handles the plugin activation and deactivation process and admin notices for Stock Sync with Google Sheet for WooCommerce.
  *
  * @package StockSyncWithGoogleSheetForWooCommerce
- * @since 1.2.2
+ * @since   1.2.2
  */
 
 // Namespace.
@@ -20,7 +20,8 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Install') ) {
 	 *
 	 * @package StockSyncWithGoogleSheetForWooCommerce
 	 */
-	final class Install extends Base {
+	class Install extends Base {
+
 
 		/**
 		 * Instance of the class.
@@ -56,8 +57,8 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Install') ) {
 			$this->reset_auto_redirection();
 			$this->initialize_authorization_token();
 
-			if ( ! ssgsw_get_option( 'hide_upgrade_notice' ) ) {
-				set_transient( 'ssgsw_hide_upgrade_notice', true, DAY_IN_SECONDS * 7 );
+			if ( ! ssgsw_get_option('hide_upgrade_notice') ) {
+				set_transient('ssgsw_hide_upgrade_notice', true, DAY_IN_SECONDS * 7);
 			}
 		}
 
@@ -113,17 +114,17 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Install') ) {
 			if ( ssgsw()->is_woocommerce_installed() ) {
 				$activation_url = wp_nonce_url('plugins.php?action=activate&amp;plugin=' . $woocommerce . '&amp;plugin_status=all&amp;paged=1&amp;s', 'activate-plugin_' . $woocommerce);
 
-				$message     = wp_sprintf( '<strong>%s</strong> requires <strong>WooCommerce</strong> plugin to be activated.', $plugin_name );
+				$message     = wp_sprintf('<strong>%s</strong> requires <strong>WooCommerce</strong> plugin to be activated.', $plugin_name);
 				$button_text = __('Activate WooCommerce', 'stock-sync-with-google-sheet-for-woocommerce');
 			} else {
 				$activation_url = wp_nonce_url(self_admin_url('update.php?action=install-plugin&plugin=woocommerce'), 'install-plugin_woocommerce');
-				$message        = wp_sprintf( '<strong>%s</strong> requires <strong>WooCommerce</strong> plugin to be installed and activated.', $plugin_name );
+				$message        = wp_sprintf('<strong>%s</strong> requires <strong>WooCommerce</strong> plugin to be installed and activated.', $plugin_name);
 				$button_text    = __('Install WooCommerce', 'stock-sync-with-google-sheet-for-woocommerce');
 			}
 
 			$button = '<p><a href="' . $activation_url . '" class="button-primary">' . $button_text . '</a></p>';
 
-			printf('<div class="error"><p>%1$s %2$s</p></div>', wp_kses_post( $message ), wp_kses_post ( $button ) );
+			printf('<div class="error"><p>%1$s %2$s</p></div>', wp_kses_post($message), wp_kses_post($button));
 		}
 	}
 

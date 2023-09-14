@@ -4,11 +4,11 @@
  * Header template for setup.
  *
  * @package StockSyncWithGoogleSheetForWooCommerce
- * @since 1.0.0
+ * @since   1.0.0
  */
 
 // Exit if accessed directly.
-defined( 'ABSPATH' ) || exit(); ?>
+defined('ABSPATH') || exit(); ?>
 <div class="ssgs-tab__nav text-center">
 	<ul class="ssgs-tab__nav-tab">
 		<template x-for="(step, index) in state.steps">

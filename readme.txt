@@ -4,7 +4,7 @@ Tags: stock management, woocommerce inventory management, stock manager, invento
 Requires at least: 5.4
 Tested up to: 6.3
 Requires PHP: 5.6
-Stable tag: 3.1.4
+Stable tag: 3.2.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -114,6 +114,12 @@ Newly added products are supposed to Sync with Google Sheet automatically. Unles
 Nope! No coding knowledge is required for using this plugin.
 
 == Changelog ==
+
+= 3.2.0 –  14 SEP 2023 =
+* Fix: Resolved the product type conflict for "variation" and "variable"
+* Fix: Fixed "Invalid Access! Call undefined method GuzzleHttp\Utils::chooseHandler()"
+* Improvement: Enhanced performance by reducing the time complexity by transitioning Google SDK to Rest API.
+* Improvement: Updated the WPCS to version 3.0
 
 = 3.1.4 - 14 AUG 2023 =
 * Improvement: Enhanced compatibility to support WordPress 6.3

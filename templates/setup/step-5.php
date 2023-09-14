@@ -4,11 +4,11 @@
  * Step 5 template for setup.
  *
  * @package StockSyncWithGoogleSheetForWooCommerce
- * @since 1.0.0
+ * @since   1.0.0
  */
 
 // Exit if accessed directly.
-defined( 'ABSPATH' ) || exit(); ?>
+defined('ABSPATH') || exit(); ?>
 <div class="ssgs-tab__pane" :class="{'active' : isStep(5), 'bounceInRight' : state.doingNext, 'bounceInLeft' : state.doingPrev}">
 	<div class="sync-google-sheet" :class="{'active' : isFirstScreen}">
 		<div class="content text-center">
@@ -37,7 +37,7 @@ defined( 'ABSPATH' ) || exit(); ?>
 			</div>
 
 			<a :class="{'disabled' : state.syncingGoogleSheet}" href="javascript:;" @click.prevent="syncGoogleSheet" class="ssgs-btn flex-button" 
-			x-html="state.syncingGoogleSheet ? '<div class=\'loader small\'></div><?php esc_html_e( 'Syncing', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>' : '<?php esc_html_e( 'Sync with Google Sheet', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>'"></a>
+			x-html="state.syncingGoogleSheet ? '<div class=\'loader small\'></div><?php esc_html_e('Syncing', 'stock-sync-with-google-sheet-for-woocommerce'); ?>' : '<?php esc_html_e('Sync with Google Sheet', 'stock-sync-with-google-sheet-for-woocommerce'); ?>'"></a>
 		</div>
 	</div><!-- /First Step - Sync Google Sheet -->
 
@@ -74,9 +74,11 @@ defined( 'ABSPATH' ) || exit(); ?>
 			<div class="ssgs-btn-group">
 				<a href="
 				<?php
-				echo esc_url ( admin_url(
-					'admin.php?page=ssgsw-admin'
-				) );
+				echo esc_url(
+					admin_url(
+						'admin.php?page=ssgsw-admin'
+					)
+				);
 				?>
 				" class="ssgs-btn border">
 				<?php
@@ -113,8 +115,8 @@ defined( 'ABSPATH' ) || exit(); ?>
 			</strong> 
 			<?php
 				esc_html_e(
-				'can be synced with your current plan',
-				'stock-sync-with-google-sheet-for-woocommerce'
+					'can be synced with your current plan',
+					'stock-sync-with-google-sheet-for-woocommerce'
 				);
 				?>
 			</span></p>
@@ -123,7 +125,7 @@ defined( 'ABSPATH' ) || exit(); ?>
 				<p x-show="!isPro">
 					<img src="<?php echo esc_url(SSGSW_PUBLIC . '/images/gift.svg'); ?> " alt="">
 					<a href="javascript:;" class="ssgsw-promo">
-						<?php esc_html_e( 'Sync unlimited products with premium features', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+						<?php esc_html_e('Sync unlimited products with premium features', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 					</a>
 				</p>
 			</div>

@@ -4,25 +4,25 @@
  * Overview template.
  *
  * @package StockSyncWithGoogleSheetForWooCommerce
- * @since 1.0.0
+ * @since   1.0.0
  */
 
 // Exit if accessed directly.
-defined( 'ABSPATH' ) || exit();
+defined('ABSPATH') || exit();
 ?>
 <div class="ssgs-dashboard__tab bounceInLeft" :class="{'active' : isTab('dashboard')}">
 	<div class="ssgs-admin">
 		<div class="ssgs-welcome">
 			<div class="ssgs-welcome__left">
 				<figure class="media float-left">
-					<img src="<?php echo esc_url( SSGSW_PUBLIC . '/images/sync.svg' ); ?>" alt="">
+					<img src="<?php echo esc_url(SSGSW_PUBLIC . '/images/sync.svg'); ?>" alt="">
 				</figure>
 
 				<div class="text">
-					<h3 class="sub-title" x-html="isReady ? '<?php esc_html_e( 'Congratulations', 'stock-sync-with-google-sheet-for-woocommerce' ); ?> <img src=\'<?php echo esc_url( SSGSW_PUBLIC ); ?>/images/congratulation.svg\'>' : '<?php esc_html_e( 'Setup is not complete', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>'"></h3>
-					<h2 class="title" x-text="isReady ? '<?php esc_html_e( 'Your products are syncing', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>' : '<?php esc_html_e( 'Your products are NOT syncing!', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>'"></h2>
-					<a x-show="isReady" target="_blank" :href="option.spreadsheet_url" class="ssgs-btn"><?php esc_html_e( 'View products on Google Sheet', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></a>
-					<a x-show="!isReady" href="<?php echo esc_url( admin_url( '/admin.php?page=ssgsw-admin' ) ); ?>" class="ssgs-btn"><?php esc_html_e( 'Complete setup', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></a>
+					<h3 class="sub-title" x-html="isReady ? '<?php esc_html_e('Congratulations', 'stock-sync-with-google-sheet-for-woocommerce'); ?> <img src=\'<?php echo esc_url(SSGSW_PUBLIC); ?>/images/congratulation.svg\'>' : '<?php esc_html_e('Setup is not complete', 'stock-sync-with-google-sheet-for-woocommerce'); ?>'"></h3>
+					<h2 class="title" x-text="isReady ? '<?php esc_html_e('Your products are syncing', 'stock-sync-with-google-sheet-for-woocommerce'); ?>' : '<?php esc_html_e('Your products are NOT syncing!', 'stock-sync-with-google-sheet-for-woocommerce'); ?>'"></h2>
+					<a x-show="isReady" target="_blank" :href="option.spreadsheet_url" class="ssgs-btn"><?php esc_html_e('View products on Google Sheet', 'stock-sync-with-google-sheet-for-woocommerce'); ?></a>
+					<a x-show="!isReady" href="<?php echo esc_url(admin_url('/admin.php?page=ssgsw-admin')); ?>" class="ssgs-btn"><?php esc_html_e('Complete setup', 'stock-sync-with-google-sheet-for-woocommerce'); ?></a>
 				</div>
 			</div>
 
@@ -85,20 +85,20 @@ defined( 'ABSPATH' ) || exit();
 								</g>
 							</svg>
 
-							<?php esc_html_e( 'Only', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+							<?php esc_html_e('Only', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 						</span>
 						<strong>
 							<span x-text="limit || 'All'"></span>
-							<?php esc_html_e( 'products', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+							<?php esc_html_e('products', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 						</strong>
-						<?php esc_html_e( 'can be synced with your current plan', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+						<?php esc_html_e('can be synced with your current plan', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 					</span>
 				</p>
 
 				<p x-show="!isPro">
 					<a href="javascript:;" class="pro-link ssgsw-promo gradient-text icon-inside">
-						<img src="<?php echo esc_url( SSGSW_PUBLIC ); ?>images/gift.svg">
-						<?php esc_html_e( 'Sync unlimited products with premium features', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+						<img src="<?php echo esc_url(SSGSW_PUBLIC); ?>images/gift.svg">
+						<?php esc_html_e('Sync unlimited products with premium features', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 					</a>
 				</p>
 
@@ -112,27 +112,27 @@ defined( 'ABSPATH' ) || exit();
 				<div class="ssgs-column">
 					<div class="form-group">
 						<label for="google_spreadsheet_url" class="title title-secondary">
-							<?php esc_html_e( 'Google Sheet URL', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+							<?php esc_html_e('Google Sheet URL', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 							<span class="ssgs-tooltip bottom">
 								<i class="ssgs-help"></i>
 								<span>
-									<img src="<?php echo esc_url( SSGSW_PUBLIC . '/images/tooltip/step2_add-google-sheet-url.png' ); ?>" alt="" />
+									<img src="<?php echo esc_url(SSGSW_PUBLIC . '/images/tooltip/step2_add-google-sheet-url.png'); ?>" alt="" />
 								</span>
 							</span>
 						</label>
-						<input type="url" name="google_spreadsheet_url" readonly :value="option.spreadsheet_url" class="ssgs-input" placeholder="<?php esc_html_e( 'Enter your google sheet URL', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>">
+						<input type="url" name="google_spreadsheet_url" readonly :value="option.spreadsheet_url" class="ssgs-input" placeholder="<?php esc_html_e('Enter your google sheet URL', 'stock-sync-with-google-sheet-for-woocommerce'); ?>">
 					</div>
 				</div>
 
 				<div class="ssgs-column">
 					<div class="form-group">
-						<label for="google_spreadsheet_url" class="title title-secondary"><?php esc_html_e( 'Sheet tab name ', 'stock-sync-with-google-sheet-for-woocommerce' ); ?> <span class="ssgs-tooltip left bottom"><i class="ssgs-help"></i><span><img src="<?php echo esc_url( SSGSW_PUBLIC . '/images/tooltip/step2_enter-sheet-tab-name.png' ); ?>" alt="" /></span></span></label>
-						<input type="text" readonly :value="option.sheet_tab" class="ssgs-input" placeholder="<?php esc_html_e( 'Enter your google sheet Name', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>">
+						<label for="google_spreadsheet_url" class="title title-secondary"><?php esc_html_e('Sheet tab name ', 'stock-sync-with-google-sheet-for-woocommerce'); ?> <span class="ssgs-tooltip left bottom"><i class="ssgs-help"></i><span><img src="<?php echo esc_url(SSGSW_PUBLIC . '/images/tooltip/step2_enter-sheet-tab-name.png'); ?>" alt="" /></span></span></label>
+						<input type="text" readonly :value="option.sheet_tab" class="ssgs-input" placeholder="<?php esc_html_e('Enter your google sheet Name', 'stock-sync-with-google-sheet-for-woocommerce'); ?>">
 					</div>
 				</div>
 			</div>
 			<div class="form-group mb-0 text-center">
-				<button class="ssgs-btn border" :class="{'disabled' : !isSheetSelected || false}" @click.prevent="changeSetup"><?php esc_html_e( 'Change setup', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></button>
+				<button class="ssgs-btn border" :class="{'disabled' : !isSheetSelected || false}" @click.prevent="changeSetup"><?php esc_html_e('Change setup', 'stock-sync-with-google-sheet-for-woocommerce'); ?></button>
 			</div>
 		</div>
 
@@ -143,22 +143,22 @@ defined( 'ABSPATH' ) || exit();
 			<div class="ssgs-row">
 				<div class="ssgs-column">
 					<div class="content">
-						<h3 class="title"><?php esc_html_e( 'Unleash the true power', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></h3>
+						<h3 class="title"><?php esc_html_e('Unleash the true power', 'stock-sync-with-google-sheet-for-woocommerce'); ?></h3>
 						<ul>
-							<li><?php esc_html_e( 'Sync unlimited products', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></li>
-							<li><?php esc_html_e( 'You add products from Google Sheet', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></li>
-							<li><?php esc_html_e( 'Description column to show the product description inside Google Sheet', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></li>
-							<li><?php esc_html_e( 'Show the category of the product in a column on the Google Sheets', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></li>
-							<li><?php esc_html_e( 'Show the sales count in a column on the Google Sheets', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></li>
+							<li><?php esc_html_e('Sync unlimited products', 'stock-sync-with-google-sheet-for-woocommerce'); ?></li>
+							<li><?php esc_html_e('You add products from Google Sheet', 'stock-sync-with-google-sheet-for-woocommerce'); ?></li>
+							<li><?php esc_html_e('Description column to show the product description inside Google Sheet', 'stock-sync-with-google-sheet-for-woocommerce'); ?></li>
+							<li><?php esc_html_e('Show the category of the product in a column on the Google Sheets', 'stock-sync-with-google-sheet-for-woocommerce'); ?></li>
+							<li><?php esc_html_e('Show the sales count in a column on the Google Sheets', 'stock-sync-with-google-sheet-for-woocommerce'); ?></li>
 						</ul>
 
-						<a href="javascript:;" class="ssgs-btn ssgsw-promo"><?php esc_html_e( 'Unlock all features', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></a>
+						<a href="javascript:;" class="ssgs-btn ssgsw-promo"><?php esc_html_e('Unlock all features', 'stock-sync-with-google-sheet-for-woocommerce'); ?></a>
 					</div>
 				</div>
 
 				<div class="ssgs-column">
 					<figure class="media text-center">
-						<img src="<?php echo esc_url( SSGSW_PUBLIC . '/images/features.svg' ); ?>" alt="">
+						<img src="<?php echo esc_url(SSGSW_PUBLIC . '/images/features.svg'); ?>" alt="">
 					</figure>
 				</div>
 			</div>

@@ -19,7 +19,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 	 * @package StockSyncWithGoogleSheetForWooCommerce
 	 * @since 1.0.0
 	 */
-	final class Hooks extends Base {
+	class Hooks extends Base {
 		/**
 		 * The single instance of the class.
 		 *
@@ -93,7 +93,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 			add_action('save_post', [ $this, 'save_post_callback' ], 10, 3);
 		}
 		/**
-		 * public function add some css
+		 * Public function add some css
 		 */
 		public function add_some_css() {
 			?>
@@ -124,7 +124,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 			<?php
 		}
 		/**
-		 * Show Appscript update Notice
+		 * Show Appscript update Notice.
 		 *
 		 * @return mixed
 		 */
@@ -132,24 +132,24 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 			$setup_data       = ssgsw_get_option('setup_step');
 			$appscript_update = ssgsw_get_option('apps_script__notice');
 			$show_notice = false;
-			if ( $setup_data > 4 && $appscript_update != 1 ) {
+			if ( $setup_data > 4 && ! $appscript_update ) {
 				update_option('ssgsw_setup_step', 4 );
 				$show_notice = true;
-			} else if ( $setup_data > 1 && $appscript_update != 1 ){
+			} else if ( $setup_data > 1 && ! $appscript_update ) {
 				$show_notice = true;
 			}
 			if ( ! $show_notice ) {
 				return false;
 			}
-			$get_page = isset($_GET['page']) ? $_GET['page'] : '';
+			$get_page = isset($_GET['page']) ? sanitize_text_field( wp_unslash($_GET['page']) ) : '';
 			if ( 'ssgsw-admin' !== $get_page && 'ssgsw-license' !== $get_page ) {
 				return false;
 			}
-			$in_active_notice = sprintf( __(' Hey! 👏 You got a %s new AppScript!%s Please update your new AppScript first to get all %s new changes %s😃. %s %sSetup Now %s %s', '' ), '<strong class="ssgsw_extra_strong">', '</strong>', '<strong>', '</strong>', '<strong>', '<a class="ssgsw_remove_text_dec" href="' . admin_url( 'admin.php?page=ssgsw-admin' ) . '">', '&#8594;</a>','</strong>' );
+			$in_active_notice = sprintf( __(' Hey! 👏 You got a %1$s new AppScript!%2$s Please update your new AppScript first to get all %3$s new changes %4$s😃. %5$s %6$sSetup Now %7$s %8$s', '' ), '<strong class="ssgsw_extra_strong">', '</strong>', '<strong>', '</strong>', '<strong>', '<a class="ssgsw_remove_text_dec" href="' . admin_url( 'admin.php?page=ssgsw-admin' ) . '">', '&#8594;</a>','</strong>' );// phpcs:ignore
 			add_action( 'admin_notices', function () use ( $in_active_notice ) {
 				?>
 				<div class="ssgsw_appscript_notice2 notice notice-warning">
-					<p><?php printf( $in_active_notice ); ?></p>
+					<p><?php printf( $in_active_notice ); // phpcs:ignore?></p>
 				</div>
 				
 				<?php
@@ -318,13 +318,12 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 			if ( in_array( $hook, $pages2 ) ) {
 				wp_enqueue_style('ssgsw-custom-css', SSGSW_PUBLIC . 'css/custom.css', [], SSGSW_VERSION);
 			}
-			
+
 			wp_enqueue_style('ssgsw-select2-css', SSGSW_PUBLIC . 'css/select2.css', [], SSGSW_VERSION);
 			wp_enqueue_script('ssgsw-select2-js', SSGSW_PUBLIC . 'js/select2.js', [ 'jquery' ], SSGSW_VERSION, true);
 			wp_enqueue_script('ssgsw-admin-js', SSGSW_PUBLIC . 'js/admin.min.js', [ 'jquery' ], SSGSW_VERSION, true);
 			// Localize script.
 			wp_localize_script('ssgsw-admin-js', 'ssgsw_script', $this->app->localized_script());
-			
 		}
 
 		/**
@@ -465,9 +464,9 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 		 * @return void
 		 */
 		public function ssgsw_save_option_freeze_headers_callback( $value ) {
-			$sheet   = new Sheet();
-			$updated = $sheet->freeze_headers( true === wp_validate_boolean( $value ) );
-			$this->send_json($updated);
+			// $sheet   = new Sheet();
+			// $updated = $sheet->freeze_headers( true === wp_validate_boolean( $value ) );
+			// $this->send_json($updated);
 		}
 
 		/**
@@ -545,7 +544,6 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 			update_option('ssgsw_synced', true);
 			$product = new Product();
 			$product->sync_all();
-
 		}
 
 

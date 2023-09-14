@@ -4,11 +4,11 @@
  * Settings template.
  *
  * @package StockSyncWithGoogleSheetForWooCommerce
- * @since 1.0.0
+ * @since   1.0.0
  */
 
 // Exit if accessed directly.
-defined( 'ABSPATH' ) || exit(); ?>
+defined('ABSPATH') || exit(); ?>
 <div class="ssgs-dashboard__tab bounceInRight" :class="{'active': isTab('settings')}">
 	<div class="ssgs-admin">
 		<div class="ssgs-dashboard__block">
@@ -38,7 +38,7 @@ defined( 'ABSPATH' ) || exit(); ?>
 					</span>
 
 					<span x-show="!isPro" class="ssgs-badge purple ssgsw-promo">
-						<?php esc_html_e( 'Ultimate', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+						<?php esc_html_e('Ultimate', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 					</span>
 
 				</label>
@@ -289,76 +289,76 @@ defined( 'ABSPATH' ) || exit(); ?>
 					</p>
 				</div>
 				<div class="ssgsw_description" x-show="option.show_custom_meta_fileds == 1 && isPro" x-init="select2Alpine">
-					<?php 
-						$checkboxValues = ssgsw_get_product_custom_fields();
-						$checked_value  = ssgsw_get_option('show_custom_fileds');
+					<?php
+					$check_box_values = ssgsw_get_product_custom_fields();
+					$checked_value  = ssgsw_get_option('show_custom_fileds');
 					?>
 					<select x-ref="select" class="ssgsw_custom_filed form-control" multiple="multiple" name="ssgsw_custom_fileds[]">
 						<?php
-						foreach($checkboxValues as $key=> $value ) {
-							$check_type = check_ssgsw_file_type( $key );
-							$key_word = ssgsw_reserved_keyword( $key );
-							if ( 'not_suported' == $check_type ) {
-								printf('<option value="%s" disabled>%s</option>', $key, $key );
-							} else if( 'yes' == $key_word ) {
-								printf('<option value="%s" disabled>%s</option>', $key,'(Custom field with reserved words are not supported yet)');
+						foreach ( $check_box_values as $key => $value ) {
+							$check_type = check_ssgsw_file_type($key);
+							$key_word = ssgsw_reserved_keyword($key);
+							if ( 'not_suported' === $check_type ) {
+								printf('<option value="%s" disabled>%s</option>', esc_html($key), esc_html($key));
+							} else if ( 'yes' === $key_word ) {
+								printf('<option value="%s" disabled>%s</option>', esc_html($key), esc_html('(Custom field with reserved words are not supported yet)'));
 							} else {
-								if ( !empty($checked_value) ) {
-									if( in_array( $key, $checked_value )) {
-										printf('<option value="%s" selected>%s</option>', $key, $key);
+								if ( ! empty($checked_value) ) {
+									if ( in_array($key, $checked_value) ) {
+										printf('<option value="%s" selected>%s</option>', esc_html($key), esc_html($key));
 									} else {
-										printf('<option value="%s">%s</option>', $key, $key);
+										printf('<option value="%s">%s</option>', esc_html($key), esc_html($key));
 									}
 								} else {
-									printf('<option value="%s">%s</option>', $key, $key);
+									printf('<option value="%s">%s</option>', esc_html($key), esc_html($key));
 								}
 							}
 						}
 						?>
 					</select>
 					<div class="ssgsw_show_selected_options fixed-bottom" x-bind:class="{ 'ssgsw_show_selected_option2': option.show_custom_fileds && option.show_custom_fileds.length > 0 }">
-      					<ul>
+						  <ul>
 						  <template x-if="option.show_custom_fileds && option.show_custom_fileds.length > 0">
 							<template x-for="name in option.show_custom_fileds" :key="name">
 								<li>
 									<input type="checkbox" disabled checked="checked" x-text="name" value="name"><span for="label_demo" x-text="name"></span>
 								</li>
-    						</template>
+							</template>
 						  </template>
 						</ul>
-    				</div>
+					</div>
 				</div>
 			</div>
 		</div>
 		<div class="ssgsw_button_container" x-show="save_change" style="transition: opacity 300ms ease-in-out 0ms;">
-			<button type="button" class="ssgsw_save_close"  x-on:click="show_discrad = true"><?php esc_html_e('Discrad Changes','stock-sync-with-google-sheet-for-woocommerce');?></button>
+			<button type="button" class="ssgsw_save_close"  x-on:click="show_discrad = true"><?php esc_html_e('Discrad Changes', 'stock-sync-with-google-sheet-for-woocommerce'); ?></button>
 			<button x-on:click="save_checkbox_settings('');isLoading = true" :disabled="isLoading" class="ssgsw_save_button">
-				<span x-show="!isLoading"><?php esc_html_e('Save Changes','stock-sync-with-google-sheet-for-woocommerce');?></span>
-				<span x-show="isLoading"><?php esc_html_e('Saving...','stock-sync-with-google-sheet-for-woocommerce');?></span>
+				<span x-show="!isLoading"><?php esc_html_e('Save Changes', 'stock-sync-with-google-sheet-for-woocommerce'); ?></span>
+				<span x-show="isLoading"><?php esc_html_e('Saving...', 'stock-sync-with-google-sheet-for-woocommerce'); ?></span>
 			</button>
 		</div>
-		<?php 
+		<?php
 		/**
 		 * Popup show
 		 */
 		?>
-		
+		 
 	</div>
 </div>
 <div id="popup1" class="ssgs_popup-container" x-show="show_discrad" style="display: none">
 	<div class="ssgs_popup-content" @click.away="show_discrad = false">
 		<a href="#" class="close ssgs_close_button" x-on:click="show_discrad = false">&times;</a>
 		<div class="profile-section">
-  			<div class="profile-image ssgsw_logo_section_popup"><span class="dashicons dashicons-warning ssgs_warning"></span></div>
+			  <div class="profile-image ssgsw_logo_section_popup"><span class="dashicons dashicons-warning ssgs_warning"></span></div>
 			<div class="profile-details">
-				<h3 class="profile-title"><?php esc_html_e('Discrad All Changes','stock-sync-with-google-sheet-for-woocommerce');?></h3>
-				<p class="profile-description"><?php esc_html_e('You are about to discrad all unsaved changes. All of our settings will be reset to the point where you last saved. Are you sure you want to do this?','stock-sync-with-google-sheet-for-woocommerce');?></p>
+				<h3 class="profile-title"><?php esc_html_e('Discrad All Changes', 'stock-sync-with-google-sheet-for-woocommerce'); ?></h3>
+				<p class="profile-description"><?php esc_html_e('You are about to discrad all unsaved changes. All of our settings will be reset to the point where you last saved. Are you sure you want to do this?', 'stock-sync-with-google-sheet-for-woocommerce'); ?></p>
 			</div>
 		</div>
 		<div class="ssgs_first_section">
 			<div class="ssgs_button_section">
-				<button type="button" class="ssgsw_save_close1" x-on:click="show_discrad = false"><?php esc_html_e('No, continue editing','stock-sync-with-google-sheet-for-woocommerce');?></button>
-				<button type="button" class="ssgsw_save_changes" x-on:click="reload_the_page();"><?php esc_html_e('Yes, discrad changes','stock-sync-with-google-sheet-for-woocommerce');?></button>
+				<button type="button" class="ssgsw_save_close1" x-on:click="show_discrad = false"><?php esc_html_e('No, continue editing', 'stock-sync-with-google-sheet-for-woocommerce'); ?></button>
+				<button type="button" class="ssgsw_save_changes" x-on:click="reload_the_page();"><?php esc_html_e('Yes, discrad changes', 'stock-sync-with-google-sheet-for-woocommerce'); ?></button>
 			</div>
 		</div>
 	</div>

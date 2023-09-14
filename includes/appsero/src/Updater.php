@@ -3,18 +3,18 @@
  * Appsero Updater
  *
  * @package Appsero
- * @since 1.0.0
+ * @since   1.0.0
  */
 
 namespace Appsero;
 
 // Exit if accessed directly.
-defined( 'ABSPATH' ) || exit();
+defined('ABSPATH') || exit();
 
 /**
  * Return if class exists
  */
-if ( ! class_exists( '\Appsero\Updater' ) ) {
+if ( ! class_exists('\Appsero\Updater') ) {
 
 	/**
 	 * Appsero Updater
@@ -22,6 +22,7 @@ if ( ! class_exists( '\Appsero\Updater' ) ) {
 	 * This class will show new updates project
 	 */
 	class Updater {
+
 
 		/**
 		 * Appsero\Client
@@ -45,7 +46,7 @@ if ( ! class_exists( '\Appsero\Updater' ) ) {
 		public function __construct( Client $client ) {
 
 			$this->client = $client;
-			$this->cache_key = 'appsero_' . md5( $this->client->slug ) . '_version_info';
+			$this->cache_key = 'appsero_' . md5($this->client->slug) . '_version_info';
 
 			// Run hooks.
 			if ( 'plugin' === $this->client->type ) {
@@ -61,8 +62,8 @@ if ( ! class_exists( '\Appsero\Updater' ) ) {
 		 * @return void
 		 */
 		public function run_plugin_hooks() {
-			add_filter( 'pre_set_site_transient_update_plugins', [ $this, 'check_plugin_update' ] );
-			add_filter( 'plugins_api', [ $this, 'plugins_api_filter' ], 10, 3 );
+			add_filter('pre_set_site_transient_update_plugins', [ $this, 'check_plugin_update' ]);
+			add_filter('plugins_api', [ $this, 'plugins_api_filter' ], 10, 3);
 		}
 
 		/**
@@ -71,19 +72,19 @@ if ( ! class_exists( '\Appsero\Updater' ) ) {
 		 * @return void
 		 */
 		public function run_theme_hooks() {
-			add_filter( 'pre_set_site_transient_update_themes', [ $this, 'check_theme_update' ] );
+			add_filter('pre_set_site_transient_update_themes', [ $this, 'check_theme_update' ]);
 		}
 
 		/**
 		 * Check for Update for this specific project
 		 *
-		 * @param object $transient_data Transient data.
+		 * @param  object $transient_data Transient data.
 		 * @return object
 		 */
 		public function check_plugin_update( $transient_data ) {
 			global $pagenow;
 
-			if ( ! is_object( $transient_data ) ) {
+			if ( ! is_object($transient_data) ) {
 				$transient_data = new \stdClass();
 			}
 
@@ -91,18 +92,18 @@ if ( ! class_exists( '\Appsero\Updater' ) ) {
 				return $transient_data;
 			}
 
-			if ( ! empty( $transient_data->response ) && ! empty( $transient_data->response[ $this->client->basename ] ) ) {
+			if ( ! empty($transient_data->response) && ! empty($transient_data->response[ $this->client->basename ]) ) {
 				return $transient_data;
 			}
 
 			$version_info = $this->get_version_info();
 
-			if ( false !== $version_info && is_object( $version_info ) && isset( $version_info->new_version ) ) {
+			if ( false !== $version_info && is_object($version_info) && isset($version_info->new_version) ) {
 
-				unset( $version_info->sections );
+				unset($version_info->sections);
 
 				// If new version available then set to `response`.
-				if ( version_compare( $this->client->project_version, $version_info->new_version, '<' ) ) {
+				if ( version_compare($this->client->project_version, $version_info->new_version, '<') ) {
 					$transient_data->response[ $this->client->basename ] = $version_info;
 				} else {
 					// If new version is not available then set to `no_update`.
@@ -129,23 +130,23 @@ if ( ! class_exists( '\Appsero\Updater' ) ) {
 				return false; // Force to fetch data.
 			}
 
-			$value = get_transient( $this->cache_key );
+			$value = get_transient($this->cache_key);
 
-			if ( ! $value && ! isset( $value->name ) ) {
+			if ( ! $value && ! isset($value->name) ) {
 				return false; // Cache is expired.
 			}
 
 			// We need to turn the icons into an array.
-			if ( isset( $value->icons ) ) {
+			if ( isset($value->icons) ) {
 				$value->icons = (array) $value->icons;
 			}
 
 			// We need to turn the banners into an array.
-			if ( isset( $value->banners ) ) {
+			if ( isset($value->banners) ) {
 				$value->banners = (array) $value->banners;
 			}
 
-			if ( isset( $value->sections ) ) {
+			if ( isset($value->sections) ) {
 				$value->sections = (array) $value->sections;
 			}
 
@@ -155,7 +156,7 @@ if ( ! class_exists( '\Appsero\Updater' ) ) {
 		/**
 		 * Set version info to database
 		 *
-		 * @param object $value Version info.
+		 * @param  object $value Version info.
 		 * @return void
 		 */
 		private function set_cached_version_info( $value ) {
@@ -163,7 +164,7 @@ if ( ! class_exists( '\Appsero\Updater' ) ) {
 				return;
 			}
 
-			set_transient( $this->cache_key, $value, 3 * HOUR_IN_SECONDS );
+			set_transient($this->cache_key, $value, 3 * HOUR_IN_SECONDS);
 		}
 
 		/**
@@ -178,32 +179,32 @@ if ( ! class_exists( '\Appsero\Updater' ) ) {
 				'name'        => $this->client->name,
 				'slug'        => $this->client->slug,
 				'basename'    => $this->client->basename,
-				'license_key' => ! empty( $license ) && isset( $license['key'] ) ? $license['key'] : '',
+				'license_key' => ! empty($license) && isset($license['key']) ? $license['key'] : '',
 			];
 
 			$route = 'update/' . $this->client->hash . '/check';
 
-			$response = $this->client->send_request( $params, $route, true );
+			$response = $this->client->send_request($params, $route, true);
 
-			if ( is_wp_error( $response ) ) {
+			if ( is_wp_error($response) ) {
 				return false;
 			}
 
-			$response = json_decode( wp_remote_retrieve_body( $response ) );
+			$response = json_decode(wp_remote_retrieve_body($response));
 
-			if ( ! isset( $response->slug ) ) {
+			if ( ! isset($response->slug) ) {
 				return false;
 			}
 
-			if ( isset( $response->icons ) ) {
+			if ( isset($response->icons) ) {
 				$response->icons = (array) $response->icons;
 			}
 
-			if ( isset( $response->banners ) ) {
+			if ( isset($response->banners) ) {
 				$response->banners = (array) $response->banners;
 			}
 
-			if ( isset( $response->sections ) ) {
+			if ( isset($response->sections) ) {
 				$response->sections = (array) $response->sections;
 			}
 
@@ -213,9 +214,9 @@ if ( ! class_exists( '\Appsero\Updater' ) ) {
 		/**
 		 * Updates information on the "View version x.x details" page with custom data.
 		 *
-		 * @param object $data  Data.
+		 * @param object $data   Data.
 		 * @param string $action Action.
-		 * @param object $args  Args.
+		 * @param object $args   Args.
 		 *
 		 * @return object $data
 		 */
@@ -225,7 +226,7 @@ if ( ! class_exists( '\Appsero\Updater' ) ) {
 				return $data;
 			}
 
-			if ( ! isset( $args->slug ) || ( $args->slug !== $this->client->slug ) ) {
+			if ( ! isset($args->slug) || ( $args->slug !== $this->client->slug ) ) {
 				return $data;
 			}
 
@@ -235,13 +236,13 @@ if ( ! class_exists( '\Appsero\Updater' ) ) {
 		/**
 		 * Check theme update
 		 *
-		 * @param object $transient_data Transient data.
+		 * @param  object $transient_data Transient data.
 		 * @return object
 		 */
 		public function check_theme_update( $transient_data ) {
 			global $pagenow;
 
-			if ( ! is_object( $transient_data ) ) {
+			if ( ! is_object($transient_data) ) {
 				$transient_data = new \stdClass();
 			}
 
@@ -249,16 +250,16 @@ if ( ! class_exists( '\Appsero\Updater' ) ) {
 				return $transient_data;
 			}
 
-			if ( ! empty( $transient_data->response ) && ! empty( $transient_data->response[ $this->client->slug ] ) ) {
+			if ( ! empty($transient_data->response) && ! empty($transient_data->response[ $this->client->slug ]) ) {
 				return $transient_data;
 			}
 
 			$version_info = $this->get_version_info();
 
-			if ( false !== $version_info && is_object( $version_info ) && isset( $version_info->new_version ) ) {
+			if ( false !== $version_info && is_object($version_info) && isset($version_info->new_version) ) {
 
 				// If new version available then set to `response`.
-				if ( version_compare( $this->client->project_version, $version_info->new_version, '<' ) ) {
+				if ( version_compare($this->client->project_version, $version_info->new_version, '<') ) {
 					$transient_data->response[ $this->client->slug ] = (array) $version_info;
 				} else {
 					// If new version is not available then set to `no_update`.
@@ -280,7 +281,7 @@ if ( ! class_exists( '\Appsero\Updater' ) ) {
 
 			if ( false === $version_info ) {
 				$version_info = $this->get_project_latest_version();
-				$this->set_cached_version_info( $version_info );
+				$this->set_cached_version_info($version_info);
 			}
 
 			return $version_info;

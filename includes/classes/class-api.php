@@ -3,7 +3,7 @@
  * Handles API requests for Stock Sync With Google Sheet For WooCommerce.
  *
  * @package StockSyncWithGoogleSheetForWooCommerce
- * @since 1.0.0
+ * @since   1.0.0
  */
 
 // Namespace.
@@ -18,9 +18,10 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\API') ) {
 	 * Handles API requests for Stock Sync With Google Sheet For WooCommerce.
 	 *
 	 * @package StockSyncWithGoogleSheetForWooCommerce
-	 * @since 1.0.0
+	 * @since   1.0.0
 	 */
-	final class API extends Base {
+	class API extends Base {
+
 
 		/**
 		 * Contains an instance of this class, if available.
@@ -83,7 +84,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\API') ) {
 				return true;
 			}
 
-			$bearer = isset($_SERVER['HTTP_AUTHORIZATION']) ? sanitize_text_field( wp_unslash($_SERVER['HTTP_AUTHORIZATION'] ) ) : '';
+			$bearer = isset($_SERVER['HTTP_AUTHORIZATION']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_AUTHORIZATION'])) : '';
 
 			if ( empty($bearer) ) {
 				return false;
@@ -106,8 +107,8 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\API') ) {
 		/**
 		 * Responses for API
 		 *
-		 * @param bool  $success Success status.
-		 * @param mixed $data Data to return.
+		 * @param  bool  $success Success status.
+		 * @param  mixed $data    Data to return.
 		 * @return \WP_REST_Response
 		 */
 		public function response( $success = true, $data = null ) {
@@ -129,7 +130,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\API') ) {
 		/**
 		 * Action API callback. Which will call the action method.
 		 *
-		 * @param \WP_REST_Request $request Request.
+		 * @param  \WP_REST_Request $request Request.
 		 * @return mixed Response.
 		 */
 		public function action_api_callback( $request ) {
@@ -137,7 +138,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\API') ) {
 			$action = $params['action'] ?? null;
 
 			if ( ! $action ) {
-				return $this->response( false, __('No action specified', 'stock-sync-with-google-sheet-for-woocommerce') );
+				return $this->response(false, __('No action specified', 'stock-sync-with-google-sheet-for-woocommerce'));
 			}
 
 			$action = strtolower($action);
@@ -159,7 +160,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\API') ) {
 		/**
 		 * Callback for action sync.
 		 *
-		 * @param \WP_REST_Request $request Request.
+		 * @param  \WP_REST_Request $request Request.
 		 * @return mixed Response.
 		 */
 		public function action_sync( $request ) {
@@ -190,26 +191,26 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\API') ) {
 		/**
 		 * Callback for action update.
 		 *
-		 * @param \WP_REST_Request $request Request.
+		 * @param  \WP_REST_Request $request Request.
 		 * @return mixed Response.
 		 */
 		public function update_api_callback( $request ) {
 			$body     = $request->get_params();
 			$products = $body['products'] ?? null;
 
-			if ( $products && (is_array($products) || is_object($products)) && ! empty($products) ) {
+			if ( $products && ( is_array($products) || is_object($products) ) && ! empty($products) ) {
 
 				try {
 					$product  = new Product();
 					$response = $product->bulk_update($products);
 
-					return $this->response( true, __('Product synced with WooCommerce successfully', 'stock-sync-with-google-sheet-for-woocommerce') );
+					return $this->response(true, __('Product synced with WooCommerce successfully', 'stock-sync-with-google-sheet-for-woocommerce'));
 				} catch ( \Exception $e ) {
 					return $this->response(false, $e->getMessage());
 				}
 			}
 
-			return $this->response( false, __('No products specified', 'stock-sync-with-google-sheet-for-woocommerce') );
+			return $this->response(false, __('No products specified', 'stock-sync-with-google-sheet-for-woocommerce'));
 		}
 	}
 

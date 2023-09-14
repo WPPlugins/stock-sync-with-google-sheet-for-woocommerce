@@ -3,24 +3,25 @@
  * Handles ajax requests for Stock Sync With Google Sheet For WooCommerce admin.
  *
  * @package StockSyncWithGoogleSheetForWooCommerce
- * @since 1.0.0
+ * @since   1.0.0
  */
 // Namespace.
 namespace StockSyncWithGoogleSheetForWooCommerce;
 
 // Exit if accessed directly.
-defined( 'ABSPATH' ) || exit;
+defined('ABSPATH') || exit;
 
-if ( ! class_exists( __NAMESPACE__ . '\Ajax') ) {
+if ( ! class_exists(__NAMESPACE__ . '\Ajax') ) {
 
 	/**
 	 * Class Ajax.
 	 * Handles ajax requests for Stock Sync With Google Sheet For WooCommerce admin.
 	 *
 	 * @package StockSyncWithGoogleSheetForWooCommerce
-	 * @since 1.0.0
+	 * @since   1.0.0
 	 */
-	final class Ajax extends Base {
+	class Ajax extends Base {
+
 
 		/**
 		 * Contains an instance of this class, if available.
@@ -147,7 +148,7 @@ if ( ! class_exists( __NAMESPACE__ . '\Ajax') ) {
 					$this->send_json(false, $sheet_initialized);
 				}
 			} catch ( \Throwable $e ) {
-				error_log( $e->getMessage() );
+				error_log($e->getMessage());
 				ssgsw_update_option('setup_step', 3);
 				$this->send_json(false, $e->getMessage());
 			}
@@ -233,7 +234,7 @@ if ( ! class_exists( __NAMESPACE__ . '\Ajax') ) {
 		/**
 		 * Hide notice callback
 		 *
-		 * @since 1.0.0
+		 * @since  1.0.0
 		 * @return void
 		 */
 		public function hide_notice_callback() {

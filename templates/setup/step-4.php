@@ -4,11 +4,11 @@
  * Step 4 template for setup.
  *
  * @package StockSyncWithGoogleSheetForWooCommerce
- * @since 1.0.0
+ * @since   1.0.0
  */
 
 // Exit if accessed directly.
-defined( 'ABSPATH' ) || exit(); ?>
+defined('ABSPATH') || exit(); ?>
 <div class="ssgs-tab__pane" :class="{'active' : isStep(4), 'bounceInRight' : state.doingNext, 'bounceInLeft' : state.doingPrev}">
 	<div class="place-code" :class="{'active' : isFirstScreen, 'bounceInRight' : state.doingNext, 'bounceInLeft' : state.doingPrev}">
 		<div class="entry-title text-center">
@@ -39,7 +39,7 @@ defined( 'ABSPATH' ) || exit(); ?>
 					);
 					?>
 				</button>
-				<span class="text" x-text="state.copied_apps_script ? '<?php esc_html_e( 'Copied to clipboard', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>' : '<?php esc_html_e( 'Copy to clipboard', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>'"></span>
+				<span class="text" x-text="state.copied_apps_script ? '<?php esc_html_e('Copied to clipboard', 'stock-sync-with-google-sheet-for-woocommerce'); ?>' : '<?php esc_html_e('Copy to clipboard', 'stock-sync-with-google-sheet-for-woocommerce'); ?>'"></span>
 			</span>
 		</div>
 
@@ -76,7 +76,7 @@ defined( 'ABSPATH' ) || exit(); ?>
 								);
 								?>
 							</span>
-							<?php esc_html_e( 'menu', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+							<?php esc_html_e('menu', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 							<span class="ssgs-tooltip">
 								<i class="ssgs-help"></i>
 								<span>
@@ -85,7 +85,7 @@ defined( 'ABSPATH' ) || exit(); ?>
 							</span>
 						</li>
 						<li>
-							<?php esc_html_e( 'Click on', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+							<?php esc_html_e('Click on', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 							<i class="ssgs-script"></i>
 							<?php
 							esc_html_e(
@@ -130,9 +130,9 @@ defined( 'ABSPATH' ) || exit(); ?>
 							?>
 							<span class="ssgs-badge gray">
 								<i class="ssgs-run"></i>
-								<?php esc_html_e( 'Run', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+								<?php esc_html_e('Run', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 							</span>
-							<?php esc_html_e( 'button', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+							<?php esc_html_e('button', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 							<span class="ssgs-tooltip right">
 								<i class="ssgs-help"></i>
 								<span>
@@ -162,7 +162,7 @@ defined( 'ABSPATH' ) || exit(); ?>
 						);
 						?>
 						<span class="ssgs-badge gray">
-							<?php esc_html_e( '0:55', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+							<?php esc_html_e('0:55', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 						</span>
 					</h4>
 
@@ -182,9 +182,9 @@ defined( 'ABSPATH' ) || exit(); ?>
 				);
 				?>
 				<span class="ssgs-badge gray"><i class="ssgs-run"></i>
-					<?php esc_html_e( 'Run', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+					<?php esc_html_e('Run', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 				</span>
-				<?php esc_html_e( 'button', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+				<?php esc_html_e('button', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 			</label>
 		</div>
 	</div><!-- /First Step - Place Code -->
@@ -212,11 +212,11 @@ defined( 'ABSPATH' ) || exit(); ?>
 				<div class="content">
 					<ol>
 						<li>
-							<?php esc_html_e( 'Go to', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+							<?php esc_html_e('Go to', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 							<span class="ssgs-badge gray"><i class="ssgs-clock"></i>
-								<?php esc_html_e( 'Triggers', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+								<?php esc_html_e('Triggers', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 							</span>
-							<?php esc_html_e( 'menu', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+							<?php esc_html_e('menu', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 							<span class="ssgs-tooltip bottom">
 								<i class="ssgs-help"></i>
 								<span>
@@ -225,7 +225,7 @@ defined( 'ABSPATH' ) || exit(); ?>
 							</span>
 						</li>
 						<li>
-							<?php esc_html_e( 'Click on', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+							<?php esc_html_e('Click on', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 							<span class="ssgs-badge round">
 								<?php
 								esc_html_e(
@@ -234,7 +234,7 @@ defined( 'ABSPATH' ) || exit(); ?>
 								);
 								?>
 							</span>
-							<?php esc_html_e( ' button', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+							<?php esc_html_e(' button', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 							<span class="ssgs-tooltip bottom">
 								<i class="ssgs-help"></i>
 								<span>
@@ -243,7 +243,7 @@ defined( 'ABSPATH' ) || exit(); ?>
 							</span>
 						</li>
 						<li>
-							<?php esc_html_e( 'Find the', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+							<?php esc_html_e('Find the', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 							<span class="ssgs-badge gray">
 								<?php
 								esc_html_e(
@@ -259,9 +259,9 @@ defined( 'ABSPATH' ) || exit(); ?>
 							);
 							?>
 							<span class="ssgs-badge gray">
-								<?php esc_html_e( 'onEdit', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+								<?php esc_html_e('onEdit', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 							</span>
-							<?php esc_html_e( 'option', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+							<?php esc_html_e('option', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 							<span class="ssgs-tooltip bottom">
 								<i class="ssgs-help"></i>
 								<span>
@@ -270,7 +270,7 @@ defined( 'ABSPATH' ) || exit(); ?>
 							</span>
 						</li>
 						<li>
-							<?php esc_html_e( 'Find the', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+							<?php esc_html_e('Find the', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 							<span class="ssgs-badge gray">
 								<?php
 								esc_html_e(
@@ -286,9 +286,9 @@ defined( 'ABSPATH' ) || exit(); ?>
 							);
 							?>
 							<span class="ssgs-badge gray">
-								<?php esc_html_e( 'On edit', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+								<?php esc_html_e('On edit', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 							</span>
-							<?php esc_html_e( 'option', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+							<?php esc_html_e('option', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 							<span class="ssgs-tooltip right">
 								<i class="ssgs-help"></i>
 								<span>
@@ -297,7 +297,7 @@ defined( 'ABSPATH' ) || exit(); ?>
 							</span>
 						</li>
 						<li>
-							<?php esc_html_e( 'Click', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+							<?php esc_html_e('Click', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 							<strong>
 								<?php
 								esc_html_e(
@@ -327,7 +327,7 @@ defined( 'ABSPATH' ) || exit(); ?>
 						);
 						?>
 						<span class="ssgs-badge gray">
-							<?php esc_html_e( '0:47', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+							<?php esc_html_e('0:47', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 						</span>
 					</h4>
 

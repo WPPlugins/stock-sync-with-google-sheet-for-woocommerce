@@ -13,7 +13,7 @@ const baseURL = "{site_url}",
   }
   
   function ssgsw_current_sheet() {
-    return SpreadsheetApp.getActiveSheet().getSheetName() === sheetTab;
+    return SpreadsheetApp.getActiveSheet().getSheetName() == sheetTab;
   }
   
   function onEdit() {

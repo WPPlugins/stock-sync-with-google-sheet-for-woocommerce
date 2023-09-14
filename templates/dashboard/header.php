@@ -4,11 +4,11 @@
  * Header template for dashboard.
  *
  * @package StockSyncWithGoogleSheetForWooCommerce
- * @since 1.0.0
+ * @since   1.0.0
  */
 
 // Exit if accessed directly.
-defined( 'ABSPATH' ) || exit();
+defined('ABSPATH') || exit();
 ?>
 
 
@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit();
 				@click.prevent="setTab('dashboard')">
 				<a href="#">
 					<i class="ssgs-dashboard"></i>
-					<?php esc_html_e( 'Dashboard', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+					<?php esc_html_e('Dashboard', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 				</a>
 			</li>
 			<li class="ssgs-dashboard__nav-link" 
@@ -30,7 +30,7 @@ defined( 'ABSPATH' ) || exit();
 				@click.prevent="setTab('settings')">
 				<a href="#">
 					<i class="ssgs-settings"></i>
-					<?php esc_html_e( 'Settings', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+					<?php esc_html_e('Settings', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 				</a>
 			</li>
 		</ul>
@@ -39,13 +39,13 @@ defined( 'ABSPATH' ) || exit();
 			<li>
 				<a href="https://www.youtube.com/watch?v=9KJCbed6N8U" target="_blank">
 					<i class="ssgs-video"></i>
-					<?php esc_html_e( 'Video tutorial', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+					<?php esc_html_e('Video tutorial', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 				</a>
 			</li>
 			<li class="gradient force-flex" :class="{'no-padding' : isPro}">
 				<a  href="javascript:;" class="ssgsw_changelogs_trigger" 
 					@click.prevent="toggleChangelogs">
-					🤩 <?php esc_html_e( 'What\'s new?', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+					🤩 <?php esc_html_e('What\'s new?', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 				</a>
 				<div id="ssgsw_changelogs"></div>
 			</li>

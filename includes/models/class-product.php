@@ -19,7 +19,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 	 * @package StockSyncWithGoogleSheetForWooCommerce
 	 * @since 1.0.0
 	 */
-	final class Product extends Base {
+	class Product extends Base {
 
 		/**
 		 * Utilities Trait to use in all classes globally.
@@ -58,7 +58,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 				$meta_query = [];
 
 				foreach ( $meta_fields as $meta_field_key => $meta_field ) {
-					$meta_field_key_name = str_replace(['-', ' ', ',', '.', '?'], '_', $meta_field_key);
+					$meta_field_key_name = str_replace([ '-', ' ', ',', '.', '?' ], '_', $meta_field_key);
 					$escaped_meta_field_key = $wpdb->prepare('%s', $meta_field_key);
 					$meta_query[] = "(SELECT {$post_meta_table}.meta_value FROM $post_meta_table WHERE $post_meta_table.post_id = $main_table.ID AND $post_meta_table.meta_key = $escaped_meta_field_key LIMIT 1) as $meta_field_key_name";
 				}
@@ -156,8 +156,8 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 
 			$column = new Column();
 			$keys   = $column->get_column_keys();
-			foreach ($keys as &$value) {
-				$value = str_replace(['-', ' ', ',', '.', '?'], '_', $value);
+			foreach ( $keys as &$value ) {
+				$value = str_replace([ '-', ' ', ',', '.', '?' ], '_', $value);
 			}
 			error_log( print_r( $keys, true ) );
 
@@ -167,7 +167,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 					$formatted_row[ $key ] = apply_filters('ssgs_get_column', $row->$key, $key, $row);
 				}
 				if ( '_stock_status' === $key ) {
-					unset($formatted_row[ $key ]);  
+					unset($formatted_row[ $key ]);
 				}
 				return $formatted_row;
 			}, $raw_data);
@@ -346,9 +346,9 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 				}
 				$column  = new Column();
 				$columns = $column->get_all_columns();
-				foreach ($data as $data_key => $data_value) {
-					foreach ($columns as $key => $value) {
-						if ($value['label'] === $data_key ) {
+				foreach ( $data as $data_key => $data_value ) {
+					foreach ( $columns as $key => $value ) {
+						if ( $value['label'] === $data_key ) {
 							ssgsw_meta_field_value_save( $product->get_id(), $key, $data_value );
 						}
 					}

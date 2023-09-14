@@ -4,29 +4,29 @@
  * Step 1 template for setup.
  *
  * @package StockSyncWithGoogleSheetForWooCommerce
- * @since 1.0.0
+ * @since   1.0.0
  */
 
 // Exit if accessed directly.
-defined( 'ABSPATH' ) || exit(); ?>
+defined('ABSPATH') || exit(); ?>
 <div class="ssgs-tab__pane" :class="{'active' : isStep(1), 'bounceInRight' : state.doingNext, 'bounceInLeft' : state.doingPrev}">
 	<div :class="{'active' : isFirstScreen, 'bounceInRight' : state.doingNext, 'bounceInLeft' : state.doingPrev}" class="ssgs-credential">
 		<div class="entry-title text-center">
-			<h3 class="title"><?php esc_html_e( 'Add Credentials', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+			<h3 class="title"><?php esc_html_e('Add Credentials', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 				<span class="ssgs-tooltip bottom"><i class="ssgs-help"></i>
-					<span><?php esc_html_e( 'Adding credential here will allow you to sync your store products within seconds from Google Sheets.', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></span>
+					<span><?php esc_html_e('Adding credential here will allow you to sync your store products within seconds from Google Sheets.', 'stock-sync-with-google-sheet-for-woocommerce'); ?></span>
 				</span>
 			</h3>
 			<p class="description">
 				<?php
 				printf(
 					'%1$s <strong>%2$s</strong> %3$s <a target="_blank" href="https://console.cloud.google.com/apis/credentials"><span class="ssgs-link">%4$s</span></a> %5$s <strong><i>credentials.json</i></strong> %6$s',
-					esc_html__( 'Create a', 'stock-sync-with-google-sheet-for-woocommerce' ),
-					esc_html__( 'Service Account', 'stock-sync-with-google-sheet-for-woocommerce' ),
-					esc_html__( 'from your', 'stock-sync-with-google-sheet-for-woocommerce' ),
-					esc_html__( 'Google Cloud Platform', 'stock-sync-with-google-sheet-for-woocommerce' ),
-					esc_html__( 'and download the', 'stock-sync-with-google-sheet-for-woocommerce' ),
-					esc_html__( 'file', 'stock-sync-with-google-sheet-for-woocommerce' )
+					esc_html__('Create a', 'stock-sync-with-google-sheet-for-woocommerce'),
+					esc_html__('Service Account', 'stock-sync-with-google-sheet-for-woocommerce'),
+					esc_html__('from your', 'stock-sync-with-google-sheet-for-woocommerce'),
+					esc_html__('Google Cloud Platform', 'stock-sync-with-google-sheet-for-woocommerce'),
+					esc_html__('and download the', 'stock-sync-with-google-sheet-for-woocommerce'),
+					esc_html__('file', 'stock-sync-with-google-sheet-for-woocommerce')
 				);
 				?>
 			</p>
@@ -37,7 +37,7 @@ defined( 'ABSPATH' ) || exit(); ?>
 				<div class="upload-credentials">
 					<!-- <label for="credentialjson" class="title">
 					<?php
-					printf( '%s credential.json %s', esc_html__( 'Upload the', 'stock-sync-with-google-sheet-for-woocommerce' ), esc_html__( 'file here', 'stock-sync-with-google-sheet-for-woocommerce' ) );
+					printf('%s credential.json %s', esc_html__('Upload the', 'stock-sync-with-google-sheet-for-woocommerce'), esc_html__('file here', 'stock-sync-with-google-sheet-for-woocommerce'));
 					?>
 																	</label> -->
 					<input type="file" id="credentialjson" accept="application/json">
@@ -50,13 +50,13 @@ defined( 'ABSPATH' ) || exit(); ?>
 						<?php
 						printf(
 							'%s <span class="ssgs-badge gray">1:46</span>',
-							esc_html__( 'How to add Credentials?', 'stock-sync-with-google-sheet-for-woocommerce' )
+							esc_html__('How to add Credentials?', 'stock-sync-with-google-sheet-for-woocommerce')
 						);
 						?>
 					</h4>
 
 					<div class="sgss-video play-icon" data-play="https://youtu.be/6yZAQQMBq6M">
-						<img src="<?php echo esc_url( SSGSW_PUBLIC . '/images/thumbnails/credentials.png' ); ?>" alt="">
+						<img src="<?php echo esc_url(SSGSW_PUBLIC . '/images/thumbnails/credentials.png'); ?>" alt="">
 					</div>
 				</div>
 			</div>
@@ -75,20 +75,20 @@ defined( 'ABSPATH' ) || exit(); ?>
 						<?php
 						printf(
 							'%s <span class="ssgs-tooltip bottom"><i class="ssgs-help"></i><span><img src="%s" alt="" /></span></span>',
-							esc_html__( 'Enable Google Sheet API', 'stock-sync-with-google-sheet-for-woocommerce' ),
-							esc_url( SSGSW_PUBLIC . '/images/tooltip/step1_api-enable-api.gif' )
+							esc_html__('Enable Google Sheet API', 'stock-sync-with-google-sheet-for-woocommerce'),
+							esc_url(SSGSW_PUBLIC . '/images/tooltip/step1_api-enable-api.gif')
 						);
 						?>
 					</h3>
 					<p class="description"><span class="serial-number">1</span><a target="_blank" class="ssgs-link" href="https://console.cloud.google.com/apis/library/sheets.googleapis.com">
-							<?php esc_html_e( 'Click here', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></a> <?php esc_html_e( 'to enable Google Sheet API', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
-						<?php esc_html_e( 'Visit the link and enable Google Sheets API', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
+							<?php esc_html_e('Click here', 'stock-sync-with-google-sheet-for-woocommerce'); ?></a> <?php esc_html_e('to enable Google Sheet API', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
+						<?php esc_html_e('Visit the link and enable Google Sheets API', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 						<?php
 						printf(
 							'%s <span class="label-with-bg">%s</span> %s',
-							esc_html__( 'by clicking the', 'stock-sync-with-google-sheet-for-woocommerce' ),
-							esc_html__( 'ENABLE', 'stock-sync-with-google-sheet-for-woocommerce' ),
-							esc_html__( 'button as shown in the image', 'stock-sync-with-google-sheet-for-woocommerce' )
+							esc_html__('by clicking the', 'stock-sync-with-google-sheet-for-woocommerce'),
+							esc_html__('ENABLE', 'stock-sync-with-google-sheet-for-woocommerce'),
+							esc_html__('button as shown in the image', 'stock-sync-with-google-sheet-for-woocommerce')
 						);
 						?>
 					</p>
@@ -167,7 +167,7 @@ defined( 'ABSPATH' ) || exit(); ?>
 		</div>
 
 		<div class="form-group">
-			<label for="enable_google_api"><input type="checkbox" id="enable_google_api" name="enable_google_api" x-model="state.enabled_google_sheet_api"><?php esc_html_e( 'I’ve enabled Google Sheet API', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></label>
+			<label for="enable_google_api"><input type="checkbox" id="enable_google_api" name="enable_google_api" x-model="state.enabled_google_sheet_api"><?php esc_html_e('I’ve enabled Google Sheet API', 'stock-sync-with-google-sheet-for-woocommerce'); ?></label>
 		</div>
 	</div><!-- /Second Step - Enable Google Sheet API -->
 

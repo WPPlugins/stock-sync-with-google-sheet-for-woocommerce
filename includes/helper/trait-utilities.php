@@ -25,7 +25,7 @@ if ( ! trait_exists('\StockSyncWithGoogleSheetForWooCommerce\Utilities') ) {
 		 *
 		 * @return bool
 		 */
-		public function is_development_mode() {
+		public function is_development_mode() { //phpcs:ignore
 			return defined('WP_DEBUG') && WP_DEBUG;
 		}
 
@@ -36,7 +36,7 @@ if ( ! trait_exists('\StockSyncWithGoogleSheetForWooCommerce\Utilities') ) {
 		 * @param string $data   The data to send.
 		 * @return void
 		 */
-		public function send_json( $success, $data = null ) {
+		 public function send_json( $success, $data = null ) { //phpcs:ignore
 			$response = [
 				'success' => $success,
 			];
@@ -59,7 +59,7 @@ if ( ! trait_exists('\StockSyncWithGoogleSheetForWooCommerce\Utilities') ) {
 		 * @param mixed $array The array to sanitize.
 		 * @return mixed
 		 */
-		public function sanitize( $array ) {
+		public function sanitize( $array ) { //phpcs:ignore
 			foreach ( $array as $key => $value ) {
 				if ( is_array($value) ) {
 					$array[ $key ] = $this->sanitize($value);
@@ -76,7 +76,7 @@ if ( ! trait_exists('\StockSyncWithGoogleSheetForWooCommerce\Utilities') ) {
 		 *
 		 * @return object
 		 */
-		public function get_body() {
+		public function get_body() { //phpcs:ignore
 			$inputs = json_decode(file_get_contents('php://input'), true);
 
 			if ( is_array($inputs) ) {
