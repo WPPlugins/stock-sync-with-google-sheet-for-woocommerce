@@ -53,7 +53,6 @@ if ( ! function_exists('ssgsw_update_option') ) {
 		if ( $updated ) {
 			do_action('ssgsw_updated_' . $option_name, $value);
 		}
-
 		return $updated;
 	}
 }
@@ -329,7 +328,7 @@ function ssgsw_all_type_field_in_acf() {
  *
  * @return bool
  */
-function osgsw_is_license_valid() {
+function ssgsw_is_license_valid() {
 	global $ssgsw_license;
 
 	if ( ! $ssgsw_license ) {

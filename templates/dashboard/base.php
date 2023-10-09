@@ -10,7 +10,6 @@
 // Exit if accessed directly.
 defined('ABSPATH') || exit();
 ?>
-
 <div x-data="dashboard">
 	<?php
 	if ( ! ssgsw()->is_ultimate_activated() && ( true !== wp_validate_boolean(get_transient('ssgsw_hide_upgrade_notice')) ) && true !== wp_validate_boolean(ssgsw_get_option('hide_upgrade_notice')) ) :

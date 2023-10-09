@@ -1,4 +1,4 @@
-<?php // phpcs:ignore WordPress.Files.FileName.InvalidClassFileName
+<?php // phpcs:ignore
 /**
  * Appsero Client
  *
@@ -220,7 +220,7 @@ if ( ! class_exists( '\Appsero\Client' ) ) {
 			} else {
 				$this->basename = str_replace( WP_CONTENT_DIR . '/themes/', '', $this->file );
 
-				list( $this->slug, $mainfile) = explode( '/', $this->basename );// phpcs:ignore
+				list( $this->slug, $mainfile) = explode( '/', $this->basename ); // phpcs:ignore
 
 				$theme = wp_get_theme( $this->slug );
 
@@ -289,7 +289,8 @@ if ( ! class_exists( '\Appsero\Client' ) ) {
 		 * @param string $text Text to translate.
 		 * @return string
 		 */
-		public function __trans( $text ) { // phpcs:ignore
+		// phpcs:ignore
+		public function __trans( $text ) {
 			return call_user_func( '__', $text, $this->textdomain );
 		}
 
@@ -303,4 +304,4 @@ if ( ! class_exists( '\Appsero\Client' ) ) {
 			$this->textdomain = $textdomain;
 		}
 	}
-}// phpcs:ignore
+}

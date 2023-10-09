@@ -3,7 +3,7 @@
  * Sheet class for Stock Sync with Google Sheet for WooCommerce.
  *
  * @package StockSyncWithGoogleSheetForWooCommerce
- * @since   1.0.0
+ * @since 1.0.0
  */
 
 // Namespace.
@@ -13,16 +13,16 @@ namespace StockSyncWithGoogleSheetForWooCommerce;
 defined('ABSPATH') || exit;
 
 // Use Google API.
+
 if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Sheet') ) {
 
 	/**
 	 * Sheet class for Stock Sync with Google Sheet for WooCommerce.
 	 *
 	 * @package StockSyncWithGoogleSheetForWooCommerce
-	 * @since   1.0.0
+	 * @since 1.0.0
 	 */
 	class Sheet extends Base {
-
 		/**
 		 * Credentials for Google API.
 		 *
@@ -61,11 +61,12 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Sheet') ) {
 		/**
 		 * Constructor.
 		 *
-		 * @param  string $sheet_id  Spreadsheet ID.
-		 * @param  string $sheet_tab Spreadsheet Tab.
+		 * @param string $sheet_id Spreadsheet ID.
+		 * @param string $sheet_tab Spreadsheet Tab.
 		 * @throws \Exception If plugin is not ready to use.
 		 */
 		public function __construct( $sheet_id = null, $sheet_tab = null ) {
+
 			/**
 			 * Check if plugin is ready to use
 			 */
@@ -99,11 +100,10 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Sheet') ) {
 			$this->sheet_id  = $sheet_tab ?? ssgsw_get_option('sheet_id');
 		}
 
-
 		/**
 		 * Set Sheet ID.
 		 *
-		 * @param  string $spreadsheet_id Spreadsheet ID.
+		 * @param string $spreadsheet_id Spreadsheet ID.
 		 * @return $this
 		 */
 		public function setID( $spreadsheet_id = null ) {
@@ -117,7 +117,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Sheet') ) {
 		/**
 		 * Set Sheet Tab Name.
 		 *
-		 * @param  string $sheet_tab Spreadsheet Tab.
+		 * @param string $sheet_tab Spreadsheet Tab.
 		 * @return $this
 		 */
 		public function setTab( $sheet_tab = null ) {
@@ -137,10 +137,10 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Sheet') ) {
 			try {
 				$credentials = $this->credentials;
 				if ( ! array_key_exists( 'client_email', $credentials ) ) {
-					return __('Failed to generate access token', 'stock-sync-with-google-sheet-for-woocommerce');
+					return false;
 				}
 				if ( ! array_key_exists( 'private_key', $credentials ) ) {
-					return __('Failed to generate access token', 'stock-sync-with-google-sheet-for-woocommerce');
+					return false;
 				}
 				$client_email = $credentials['client_email'];
 				$private_key = $credentials['private_key'];
@@ -188,7 +188,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Sheet') ) {
 					$access_token = $token_data['access_token'];
 					return $access_token;
 				} else {
-					return __('Failed to generate access token', 'stock-sync-with-google-sheet-for-woocommerce');
+					return false;
 				}
 			} catch ( \Exception $e ) {
 				return $e->getMessage();
@@ -207,18 +207,341 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Sheet') ) {
 				$token_expiration_threshold = 55 * 60;
 				if ( $token_age >= $token_expiration_threshold ) {
 					$new_access_token = $this->generate_access_token();
-					update_option('ssgsw_access_token', $new_access_token);
-					update_option('ssgsw_token_generate_time', time());
+					if ( $new_access_token ) {
+						update_option('ssgsw_access_token', $new_access_token);
+						update_option('ssgsw_token_generate_time', time());
+					} else {
+						return __('Failed to generate access token', 'stock-sync-with-google-sheet-for-woocommerce');
+					}
 					return $new_access_token;
 				} else {
 					return $access_token;
 				}
 			} else {
 				$new_access_token = $this->generate_access_token();
-				update_option('ssgsw_access_token', $new_access_token);
-				update_option('ssgsw_token_generate_time', time());
+				if ( $new_access_token ) {
+					update_option('ssgsw_access_token', $new_access_token);
+					update_option('ssgsw_token_generate_time', time());
+				} else {
+					return __('Failed to generate access token', 'stock-sync-with-google-sheet-for-woocommerce');
+				}
 				return $new_access_token;
 			}
+		}
+		/**
+		 * Get values from Google Sheet by range using wp_remote_post.
+		 *
+		 * @param string $range Range.
+		 * @param string $dimension Dimension.
+		 * @param string $sheet_tab Sheet Tab.
+		 * @return array|false An array of values or false if there's an error.
+		 */
+		public function get_values( $range = null, $dimension = 'ROWS', $sheet_tab = null ) {
+			if ( ! $range ) {
+				return false;
+			}
+
+			if ( ! $sheet_tab ) {
+				$sheet_tab = $this->sheet_tab;
+			} else {
+				$this->sheet_tab = $sheet_tab;
+			}
+
+			$url = 'https://sheets.googleapis.com/v4/spreadsheets/' . $this->spreadsheet_id . '/values/' . urlencode($sheet_tab . '!' . $range);
+			$args = [
+				'method' => 'GET',
+				'headers' => [
+					'Authorization' => 'Bearer ' . $this->get_token(),
+				],
+				'timeout' => 300,
+			];
+
+			$response = wp_remote_request($url, $args);
+
+			if ( is_wp_error($response) ) {
+				return false;
+			}
+			$response_body = wp_remote_retrieve_body($response);
+			$response_data = json_decode($response_body, true);
+			if ( isset( $response_data['values'] ) ) {
+				return $response_data['values'];
+			}
+			return false;
+		}
+
+		/**
+		 * Get first column's value from Google Sheet using wp_remote_request.
+		 *
+		 * @return array|false An array of values or false if there's an error.
+		 */
+		public function get_first_columns() {
+			$url = 'https://sheets.googleapis.com/v4/spreadsheets/' . $this->spreadsheet_id . '/values/' . urlencode($this->sheet_tab . '!A:A');
+			$args = [
+				'method' => 'GET',
+				'headers' => [
+					'Authorization' => 'Bearer ' . $this->get_token(),
+				],
+				'timeout' => 300,
+			];
+			$response = wp_remote_request($url, $args);
+			if ( is_wp_error( $response ) ) {
+				return false;
+			}
+			$response_body = wp_remote_retrieve_body($response);
+			$response_data = json_decode($response_body, true);
+			if ( isset( $response_data['values'] ) ) {
+				return $response_data['values'];
+			}
+			return false;
+		}
+		/**
+		 * Updates values in Google Sheet by range using wp_remote_post.
+		 *
+		 * @param string $row_number Row number.
+		 * @param array  $values Values.
+		 * @param string $dimension Dimension.
+		 * @return bool True if the update was successful, false otherwise.
+		 */
+		public function update_single_row_values( $row_number = null, $values = null, $dimension = null ) {
+			if ( ! $row_number || ! $values ) {
+				return false;
+			}
+			$url = 'https://sheets.googleapis.com/v4/spreadsheets/' . $this->spreadsheet_id . '/values/' . urlencode($this->sheet_tab . '!' . $row_number . ':' . $row_number) . '?valueInputOption=RAW';
+
+			$args = array(
+				'method' => 'PUT',
+				'headers' => array(
+					'Authorization' => 'Bearer ' . $this->get_token(),
+					'Content-Type' => 'application/json',
+				),
+				'body' => json_encode(array(
+					'values' => [ $values ],
+				)),
+				'timeout' => 300,
+			);
+
+			$response = wp_remote_request($url, $args);
+
+			if ( is_wp_error($response) ) {
+				return false;
+			}
+
+			$response_body = wp_remote_retrieve_body($response);
+			$response_data = json_decode($response_body, true);
+			if ( isset($response_data['updates']['updatedRows']) && $response_data['updates']['updatedRows'] > 0 ) {
+				return true;
+			} else {
+				return false;
+			}
+		}
+
+		/**
+		 * Get columns letter
+		 *
+		 * @param string $column_number columnnumber.
+		 */
+		public function getColumnLetter( $column_number ) {
+			$letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+			$column_letter = '';
+
+			while ( $column_number > 0 ) {
+				$column_number--;
+				$column_letter = $letters[ $column_number % 26 ] . $column_letter;
+				$column_number = intval($column_number / 26);
+			}
+
+			return $column_letter;
+		}
+		/**
+		 * Delete single row value using wp_remote_post.
+		 *
+		 * @param int $row_number Row number to delete (starting from 1).
+		 * @return bool
+		 */
+		public function delete_single_row( $row_number = 2 ) {
+			if ( ! $row_number ) {
+				return false;
+			}
+
+			$url = 'https://sheets.googleapis.com/v4/spreadsheets/' . $this->spreadsheet_id . ':batchUpdate';
+
+			$request = array(
+				'deleteDimension' => array(
+					'range' => array(
+						'sheetId' => $this->sheet_id,
+						'dimension' => 'ROWS',
+						'startIndex' => $row_number - 1,
+						'endIndex' => $row_number,
+					),
+				),
+			);
+
+			$args = array(
+				'method' => 'POST',
+				'headers' => array(
+					'Authorization' => 'Bearer ' . $this->get_token(),
+					'Content-Type' => 'application/json',
+				),
+				'body' => json_encode(array(
+					'requests' => array( $request ),
+				)),
+				'timeout' => 300,
+			);
+
+			$response = wp_remote_request($url, $args);
+
+			if ( is_wp_error($response) ) {
+				return false;
+			}
+
+			$response_code = wp_remote_retrieve_response_code($response);
+
+			if ( 200 === $response_code ) {
+				return true;
+			} else {
+				return false;
+			}
+		}
+		/**
+		 * Append new row to Google Sheets using wp_remote_post.
+		 *
+		 * @param array  $data Data to append as a new row.
+		 * @param string $type Type of append (e.g., 'test' or 'deleted_product').
+		 * @return bool True if successful, false on failure.
+		 */
+		public function append_new_row( $data, $type = 'test' ) {
+			if ( ! $data ) {
+				return false;
+			}
+			try {
+				$access_token = $this->get_token();
+				$spreadsheet_id     = $this->spreadsheet_id;
+				$sheet_name = $this->sheet_tab;
+				$api_url = "https://sheets.googleapis.com/v4/spreadsheets/{$spreadsheet_id}/values/{$sheet_name}:append?valueInputOption=USER_ENTERED";
+				$data = array(
+					'values' => [ $data ],
+				);
+				$request_data = array(
+					'majorDimension' => 'ROWS',
+					'values' => $data['values'],
+				);
+				$headers = array(
+					'Authorization' => "Bearer {$access_token}",
+					'Content-Type' => 'application/json',
+				);
+				$response = wp_remote_post(
+					$api_url, array(
+						'headers' => $headers,
+						'body' => json_encode($request_data),
+						'timeout' => 300,
+					)
+				);
+				$response_body = wp_remote_retrieve_body($response);
+				$response_data = json_decode($response_body, true);
+				if ( isset($response_data['updates']['updatedRows']) ) {
+					if ( 'deleted_product' === $type ) {
+						$this->sort_google_sheet_data_wp_remote($spreadsheet_id, $access_token );
+					}
+					return true;
+				} else {
+					return false;
+				}
+			} catch ( \Throwable $error ) {
+				return false;
+			}
+		}
+		/**
+		 * Sort Google Sheet data based on the first column using wp_remote_post.
+		 *
+		 * @param string $spreadsheet_id The ID of the Google Spreadsheet.
+		 * @param string $access_token The access token for authorization.
+		 *
+		 * @return bool True if successful, false on failure.
+		 */
+		public function sort_google_sheet_data_wp_remote( $spreadsheet_id, $access_token ) {
+			try {
+				$sort_range = array(
+					'sheetId' => $this->sheet_id,
+					'startRowIndex' => 1,
+					'endRowIndex' => 0,
+					'startColumnIndex' => 0,
+					'endColumnIndex' => null,
+				);
+
+				$sort_spec = array(
+					'dimensionIndex' => 0,
+					'sortOrder' => 'ASCENDING',
+				);
+
+				$sort_range_request = array(
+					'sortRange' => array(
+						'range' => $sort_range,
+						'sortSpecs' => array( $sort_spec ),
+					),
+				);
+
+				$batch_update_request = array(
+					'requests' => array( $sort_range_request ),
+				);
+				$sort_range['endRowIndex'] = null;
+				$sort_range_request['sortRange']['range'] = $sort_range;
+				$batch_update_request['requests'] = array( $sort_range_request );
+				// Build the URL for the batch update.
+				$url = 'https://sheets.googleapis.com/v4/spreadsheets/' . $spreadsheet_id . ':batchUpdate';
+
+				// Prepare the request arguments.
+				$headers = array(
+					'Authorization' => 'Bearer ' . $access_token,
+					'Content-Type' => 'application/json',
+				);
+
+				$body = json_encode($batch_update_request);
+
+				$args = array(
+					'body' => $body,
+					'headers' => $headers,
+					'method' => 'POST',
+					'timeout' => 300,
+				);
+				$response = wp_remote_request($url, $args);
+				if ( is_wp_error($response) ) {
+					return false;
+				}
+				$response_code = wp_remote_retrieve_response_code($response);
+				if ( 200 === $response_code ) {
+					return true;
+				} else {
+					return false;
+				}
+			} catch ( \Exception $e ) {
+				return false;
+			}
+		}
+		/**
+		 * Get rows from google sheet by range.
+		 *
+		 * @param string $range Range.
+		 * @param string $sheet_tab Sheet Tab.
+		 */
+		public function get_rows( $range = null, $sheet_tab = null ) {
+			if ( ! $range ) {
+				return false;
+			}
+			return $this->get_values($range, 'ROWS', $sheet_tab);
+		}
+
+		/**
+		 * Get columns from google sheet by range.
+		 *
+		 * @param string $range Range.
+		 * @param string $sheet_tab Sheet Tab.
+		 * @return array|bool
+		 */
+		public function get_columns( $range = null, $sheet_tab = null ) {
+			if ( ! $range ) {
+				return false;
+			}
+			return $this->get_values($range, 'COLUMNS', $sheet_tab);
 		}
 		/**
 		 * Updates values in google sheet by range.
@@ -241,7 +564,6 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Sheet') ) {
 				$data = array(
 					'values' => $values,
 				);
-
 				$request_data = array(
 					'majorDimension' => 'ROWS',
 					'values' => $data['values'],
@@ -272,8 +594,8 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Sheet') ) {
 		/**
 		 * Updates rows in google sheet by range.
 		 *
-		 * @param  string $range  Range.
-		 * @param  array  $values Values.
+		 * @param string $range Range.
+		 * @param array  $values Values.
 		 * @return mixed
 		 */
 		public function update_row_values( $range = null, $values = null ) {
@@ -288,8 +610,8 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Sheet') ) {
 		/**
 		 * Updates columns in google sheet by range.
 		 *
-		 * @param  string $range  Range.
-		 * @param  array  $values Values.
+		 * @param string $range Range.
+		 * @param array  $values Values.
 		 * @return mixed
 		 */
 		public function update_row_columns( $range = null, $values = null ) {
@@ -338,7 +660,6 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Sheet') ) {
 				throw new \Exception( esc_html__('Unable to access Google Sheet. Please check required permissions.', 'stock-sync-with-google-sheet-for-woocommerce') );
 			}
 		}
-
 		/**
 		 * Creates a new sheet tab.
 		 *
@@ -373,6 +694,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Sheet') ) {
 					$api_url, array(
 						'headers' => $headers,
 						'body' => $request_body,
+						'timeout' => 300,
 
 					)
 				);
@@ -401,10 +723,9 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Sheet') ) {
 		/**
 		 * Resets sheet.
 		 *
-		 * @param string $access_token access token.
 		 * @return mixed
 		 */
-		public function reset_sheet( $access_token = '' ) {
+		public function reset_sheet() {
 			try {
 				$spreadsheet_id = $this->spreadsheet_id;
 				$sheet_name     = $this->sheet_tab;
@@ -428,6 +749,66 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Sheet') ) {
 				}
 			} catch ( \Exception $e ) {
 				return $e;
+			}
+		}
+		/**
+		 * Freeze or unfreeze headers in Google Sheets using wp_remote_post.
+		 *
+		 * @param bool $freeze Whether to freeze headers (true) or unfreeze (false).
+		 * @return bool True if successful, false on failure.
+		 */
+		public function freeze_headers( $freeze = true ) {
+			try {
+				$frozen_row_count = $freeze ? 1 : 0;
+				$frozen_column_count = $freeze ? 1 : 0;
+				// Build the batch update request to freeze/unfreeze headers.
+				$batch_update_request = array(
+					'requests' => array(
+						array(
+							'updateSheetProperties' => array(
+								'properties' => array(
+									'sheetId' => $this->sheet_id,
+									'gridProperties' => array(
+										'frozenRowCount' => $frozen_row_count,
+										'frozenColumnCount' => $frozen_column_count,
+									),
+								),
+								'fields' => 'gridProperties.frozenRowCount,gridProperties.frozenColumnCount',
+							),
+						),
+					),
+				);
+
+				// Build the URL.
+				$url = 'https://sheets.googleapis.com/v4/spreadsheets/' . $this->spreadsheet_id . ':batchUpdate';
+
+				// Prepare the request arguments.
+				$args = array(
+					'method' => 'POST',
+					'headers' => array(
+						'Authorization' => 'Bearer ' . $this->get_token(),
+						'Content-Type' => 'application/json',
+					),
+					'body' => json_encode($batch_update_request),
+					'timeout' => 300,
+				);
+
+				// Send the POST request.
+				$response = wp_remote_post($url, $args);
+
+				if ( is_wp_error($response) ) {
+					return false;
+				}
+
+				$response_code = wp_remote_retrieve_response_code($response);
+
+				if ( 200 === $response_code ) {
+					return true;
+				} else {
+					return false;
+				}
+			} catch ( \Exception $e ) {
+				return false;
 			}
 		}
 		/**

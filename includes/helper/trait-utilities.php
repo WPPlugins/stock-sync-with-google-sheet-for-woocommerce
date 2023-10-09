@@ -1,5 +1,4 @@
-<?php
-
+<?php //phpcs:ignore
 /**
  * Utilities trait.
  *
@@ -100,4 +99,4 @@ if ( ! trait_exists('\StockSyncWithGoogleSheetForWooCommerce\Utilities') ) {
 			}
 		}
 	}
-}
+}//phpcs:ignore

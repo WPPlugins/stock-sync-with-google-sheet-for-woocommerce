@@ -1,4 +1,4 @@
-<?php //phpcs:ignore WordPress.Files.FileName.InvalidClassFileName
+<?php // phpcs:ignore
 /**
  * Appsero Insights
  *
@@ -1050,8 +1050,7 @@ if ( ! class_exists( '\Appsero\Insights' ) ) {
 		 */
 		// phpcs:ignore
 		public function theme_deactivated( $new_name = null, $new_theme = null, $old_theme = null ) {
-			// Make sure this is appsero theme.
-			if ( $old_theme && is_object(  $old_theme ) && $old_theme->get_template() === $this->client->slug ) {
+			if ( ! is_null($old_theme) && $old_theme->get_template() === $this->client->slug ) {
 				$this->client->send_request( $this->get_tracking_data(), 'deactivate' );
 			}
 		}

@@ -147,6 +147,7 @@ defined('ABSPATH') || exit(); ?>
 								'stock-sync-with-google-sheet-for-woocommerce'
 							);
 							?>
+							<span style="font-weight: 600;">Watch the video for details 👉</span>
 						</li>
 					</ol>
 				</div>

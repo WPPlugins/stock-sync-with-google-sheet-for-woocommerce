@@ -40,7 +40,8 @@
     cursor: pointer;
     border-radius: 4px;
     margin-right: 10px;
-    border: 1px solid #AAAAAA ;
+    border: 1px solid #AAAAAA;
+    font-weight: 500;
 }
 .ssgsw_save_changes {
   /* Add your button styles here */
@@ -65,7 +66,6 @@
   margin-top: 7px !important;
 }
 .ssgsw_button_container {
-  text-align: end;
   margin-right: -11px;
   border-radius: 3px;
   position: sticky;
@@ -148,7 +148,7 @@ textarea::placeholder {
 .ssgs_popup-content {
   background-color: #fefefe;
   margin: auto;
-  padding: 15px;
+  padding: 20px;
   border: 1px solid #888;
   width: 30%;
   border-radius: 4px;
@@ -190,6 +190,7 @@ textarea::placeholder {
   display: flex;
   align-items: center;
   gap: 10px; /* Adjust the gap between the image and details */
+  margin-top: -15px;
 }
 
 .profile-image img {
@@ -220,4 +221,44 @@ textarea::placeholder {
 }
 .ssgsw-wrapper {
   overflow: inherit;
+}
+
+.ssgsw-wrapper .ssgs-check .check2 {
+  background: #E74F6A;
+  border: none !important;
+  opacity: 0.3 !important ;
+}
+.ssgsw-wrapper .ssgs-check .check2:checked {
+  background: #FC4486;
+  border: none !important;
+  opacity: 1 !important;
+}
+
+.ssgsw_save_changes23 {
+  color: #cc3300;
+  border: 2px solid #cc3300;
+  background: white;
+  font-weight: 600;
+}
+.ssgsw_extra_class {
+  opacity: 0.8;
+  font-weight: 400;
+  font-size: 20px;
+  font-size: 15px !important;
+  margin-bottom: 20px;
+}
+.profile-section h3 {
+  font-size: 22px !important;
+}
+
+.ssgs_popup-content span:hover, .ssgs_popup-content span:focus {
+  color: #cc3300;
+}
+
+
+.metabox-prefs + .notice {
+  margin-top: 40px;
+}
+.ssgss_imporved_tooltip:hover .svg-path {
+  fill: #ffff;
 }

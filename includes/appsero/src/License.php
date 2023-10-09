@@ -1,4 +1,4 @@
-<?php //phpcs:ignore WordPress.Files.FileName.InvalidClassFileName
+<?php // phpcs:ignore
 /**
  * Appsero License Checker
  * Check, active and deactive license

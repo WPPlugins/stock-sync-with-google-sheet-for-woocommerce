@@ -2,6 +2,7 @@ const baseURL = "{site_url}",
   accessToken = "{token}",
   sheetTab = "{sheet_tab}";
 
+  
   function RunSSGSW() {
     if (!ssgsw_current_sheet()) return;
     ssgsw_add_menus();
@@ -15,27 +16,35 @@ const baseURL = "{site_url}",
   function ssgsw_current_sheet() {
     return SpreadsheetApp.getActiveSheet().getSheetName() == sheetTab;
   }
-  
-  function onEdit() {
+
+  function onEdit(e) {
     if (!ssgsw_current_sheet() || ssgsw_current_row() == 1) return;
-  
     const currentColumn = ssgsw_current_column();
-    if (["ID", "type", "sales", "category", "attributes"].includes(currentColumn)) return;
-  
-    let data = ssgsw_get_edited_data();
+    var ssgs_ui = SpreadsheetApp.getUi();
+    if (["ID", "type", "sales", "category", "attributes"].includes(currentColumn)) {
+      ssgs_ui.alert("This column is not editable");
+      ssgsw_fetch_from_WordPress('manual');
+      return;
+    }
+    ssgsw_toast2('Updating data... Please wait.','Loading!');
+    let data = ssgsw_get_edited_data(e);
     let key_value = ssgsw_columns(currentColumn, true);
     if (typeof key_value === "undefined") {
       key_value = currentColumn;
     }
     let message = key_value + " updated successfully!";
-    if (data[0].ID == "") {
+    if (data[0]['ID'] == "") {
       message = "Product created successfully!";
     }
   
     ssgsw_apply_styles();
-    ssgsw_sync_data(data, message);
+    clear_null_id_value(e);
+    ssgsw_sync_data(data, message,e);
+    clear_null_id_value(e);
+    clear_null_id_value(e);
+    clear_null_id_value(e);
+    clear_null_id_value(e);
   }
-  
   function ssgsw_add_menus() {
     SpreadsheetApp.getUi()
       .createMenu("Stock Sync")
@@ -288,6 +297,7 @@ const baseURL = "{site_url}",
   function ssgsw_format(data) {
     const deletables = ["type", "sales", "category"];
     const keys = ssgsw_ordered_keys();
+
     data = data
       .map((row) => {
         return Object.assign.apply(
@@ -314,29 +324,28 @@ const baseURL = "{site_url}",
     return ssgsw_format(values);
   }
   
-  function ssgsw_get_edited_data() {
-    let row = SpreadsheetApp.getActive()
-      .getSheetByName(sheetTab)
-      .getCurrentCell()
-      .getRow();
-  
-    let values = SpreadsheetApp.getActive()
-      .getSheetByName(sheetTab)
-      .getRange(
-        row,
-        1,
-        1,
-        SpreadsheetApp.getActive().getSheetByName(sheetTab).getLastColumn()
-      )
-      .getValues();
-    values = values[0];
-    values.map((col, index) => {
-      if (index === 0) return parseInt(col);
-      return col;
-    });
-    return ssgsw_format([values]);
+  function ssgsw_get_edited_data(e) {
+    var sheet = e.source.getSheetByName(sheetTab);
+    var rowStart = e.range.rowStart;
+    var rowEnd = e.range.rowEnd;
+    var data = sheet.getRange(rowStart, 1, rowEnd - rowStart + 1, sheet.getLastColumn()).getValues();
+    return ssgsw_format(data);
   }
-  
+  function clear_null_id_value(e) {
+    var sheet = e.source.getSheetByName(sheetTab);
+    var rowStart = e.range.rowStart;
+    var rowEnd = e.range.rowEnd;
+    var columnEnd = e.range.columnEnd;
+    for (var row = rowStart; row <= rowEnd; row++) {
+      var rowValues = sheet.getRange(row, 1, 1, columnEnd).getValues()[0];
+      var valuesExist = rowValues.slice(0, 2).every(function(value) {
+        return value !== '';
+      });
+      if (!valuesExist) {
+        sheet.deleteRow(row);
+      }
+    }
+  }
   function ssgsw_ordered_keys() {
     let orderedKeys = [];
     ssgsw_headers().forEach((header) => {
@@ -353,13 +362,28 @@ const baseURL = "{site_url}",
   function ssgsw_toast(message = null, title = null) {
     SpreadsheetApp.getActiveSpreadsheet().toast(message, title);
   }
+   function ssgsw_toast2(message = null, title = null) {
+    SpreadsheetApp.getActiveSpreadsheet().toast(message, title,-1);
+  }
   
-  function ssgsw_sync_data(data, message = "Products synced successfully") {
+  function ssgsw_sync_data(data, message = "Products synced successfully",event = '') {
     let products = data.filter((row) => {
-      return row[2] !== "" && row[0] !== "ID";
+      return row.name !== '';
     });
+    var hasEmptyId = products.some(function(item) {
+      return item.ID == '';
+    });
+    if (hasEmptyId) {
+      if (message != 'Product created successfully!') {
+        message = 'Product create and ' + message;
+      }
+    }
+
+    if (!products.length) {
+        ssgsw_toast('Product name cannot be empty! If you want to create a new product', "Warning!");
+        return;
+    }
   
-    if (!products.length) return;
   
     let response = UrlFetchApp.fetch(baseURL + "/wp-json/ssgsw/v1/update", {
       method: "POST",
@@ -369,18 +393,29 @@ const baseURL = "{site_url}",
       headers: {
         Authorization: "Bearer " + accessToken,
       },
+      timeout: 300,
     });
   
     response = JSON.parse(response.getContentText());
   
     if (response.success) {
-      ssgsw_toast(message, "Success!");
+      if (response.message == "You couldn't create a new product because the Add new products from Google Sheet feature is not enabled in your settings") {
+        clear_null_id_value(event);
+        ssgsw_toast(response.message, "Warning!");
+        clear_null_id_value(event);
+        clear_null_id_value(event);
+      } else {
+        clear_null_id_value(event);
+        ssgsw_toast(response.message, "Success!");
+        clear_null_id_value(event);
+        clear_null_id_value(event);
+      }
     } else if (response.message) {
       ssgsw_toast(response.message, "Ops error!");
     }
   }
   
-  function ssgsw_fetch_from_WordPress() {
+  function ssgsw_fetch_from_WordPress(message) {
     let response = UrlFetchApp.fetch(
       baseURL + "/wp-json/ssgsw/v1/action/?action=sync",
       {
@@ -390,12 +425,15 @@ const baseURL = "{site_url}",
         headers: {
           Authorization: "Bearer " + accessToken,
         },
+        timeout: 300,
       }
     );
   
     response = JSON.parse(response.getContentText());
     if (response.success) {
-      ssgsw_toast("Products fetched from WordPress", "Success!");
+      if(!message) {
+        ssgsw_toast("Products fetched from WordPress", "Success!");
+      }
     } else if (response.message) {
       ssgsw_toast(response.message, "Ops!");
     }
