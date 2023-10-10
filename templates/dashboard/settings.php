@@ -373,7 +373,7 @@ defined( 'ABSPATH' ) || exit(); ?>
 				<span x-show="!isLoading"><?php esc_html_e('Save Changes','stock-sync-with-google-sheet-for-woocommerce'); ?></span>
 				<span x-show="isLoading"><?php esc_html_e('Saving...','stock-sync-with-google-sheet-for-woocommerce'); ?></span>
 			</button>
-			<button type="button" class="ssgsw_save_close"  x-on:click="show_discrad = true"><?php esc_html_e('Discrad Changes','stock-sync-with-google-sheet-for-woocommerce'); ?></button>
+			<button type="button" class="ssgsw_save_close"  x-on:click="show_discrad = true"><?php esc_html_e('Discard Changes','stock-sync-with-google-sheet-for-woocommerce'); ?></button>
 		</div>
 		<?php
 		/**

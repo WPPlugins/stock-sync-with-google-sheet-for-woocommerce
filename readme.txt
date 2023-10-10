@@ -4,7 +4,7 @@ Tags: stock management, bulk edit, inventory manager, stock sync, stock manager,
 Requires at least: 5.4
 Tested up to: 6.3
 Requires PHP: 5.6
-Stable tag: 3.3.0
+Stable tag: 3.3.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,7 +38,7 @@ Our stock manager plugin is two-directionally synchronized. You update the sheet
 
 Create and edit WooCommerce products in bulk with our stock management plugin. You can bulk edit most of the product details from Google Sheets. Working with products in bulk is incredibly easy when you use our bulk editor plugin!
 
-Perform the following WooCommerce bulk edit operations:
+**Perform the following WooCommerce bulk edit operations:**
 
 * Bulk edit product names
 * Bulk edit product stock
@@ -53,7 +53,7 @@ Perform the following WooCommerce bulk edit operations:
 
 * **Edit Product Details**: Easily update your stock status from the connected Google Sheet; they'll be updated instantly on your WooCommerce store/WordPress site. You can edit product names, pricing, on-sale updates, product type, stock status, etc., from anywhere you want as long as you are connected to the internet. Take the WooCommerce bulk edit to the next level with this inventory manager.
 
-* **Bulk Edit Products**: Take full benefits of our bulk editor as you edit your product stock, name, and other details in bulk. This is a powerful feature for any business owner.
+* **Bulk Edit WooCommerce Products**: Take full benefits of our bulk editor as you edit your product stock, name, and other details in bulk. This is a powerful feature for any business owner.
 
 * **Export Products on Google Sheets**: Get all your store product details in one place in an organized way with this stock manager plugin. All you need to do is activate and configure the plugin. And you will find a gorgeous and organized spreadsheet, pre-formatted with all your products for your convenience (up to 100 products on the free version).
 
@@ -75,7 +75,7 @@ Perform the following WooCommerce bulk edit operations:
 
 * **Unlimited New Product Addition from Google Sheets**: Take stock management to the next level and add new products to your WooCommerce store from the connected spreadsheet. It gets added to your site dashboard automatically, instantly.
 
-* **Unlimited Bulk Editing and Bulk Product Addition**: Edit product details in bulk and create new products without thinking about the limit. The ultimate inventory management tool to supercharge your business from one place.
+* **Unlimited WooCommerce Bulk Editing and Bulk Product Addition**: Edit product details in bulk and create new products without thinking about the limit. The ultimate inventory management tool to supercharge your business from one place.
 
 * **WooCommerce Custom Fields Sync**: WooCommerce custom fields or metadata lets you display additional product data (size, color, etc.). With custom fields sync, you can edit your custom field data from Google Sheets and keep them in sync with your store.
 
@@ -87,8 +87,17 @@ Perform the following WooCommerce bulk edit operations:
 
 * **Display Product Attributes**: View product attributes on the connected spreadsheet.
 
+=== Installation ===
 
-**🔥 More Awesome Plugins**
+1. Upload ‘stock-sync-with-google-sheet-for-woocommerce’ to the ‘/wp-content/plugins/’ directory.
+2. From the WordPress Plugins menu, activate the plugin.
+3. Follow along the support wizard to connect your WooCommerce store and start flawless syncing. 
+	
+You can also follow our video tutorial:
+
+https://www.youtube.com/watch?v=0DWUrcnylA0?rel=0
+
+=== 🔥 More Awesome Plugins ===
 
 If you like Stock Sync for WooCommerce, then consider checking out our other awesome projects:
 
@@ -134,6 +143,10 @@ Newly added products are supposed to Sync with Google Sheet automatically. Unles
 Nope! No coding knowledge is required for using this plugin.
 
 == Changelog ==
+
+= 3.3.1 – 9 OCT 2023 =
+* Fix: Resolved bulk edit popup issue.
+* Fix: Updated readme file with "Installation" tab
 
 = 3.3.0 –  9 OCT 2023 =
 * New: Introduced bulk edit feature in Google Sheet.
