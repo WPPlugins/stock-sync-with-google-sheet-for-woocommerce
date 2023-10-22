@@ -1,289 +1,262 @@
-<?php // phpcs:ignore
-/**
- * Appsero Updater
- *
- * @package Appsero
- * @since 1.0.0
- */
+<?php
 
 namespace Appsero;
 
-// Exit if accessed directly.
-defined( 'ABSPATH' ) || exit();
+use stdClass;
 
 /**
- * Return if class exists
+ * Appsero Updater
+ *
+ * This class will show new updates project
  */
-if ( ! class_exists( '\Appsero\Updater' ) ) {
+class Updater {
 
-	/**
-	 * Appsero Updater
-	 *
-	 * This class will show new updates project
-	 */
-	class Updater {
+    /**
+     * Appsero\Client
+     *
+     * @var object
+     */
+    protected $client;
 
-		/**
-		 * Appsero\Client
-		 *
-		 * @var Client $client Appsero\Client.
-		 */
-		protected $client;
+    /**
+     * Cache key
+     *
+     * @var string
+     */
+    protected $cache_key;
 
-		/**
-		 * Cache key
-		 *
-		 * @var string $cache_key Cache key.
-		 */
-		public $cache_key;
+    /**
+     * Initialize the class
+     *
+     * @param Appsero\Client
+     */
+    public function __construct( Client $client ) {
+        $this->client    = $client;
+        $this->cache_key = 'appsero_' . md5( $this->client->slug ) . '_version_info';
 
-		/**
-		 * Initialize the class.
-		 *
-		 * @param Client $client Appsero\Client.
-		 */
-		public function __construct( Client $client ) {
+        // Run hooks.
+        if ( $this->client->type === 'plugin' ) {
+            $this->run_plugin_hooks();
+        } elseif ( $this->client->type === 'theme' ) {
+            $this->run_theme_hooks();
+        }
+    }
 
-			$this->client    = $client;
-			$this->cache_key = 'appsero_' . md5( $this->client->slug ) . '_version_info';
+    /**
+     * Set up WordPress filter to hooks to get update.
+     *
+     * @return void
+     */
+    public function run_plugin_hooks() {
+        add_filter( 'pre_set_site_transient_update_plugins', [ $this, 'check_plugin_update' ] );
+        add_filter( 'plugins_api', [ $this, 'plugins_api_filter' ], 10, 3 );
+    }
 
-			// Run hooks.
-			if ( 'plugin' === $this->client->type ) {
-				$this->run_plugin_hooks();
-			} elseif ( 'theme' === $this->client->type ) {
-				$this->run_theme_hooks();
-			}
-		}
+    /**
+     * Set up WordPress filter to hooks to get update.
+     *
+     * @return void
+     */
+    public function run_theme_hooks() {
+        add_filter( 'pre_set_site_transient_update_themes', [ $this, 'check_theme_update' ] );
+    }
 
-		/**
-		 * Set up WordPress filter to hooks to get update.
-		 *
-		 * @return void
-		 */
-		public function run_plugin_hooks() {
-			add_filter( 'pre_set_site_transient_update_plugins', [ $this, 'check_plugin_update' ] );
-			add_filter( 'plugins_api', [ $this, 'plugins_api_filter' ], 10, 3 );
-		}
+    /**
+     * Check for Update for this specific project
+     */
+    public function check_plugin_update( $transient_data ) {
+        global $pagenow;
 
-		/**
-		 * Set up WordPress filter to hooks to get update.
-		 *
-		 * @return void
-		 */
-		public function run_theme_hooks() {
-			add_filter( 'pre_set_site_transient_update_themes', [ $this, 'check_theme_update' ] );
-		}
+        if ( ! is_object( $transient_data ) ) {
+            $transient_data = new stdClass();
+        }
 
-		/**
-		 * Check for Update for this specific project
-		 *
-		 * @param object $transient_data Transient data.
-		 * @return object
-		 */
-		public function check_plugin_update( $transient_data ) {
-			global $pagenow;
+        if ( 'plugins.php' === $pagenow && is_multisite() ) {
+            return $transient_data;
+        }
 
-			if ( ! is_object( $transient_data ) ) {
-				$transient_data = new \stdClass();
-			}
+        if ( ! empty( $transient_data->response ) && ! empty( $transient_data->response[ $this->client->basename ] ) ) {
+            return $transient_data;
+        }
 
-			if ( 'plugins.php' === $pagenow && is_multisite() ) {
-				return $transient_data;
-			}
+        $version_info = $this->get_version_info();
 
-			if ( ! empty( $transient_data->response ) && ! empty( $transient_data->response[ $this->client->basename ] ) ) {
-				return $transient_data;
-			}
+        if ( false !== $version_info && is_object( $version_info ) && isset( $version_info->new_version ) ) {
+            unset( $version_info->sections );
 
-			$version_info = $this->get_version_info();
+            // If new version available then set to `response`
+            if ( version_compare( $this->client->project_version, $version_info->new_version, '<' ) ) {
+                $transient_data->response[ $this->client->basename ] = $version_info;
+            } else {
+                // If new version is not available then set to `no_update`
+                $transient_data->no_update[ $this->client->basename ] = $version_info;
+            }
 
-			if ( false !== $version_info && is_object( $version_info ) && isset( $version_info->new_version ) ) {
+            $transient_data->last_checked                       = time();
+            $transient_data->checked[ $this->client->basename ] = $this->client->project_version;
+        }
 
-				unset( $version_info->sections );
+        return $transient_data;
+    }
 
-				// If new version available then set to `response`.
-				if ( version_compare( $this->client->project_version, $version_info->new_version, '<' ) ) {
-					$transient_data->response[ $this->client->basename ] = $version_info;
-				} else {
-					// If new version is not available then set to `no_update`.
-					$transient_data->no_update[ $this->client->basename ] = $version_info;
-				}
+    /**
+     * Get version info from database
+     *
+     * @return object or Boolean
+     */
+    private function get_cached_version_info() {
+        global $pagenow;
 
-				$transient_data->last_checked                       = time();
-				$transient_data->checked[ $this->client->basename ] = $this->client->project_version;
-			}
+        // If updater page then fetch from API now
+        if ( 'update-core.php' === $pagenow ) {
+            return false; // Force to fetch data
+        }
 
-			return $transient_data;
-		}
+        $value = get_transient( $this->cache_key );
 
-		/**
-		 * Get version info from database
-		 *
-		 * @return object|bool
-		 */
-		private function get_cached_version_info() {
-			global $pagenow;
+        if ( ! $value && ! isset( $value->name ) ) {
+            return false; // Cache is expired
+        }
 
-			// If updater page then fetch from API now.
-			if ( 'update-core.php' === $pagenow ) {
-				return false; // Force to fetch data.
-			}
+        // We need to turn the icons into an array
+        if ( isset( $value->icons ) ) {
+            $value->icons = (array) $value->icons;
+        }
 
-			$value = get_transient( $this->cache_key );
+        // We need to turn the banners into an array
+        if ( isset( $value->banners ) ) {
+            $value->banners = (array) $value->banners;
+        }
 
-			if ( ! $value && ! isset( $value->name ) ) {
-				return false; // Cache is expired.
-			}
+        if ( isset( $value->sections ) ) {
+            $value->sections = (array) $value->sections;
+        }
 
-			// We need to turn the icons into an array.
-			if ( isset( $value->icons ) ) {
-				$value->icons = (array) $value->icons;
-			}
+        return $value;
+    }
 
-			// We need to turn the banners into an array.
-			if ( isset( $value->banners ) ) {
-				$value->banners = (array) $value->banners;
-			}
+    /**
+     * Set version info to database
+     */
+    private function set_cached_version_info( $value ) {
+        if ( ! $value ) {
+            return;
+        }
 
-			if ( isset( $value->sections ) ) {
-				$value->sections = (array) $value->sections;
-			}
+        set_transient( $this->cache_key, $value, 3 * HOUR_IN_SECONDS );
+    }
 
-			return $value;
-		}
+    /**
+     * Get plugin info from Appsero
+     */
+    private function get_project_latest_version() {
+        $license = $this->client->license()->get_license();
 
-		/**
-		 * Set version info to database
-		 *
-		 * @param object $value Version info.
-		 * @return void
-		 */
-		private function set_cached_version_info( $value ) {
-			if ( ! $value ) {
-				return;
-			}
+        $params = [
+            'version'     => $this->client->project_version,
+            'name'        => $this->client->name,
+            'slug'        => $this->client->slug,
+            'basename'    => $this->client->basename,
+            'license_key' => ! empty( $license ) && isset( $license['key'] ) ? $license['key'] : '',
+        ];
 
-			set_transient( $this->cache_key, $value, 3 * HOUR_IN_SECONDS );
-		}
+        $route = 'update/' . $this->client->hash . '/check';
 
-		/**
-		 * Get plugin info from Appsero
-		 */
-		private function get_project_latest_version() {
+        $response = $this->client->send_request( $params, $route, true );
 
-			$license = $this->client->license()->get_license();
+        if ( is_wp_error( $response ) ) {
+            return false;
+        }
 
-			$params = [
-				'version'     => $this->client->project_version,
-				'name'        => $this->client->name,
-				'slug'        => $this->client->slug,
-				'basename'    => $this->client->basename,
-				'license_key' => ! empty( $license ) && isset( $license['key'] ) ? $license['key'] : '',
-			];
+        $response = json_decode( wp_remote_retrieve_body( $response ) );
 
-			$route = 'update/' . $this->client->hash . '/check';
+        if ( ! isset( $response->slug ) ) {
+            return false;
+        }
 
-			$response = $this->client->send_request( $params, $route, true );
+        if ( isset( $response->icons ) ) {
+            $response->icons = (array) $response->icons;
+        }
 
-			if ( is_wp_error( $response ) ) {
-				return false;
-			}
+        if ( isset( $response->banners ) ) {
+            $response->banners = (array) $response->banners;
+        }
 
-			$response = json_decode( wp_remote_retrieve_body( $response ) );
+        if ( isset( $response->sections ) ) {
+            $response->sections = (array) $response->sections;
+        }
 
-			if ( ! isset( $response->slug ) ) {
-				return false;
-			}
+        return $response;
+    }
 
-			if ( isset( $response->icons ) ) {
-				$response->icons = (array) $response->icons;
-			}
+    /**
+     * Updates information on the "View version x.x details" page with custom data.
+     *
+     * @param mixed  $data
+     * @param string $action
+     * @param object $args
+     *
+     * @return object $data
+     */
+    public function plugins_api_filter( $data, $action = '', $args = null ) {
+        if ( $action !== 'plugin_information' ) {
+            return $data;
+        }
 
-			if ( isset( $response->banners ) ) {
-				$response->banners = (array) $response->banners;
-			}
+        if ( ! isset( $args->slug ) || ( $args->slug !== $this->client->slug ) ) {
+            return $data;
+        }
 
-			if ( isset( $response->sections ) ) {
-				$response->sections = (array) $response->sections;
-			}
+        return $this->get_version_info();
+    }
 
-			return $response;
-		}
+    /**
+     * Check theme upate
+     */
+    public function check_theme_update( $transient_data ) {
+        global $pagenow;
 
-		/**
-		 * Updates information on the "View version x.x details" page with custom data.
-		 *
-		 * @param object $data  Data.
-		 * @param string $action Action.
-		 * @param object $args  Args.
-		 *
-		 * @return object $data
-		 */
-		public function plugins_api_filter( $data, $action = '', $args = null ) {
+        if ( ! is_object( $transient_data ) ) {
+            $transient_data = new stdClass();
+        }
 
-			if ( 'plugin_information' !== $action ) {
-				return $data;
-			}
+        if ( 'themes.php' === $pagenow && is_multisite() ) {
+            return $transient_data;
+        }
 
-			if ( ! isset( $args->slug ) || ( $args->slug !== $this->client->slug ) ) {
-				return $data;
-			}
+        if ( ! empty( $transient_data->response ) && ! empty( $transient_data->response[ $this->client->slug ] ) ) {
+            return $transient_data;
+        }
 
-			return $this->get_version_info();
-		}
+        $version_info = $this->get_version_info();
 
-		/**
-		 * Check theme update
-		 *
-		 * @param object $transient_data Transient data.
-		 * @return object
-		 */
-		public function check_theme_update( $transient_data ) {
-			global $pagenow;
+        if ( false !== $version_info && is_object( $version_info ) && isset( $version_info->new_version ) ) {
+            // If new version available then set to `response`
+            if ( version_compare( $this->client->project_version, $version_info->new_version, '<' ) ) {
+                $transient_data->response[ $this->client->slug ] = (array) $version_info;
+            } else {
+                // If new version is not available then set to `no_update`
+                $transient_data->no_update[ $this->client->slug ] = (array) $version_info;
+            }
 
-			if ( ! is_object( $transient_data ) ) {
-				$transient_data = new \stdClass();
-			}
+            $transient_data->last_checked                   = time();
+            $transient_data->checked[ $this->client->slug ] = $this->client->project_version;
+        }
 
-			if ( 'themes.php' === $pagenow && is_multisite() ) {
-				return $transient_data;
-			}
+        return $transient_data;
+    }
 
-			if ( ! empty( $transient_data->response ) && ! empty( $transient_data->response[ $this->client->slug ] ) ) {
-				return $transient_data;
-			}
+    /**
+     * Get version information
+     */
+    private function get_version_info() {
+        $version_info = $this->get_cached_version_info();
 
-			$version_info = $this->get_version_info();
+        if ( false === $version_info ) {
+            $version_info = $this->get_project_latest_version();
+            $this->set_cached_version_info( $version_info );
+        }
 
-			if ( false !== $version_info && is_object( $version_info ) && isset( $version_info->new_version ) ) {
-
-				// If new version available then set to `response`.
-				if ( version_compare( $this->client->project_version, $version_info->new_version, '<' ) ) {
-					$transient_data->response[ $this->client->slug ] = (array) $version_info;
-				} else {
-					// If new version is not available then set to `no_update`.
-					$transient_data->no_update[ $this->client->slug ] = (array) $version_info;
-				}
-
-				$transient_data->last_checked                   = time();
-				$transient_data->checked[ $this->client->slug ] = $this->client->project_version;
-			}
-
-			return $transient_data;
-		}
-
-		/**
-		 * Get version information
-		 */
-		private function get_version_info() {
-			$version_info = $this->get_cached_version_info();
-
-			if ( false === $version_info ) {
-				$version_info = $this->get_project_latest_version();
-				$this->set_cached_version_info( $version_info );
-			}
-
-			return $version_info;
-		}
-	}
+        return $version_info;
+    }
 }

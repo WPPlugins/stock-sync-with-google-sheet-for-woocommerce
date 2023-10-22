@@ -717,18 +717,13 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 		public function init_appsero_client() {
 
 			if ( ! class_exists( '\Appsero\Client' ) ) {
-				require_once SSGSW_PATH . ' / appsero / src / Client . php';
+				require_once SSGSW_INCLUDES . '/appsero/src/Client.php';
 			}
+		  
+			$client = new \Appsero\Client( '2153b02c-08d6-45e0-8295-6afc39509fe5', 'Stock Sync with Google Sheet for WooCommerce', SSGSW_FILE );
 
 			// appsero_is_local NOT.
-			add_filter( 'appsero_is_local', '__return_false' );
-
-			$client = new \Appsero\Client(
-			'2153b02c - 08d6 - 45e0 - 8295 - 6afc39509fe5',
-			'Stock Sync with Google Sheet for WooCommerce',
-			SSGSW_FILE
-			);
-
+			// add_filter( 'appsero_is_local', '__return_false' );
 			// Active insights.
 			$client->insights()->init();
 

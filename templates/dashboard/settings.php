@@ -86,6 +86,7 @@ defined( 'ABSPATH' ) || exit(); ?>
 						'stock-sync-with-google-sheet-for-woocommerce'
 					);
 					?>
+					</span>
 
 				</label>
 

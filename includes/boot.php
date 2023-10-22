@@ -30,9 +30,6 @@ if ( file_exists(SSGSW_INCLUDES . 'helper/trait-utilities.php') ) {
 	include_once SSGSW_INCLUDES . 'helper/trait-utilities.php';
 }
 
-if ( file_exists(SSGSW_INCLUDES . 'appsero/src/Client.php') ) {
-	include_once SSGSW_INCLUDES . 'appsero/src/Client.php';
-}
 if ( file_exists(SSGSW_INCLUDES . 'wppool/class-plugin.php') ) {
 	include_once SSGSW_INCLUDES . 'wppool/class-plugin.php';
 }

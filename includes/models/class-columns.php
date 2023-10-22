@@ -300,11 +300,14 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Column') ) {
 		 * @param string $categories Categories.
 		 * @return string
 		 */
-		public function get_first_term( $categories = 0 ) {
-			$categories     = explode(',', $categories);
-			$first_category = explode(':', $categories[0]);
+		public function get_first_term( $categories = '0' ) {
+			if ($categories !== null) {//phpcs:ignore
+				$categories     = explode(',', $categories);
+				$first_category = explode(':', $categories[0]);
 
-			return isset( $first_category[1] ) ? $first_category[1] : '';
+				return isset( $first_category[1] ) ? $first_category[1] : '';
+			}
+			return '';
 		}
 
 		/**
