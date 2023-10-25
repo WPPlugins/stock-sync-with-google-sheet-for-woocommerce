@@ -732,7 +732,12 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 
 			// Init WPPOOL Plugin.
 			if ( function_exists( 'wppool_plugin_init' ) ) {
-				wppool_plugin_init( 'stock_sync_with_google_sheet_for_woocommerce' );
+				$default_image = SSGSW_URL . '/includes/wppool/background-image.png';
+				$ssgs_plugin = wppool_plugin_init( 'stock_sync_with_google_sheet_for_woocommerce', $default_image );
+				$image = SSGSW_URL . '/includes/wppool/SSGS.png';
+				$to = '2023-11-05'; 
+				$from = '2023-10-24'; 
+				$ssgs_plugin->set_campaign($image, $to, $from );
 			}
 		}
 		/**
