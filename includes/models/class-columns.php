@@ -317,15 +317,18 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Column') ) {
 		 * @return string
 		 */
 		public function get_items_by_comma( $categories = 0 ) {
-			$categories = explode(',', $categories);
+			if ($categories !== null) {//phpcs:ignore
+				$categories = explode(',', $categories);
 
-			$items = [];
-			foreach ( $categories as $category ) {
-				$category = explode(':', $category);
-				$items[]  = isset( $category[1] ) ? $category[1] : '';
+				$items = [];
+				foreach ( $categories as $category ) {
+					$category = explode(':', $category);
+					$items[]  = isset( $category[1] ) ? $category[1] : '';
+				}
+				return implode(', ', $items);
+			} else {
+				return '';
 			}
-
-			return implode(', ', $items);
 		}
 
 		/**

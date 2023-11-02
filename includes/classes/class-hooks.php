@@ -89,7 +89,8 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 			 * When product is created, or updated or deleted
 			 */
 			add_action('woocommerce_update_product', [ $this, 'after_save_product' ], 10, 2 );
-			add_action('woocommerce_save_product_variation', [ $this, 'after_save_product' ], 10, 2);
+			add_action('woocommerce_new_product_variation', [ $this,'after_save_product'], 10, 2 );
+			add_action('woocommerce_update_product_variation', [ $this,'after_save_product'], 10, 2 );
 			add_action('wp_ajax_sssgw_appscript_improved', [ $this, 'sssgw_appscript_improved' ] );
 			add_action('wp_ajax_sssgw_notice_skip', [ $this, 'sssgw_notice_skip' ] );
 			add_action('wp_ajax_sssgw_already_updated', [ $this, 'ssgsw_already_updated' ] );
@@ -728,7 +729,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 			$client->insights()->init();
 
 			// Active automatic updater.
-			$client->updater();
+			// $client->updater();
 
 			// Init WPPOOL Plugin.
 			if ( function_exists( 'wppool_plugin_init' ) ) {
@@ -737,7 +738,9 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 				$image = SSGSW_URL . '/includes/wppool/SSGS.png';
 				$to = '2023-11-05'; 
 				$from = '2023-10-24'; 
-				$ssgs_plugin->set_campaign($image, $to, $from );
+				if( $ssgs_plugin && is_object( $ssgs_plugin ) && method_exists( $ssgs_plugin, 'set_campaign' ) ) {
+					$ssgs_plugin->set_campaign($image, $to, $from );
+				}
 			}
 		}
 		/**
