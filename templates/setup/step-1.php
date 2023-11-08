@@ -169,6 +169,7 @@ defined('ABSPATH') || exit(); ?>
 		<div class="form-group">
 			<label for="enable_google_api"><input type="checkbox" id="enable_google_api" name="enable_google_api" x-model="state.enabled_google_sheet_api"><?php esc_html_e('I’ve enabled Google Sheet API', 'stock-sync-with-google-sheet-for-woocommerce'); ?></label>
 		</div>
+
 	</div><!-- /Second Step - Enable Google Sheet API -->
 
 </div><!-- /Set Credential -->

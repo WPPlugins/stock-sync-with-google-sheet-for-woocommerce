@@ -68,3 +68,6 @@ if ( file_exists(SSGSW_INCLUDES . 'classes/class-api.php') ) {
 if ( file_exists(SSGSW_INCLUDES . 'classes/class-ajax.php') && wp_doing_ajax() ) {
 	include_once SSGSW_INCLUDES . 'classes/class-ajax.php';
 }
+if ( file_exists(SSGSW_INCLUDES . 'classes/class-popup.php') ) {
+	include_once SSGSW_INCLUDES . 'classes/class-popup.php';
+}

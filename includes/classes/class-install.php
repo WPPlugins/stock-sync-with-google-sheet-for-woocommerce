@@ -56,7 +56,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Install') ) {
 			$this->reset_auto_redirection();
 			$this->initialize_authorization_token();
 			$sheet_url = get_option( 'ssgsw_spreadsheet_url', '');
-			if (empty($sheet_url)) { 
+			if ( empty($sheet_url) ) {
 				update_option( 'ssgsw_new_user_activate', '1' );
 			}
 			if ( ! ssgsw_get_option( 'hide_upgrade_notice' ) ) {
@@ -71,6 +71,9 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Install') ) {
 		 */
 		public function deactivate() {
 			$this->reset_auto_redirection();
+			if ( get_option('ssgsw_install_times') ) {
+				delete_option('ssgsw_install_times');
+			}
 		}
 
 		/**

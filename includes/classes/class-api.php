@@ -201,7 +201,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\API') ) {
 				try {
 					$product  = new Product();
 					$response = $product->bulk_update($products);
-					if ($response) {
+					if ( $response ) {
 						return $this->response( true, $message );
 					} else {
 						$new_message = __("You couldn't create a new product because the Add new products from Google Sheet feature is not enabled in your settings",'stock-sync-with-google-sheet-for-woocommerce');//phpcs:ignore

@@ -1286,8 +1286,6 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 				return $plugins;
 			} );
 		}
-
-
 	}
 
 

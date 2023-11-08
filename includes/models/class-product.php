@@ -228,7 +228,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 				$matching_row_index = $this->find_out_range_row($data, $id );
 			} else {
 				$data = $sheet_ob->get_first_columns();
-				if ( is_array( $data ) && !empty( $data ) ) {
+				if ( is_array( $data ) && ! empty( $data ) ) {
 					$matching_row_index = $this->find_out_range_row( $data, $id );
 				}
 			}
@@ -242,7 +242,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 		 *
 		 * @return mixed
 		 */
-		public function find_out_range_row($data, $id) {
+		public function find_out_range_row( $data, $id ) {
 			$new_index = null;
 			foreach ( $data as $row => $row_data ) {
 				if ( array_key_exists( 0, $row_data ) ) {
@@ -260,6 +260,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 		 * @param mixed  $product_id product id.
 		 * @param string $type update type.
 		 * @param string $type2 update type2.
+		 * @param array  $sheets sheets value.
 		 *
 		 * @return boolean
 		 */
@@ -268,9 +269,9 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 				return __('Plugin is not ready to use.', 'stock-sync-with-google-sheet-for-woocommerce');
 			}
 			$sheet = new Sheet();
-			$get_product = $this->get_single_product([ $product_id ]); 
+			$get_product = $this->get_single_product([ $product_id ]);
 			$find_range = $this->find_out_range($product_id, $sheets, $sheet);
-			
+
 			if ( 'update' == $type && null == $find_range ) { //phpcs:ignore
 				$license_active = ssgsw_is_license_valid();
 				if ( ! $license_active ) {
@@ -296,23 +297,22 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 		 * Check how many rows exits in sheet
 		 *
 		 * @param object $sheet_ob object.
-		 * @param array $sheets information.
+		 * @param array  $sheets information.
 		 *
 		 * @return int number of rows
 		 */
-		public function sheet_row_count($sheet_ob, $sheets) {
+		public function sheet_row_count( $sheet_ob, $sheets ) {
 			$sheet_count = 0;
-			if ( is_array($sheets) && !empty( $sheets ) ) {
+			if ( is_array($sheets) && ! empty( $sheets ) ) {
 				$sheet_count = count($sheets);
 			}
-			if ( 0 == $sheet_count ) { 
+			if ( 0 === $sheet_count ) {
 				$sheets_info = $sheet_ob->get_first_columns();
-				if ( is_array( $sheets_info ) && !empty( $sheets_info ) ) {
+				if ( is_array( $sheets_info ) && ! empty( $sheets_info ) ) {
 					$sheet_count = count($sheets_info);
 				}
 			}
 			return $sheet_count;
-
 		}
 		/**
 		 * Sync all products.
@@ -352,7 +352,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 			// Checks if plugin is ready to use.
 			$add_products_from_sheet = wp_validate_boolean(apply_filters('ssgsw_add_products_from_sheet', ssgsw_get_option('add_products_from_sheet')));
 			$get_bulk_edit_option = wp_validate_boolean(ssgsw_get_option( 'bulk_edit_option'));
-			
+
 			$sheet = new Sheet();
 			$sheets_info = $sheet->get_first_columns();
 			foreach ( $products as $data ) {

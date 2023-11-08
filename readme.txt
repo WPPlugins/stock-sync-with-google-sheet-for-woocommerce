@@ -1,10 +1,10 @@
 === Stock Sync for WooCommerce with Google Sheets - WooCommerce bulk edit, Stock Management, Inventory Management System & more ===
-Contributors: wppool, iamjafran, mahfuz01, naeemkhan25
+Contributors: wppool, iamjafran, mahfuz01, naeemkhan25, farhanmullick
 Tags: stock management, bulk edit, inventory manager, stock sync, stock manager, woocommerce inventory management, stock, woocommerce stock management, bulk editor, woocommerce stock sync, woocommerce statistics, woocommerce bulk edit
 Requires at least: 5.4
-Tested up to: 6.3
+Tested up to: 6.4
 Requires PHP: 5.6
-Stable tag: 3.3.4
+Stable tag: 3.4.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -143,6 +143,11 @@ Newly added products are supposed to Sync with Google Sheet automatically. Unles
 Nope! No coding knowledge is required for using this plugin.
 
 == Changelog ==
+
+= 3.4.0 – 8 Nov 2023 =
+* New: Added user friendly notices with new design
+* Improvement: Enhanced AppScript and license top bar notice design
+* Improvement: Updated the admin dashboard B&W plugin icon
 
 = 3.3.4 – 2 Nov 2023 =
 * Fix: Fixed an issue that caused a fatal error when calling the set_campaign method on null due to a conflict between the SDK and some plugin

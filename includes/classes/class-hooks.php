@@ -89,8 +89,8 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 			 * When product is created, or updated or deleted
 			 */
 			add_action('woocommerce_update_product', [ $this, 'after_save_product' ], 10, 2 );
-			add_action('woocommerce_new_product_variation', [ $this,'after_save_product'], 10, 2 );
-			add_action('woocommerce_update_product_variation', [ $this,'after_save_product'], 10, 2 );
+			add_action('woocommerce_new_product_variation', [ $this,'after_save_product' ], 10, 2 );
+			add_action('woocommerce_update_product_variation', [ $this,'after_save_product' ], 10, 2 );
 			add_action('wp_ajax_sssgw_appscript_improved', [ $this, 'sssgw_appscript_improved' ] );
 			add_action('wp_ajax_sssgw_notice_skip', [ $this, 'sssgw_notice_skip' ] );
 			add_action('wp_ajax_sssgw_already_updated', [ $this, 'ssgsw_already_updated' ] );
@@ -168,7 +168,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 		 *
 		 * @param int      $product_id Product ID.
 		 * @param \WP_Post $products product object.
-		 * @return void
+		 * @return string
 		 */
 		public function after_save_product( $product_id, $products ) {
 			if ( ! $this->app->is_plugin_ready() ) {
@@ -366,7 +366,8 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 				} else {
 					echo 'display: none';
 				}
-				?>">
+				?>
+				">
 				<div class="ssgss_imporved_tooltip">
 					<img class="" src="<?php echo esc_url( SSGSW_PUBLIC . '/images/question.svg' ); ?>" alt="">
 				</div>	
@@ -522,8 +523,22 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 		 * @since 1.0.0
 		 */
 		public function admin_enqueue_scripts( $hook ) {
-			$pages = [ 'toplevel_page_ssgsw-admin', 'stock-sync-with-google-sheet_page_ssgsw-settings', 'edit.php', 'plugins.php' ];
+			wp_enqueue_style('ssgsw-global-css', SSGSW_PUBLIC . 'css/global.css', [], SSGSW_VERSION);
+			$pages = [ 'toplevel_page_ssgsw-admin', 'stock-sync-with-google-sheet_page_ssgsw-settings', 'edit.php', 'plugins.php', 'index.php' ];
 			$pages2 = [ 'toplevel_page_ssgsw-admin' ];
+			if ( ! in_array($hook, $pages) ) {
+				return;
+			}
+
+			if ( in_array($hook, $pages) ) {
+				wp_enqueue_script('ssgsw-notice-js', SSGSW_PUBLIC . 'js/notice.js', [ 'jquery' ], time(), true);
+				wp_localize_script('ssgsw-notice-js', 'ssgsw_notice_data', [
+					'ajax_url' => admin_url('admin-ajax.php'),
+					'nonce'    => wp_create_nonce('ssgsw_nonce2'),
+					'current_page' => $hook,
+				]);
+			}
+
 			if ( ! in_array($hook, $pages) ) {
 				return;
 			}
@@ -543,11 +558,6 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 			wp_enqueue_script('ssgsw-admin-js', SSGSW_PUBLIC . 'js/admin.min.js', [ 'jquery' ], SSGSW_VERSION, true);
 			// Localize script.
 			wp_localize_script('ssgsw-admin-js', 'ssgsw_script', $this->app->localized_script());
-			wp_enqueue_script('ssgsw-notice-js', SSGSW_PUBLIC . 'js/notice.js', [ 'jquery' ], time(), true);
-			wp_localize_script('ssgsw-notice-js', 'ssgsw_notice_data', [
-				'ajax_url' => admin_url( 'admin-ajax.php' ),
-				'nonce'    => wp_create_nonce( 'ssgsw_nonce2' ),
-			]);
 		}
 
 		/**
@@ -685,7 +695,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 		 * Save option freeze headers callback.
 		 *
 		 * @param mixed $value Freeze headers value.
-		 * @return void
+		 * @return string
 		 */
 		public function ssgsw_save_option_freeze_headers_callback( $value ) {
 			if ( ! $this->app->is_plugin_ready() ) {
@@ -720,25 +730,19 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 			if ( ! class_exists( '\Appsero\Client' ) ) {
 				require_once SSGSW_INCLUDES . '/appsero/src/Client.php';
 			}
-		  
-			$client = new \Appsero\Client( '2153b02c-08d6-45e0-8295-6afc39509fe5', 'Stock Sync with Google Sheet for WooCommerce', SSGSW_FILE );
 
-			// appsero_is_local NOT.
-			// add_filter( 'appsero_is_local', '__return_false' );
+			$client = new \Appsero\Client( '2153b02c-08d6-45e0-8295-6afc39509fe5', 'Stock Sync with Google Sheet for WooCommerce', SSGSW_FILE );
 			// Active insights.
 			$client->insights()->init();
-
-			// Active automatic updater.
-			// $client->updater();
 
 			// Init WPPOOL Plugin.
 			if ( function_exists( 'wppool_plugin_init' ) ) {
 				$default_image = SSGSW_URL . '/includes/wppool/background-image.png';
 				$ssgs_plugin = wppool_plugin_init( 'stock_sync_with_google_sheet_for_woocommerce', $default_image );
-				$image = SSGSW_URL . '/includes/wppool/SSGS.png';
-				$to = '2023-11-05'; 
-				$from = '2023-10-24'; 
-				if( $ssgs_plugin && is_object( $ssgs_plugin ) && method_exists( $ssgs_plugin, 'set_campaign' ) ) {
+				$image = SSGSW_URL . '/includes/wppool/SSGS-cyber-monday.png';
+				$to = '2023-11-27';
+				$from = '2023-11-16';
+				if ( $ssgs_plugin && is_object( $ssgs_plugin ) && method_exists( $ssgs_plugin, 'set_campaign' ) ) {
 					$ssgs_plugin->set_campaign($image, $to, $from );
 				}
 			}
@@ -762,7 +766,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 		 * Trashed post callback.
 		 *
 		 * @param int $post_id Post ID.
-		 * @return void
+		 * @return string
 		 */
 		public function trashed_post_callback( $post_id ) {
 			if ( 'product' === get_post_type($post_id) ) {
@@ -779,7 +783,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 		 * Un trashed post callback.
 		 *
 		 * @param int $post_id Post ID.
-		 * @return void
+		 * @return string
 		 */
 		public function untashed_post_callback( $post_id ) {
 			if ( 'product' === get_post_type($post_id) ) {
@@ -813,7 +817,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 		 * @param int      $post_id Post ID.
 		 * @param \WP_Post $post Post object.
 		 * @param bool     $update Whether this is an existing post being updated or not.
-		 * @return void
+		 * @return string
 		 */
 		public function save_post_callback( $post_id, $post, $update ) { // phpcs:ignore
 			$product = new Product();
