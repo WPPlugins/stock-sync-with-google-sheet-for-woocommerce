@@ -235,6 +235,31 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 			return $matching_row_index;
 		}
 		/**
+		 * Get first sheets data and compare id exits and resturn range
+		 *
+		 * @param mixed $id product id.
+		 * @param mixed $data first sheets data.
+		 * @param mixed $sheet_ob object.
+		 * @param mixed $product_name object.
+		 *
+		 * @return mixed
+		 */
+		public function find_out_range2( $id, $data, $sheet_ob, $product_name ) {
+			$matching_row_index = [
+				'range' => null,
+				'name' => null,
+			];
+			if ( is_array( $data ) && ! empty( $data ) ) {
+				$matching_row_index = $this->find_out_range_row2($data, $id, $product_name );
+			} else {
+				$data = $sheet_ob->get_first_columns();
+				if ( is_array( $data ) && ! empty( $data ) ) {
+					$matching_row_index = $this->find_out_range_row2( $data, $id, $product_name );
+				}
+			}
+			return $matching_row_index;
+		}
+		/**
 		 * Find out row key form google sheets info
 		 *
 		 * @param array $data sheet information.
@@ -248,6 +273,32 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 				if ( array_key_exists( 0, $row_data ) ) {
 					if ( $row_data[0] == $id ) { //phpcs:ignore
 						$new_index = $row + 1;
+						break;
+					}
+				}
+			}
+			return $new_index;
+		}
+		/**
+		 * Find out row key form google sheets info
+		 *
+		 * @param array $data sheet information.
+		 * @param mixed $id product id.
+		 *
+		 * @return mixed
+		 */
+		public function find_out_range_row2( $data, $id, $name ) {
+			$new_index = [
+				'range' => null,
+				'name'  => null,
+			];
+			foreach ( $data as $row => $row_data ) {
+				if ( array_key_exists( 0, $row_data ) ) {
+					if ( $row_data[0] == $id ) { //phpcs:ignore
+						$new_index['range'] = $row + 1;
+						if ($row_data[2] != $name ) {
+							$new_index['name'] = true;
+						}
 						break;
 					}
 				}
@@ -280,7 +331,9 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 						return $sheet->append_new_row( $get_product[1], $type2 );
 					}
 				} else {
-					return $sheet->append_new_row( $get_product[1], $type2 );
+					if ( is_array( $get_product ) && array_key_exists( '1', $get_product ) ) {
+						return $sheet->append_new_row( $get_product[1], $type2 );
+					}
 				}
 			} else {
 				if ( $find_range != null ) { //phpcs:ignore
@@ -292,6 +345,83 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 				}
 			}
 			return false;
+		}
+		/**
+		 * Update delete and append product in google sheets check by id
+		 *
+		 * @param mixed  $product_id product id.
+		 * @param string $type update type.
+		 * @param string $type2 update type2.
+		 * @param array  $sheets sheets value.
+		 *
+		 * @return boolean
+		 */
+		public function batch_update_delete_and_append2( $product_id, $type = 'update', $type2 = 'test', $sheets = [] ) {
+			if ( ! $this->app->is_plugin_ready() ) {
+				return __('Plugin is not ready to use.', 'stock-sync-with-google-sheet-for-woocommerce');
+			}
+			$sheet = new Sheet();
+			$get_product = $this->get_single_product([ $product_id ]);
+			if ( is_array( $get_product ) ) {
+				$get_product_name = $get_product[1][2];
+				$product_type = $get_product[1][1];
+				$find_range = $this->find_out_range2($product_id, $sheets, $sheet, $get_product_name);
+				$range_value = $find_range['range'];
+				$change_name = $find_range['name'];
+				if ( $product_type == 'Variable' ) {
+					if( $change_name || $range_value == null ) {
+						$child_product_ids = $this->get_children_id($product_id);
+						if ( is_array( $child_product_ids ) && !empty( $child_product_ids ) ) {
+							foreach( $child_product_ids as $child_id ) {
+								$get_products = $this->get_single_product([ $child_id ]);
+								$find_ranges = $this->find_out_range($child_id, $sheets, $sheet);
+								$this->variable_product_formating_sync_method($type, $type2, $find_ranges, $sheet, $sheets, $get_products );
+							}
+						}
+					}
+				}
+				$this->variable_product_formating_sync_method($type, $type2, $range_value, $sheet, $sheets, $get_product );
+			}
+			return false;
+		}
+		/**
+		 * Retrive children id for product
+		 */
+		public function get_children_id( $product_id ) {
+			global $wpdb;
+			$child_product_ids = $wpdb->get_col("
+				SELECT ID
+				FROM {$wpdb->posts}
+				WHERE post_parent = {$product_id}
+				AND (post_type = 'product' OR post_type = 'product_variation')
+			");
+			return $child_product_ids;
+		}
+		/**
+		 * Variable product formating and sync method
+		 */
+		public function variable_product_formating_sync_method($type, $type2, $find_range, $sheet, $sheets, $get_product ) {
+			if ( 'update' == $type && null == $find_range ) { //phpcs:ignore
+				$license_active = ssgsw_is_license_valid();
+				if ( ! $license_active ) {
+					$sheet_count = $this->sheet_row_count( $sheet, $sheets );
+					if ( $sheet_count < 101 && $sheet_count != 0 ) { //phpcs:ignore
+						return $sheet->append_new_row( $get_product[1], $type2 );
+					}
+				} else {
+					if ( is_array( $get_product ) && array_key_exists( '1', $get_product ) ) {
+						return $sheet->append_new_row( $get_product[1], $type2 );
+					}
+				}
+			} else {
+				if ( $find_range != null ) { //phpcs:ignore
+					if ( 'update' == $type ) { //phpcs:ignore
+						return $sheet->update_single_row_values($find_range,$get_product[1]);
+					} else {
+						return $sheet->delete_single_row($find_range);
+					}
+				}
+			}
 		}
 		/**
 		 * Check how many rows exits in sheet
@@ -475,7 +605,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 				}
 				$product->save();
 				if ( isset($data->ID) && ! empty($data->ID) ) {
-					$dta = $this->batch_update_delete_and_append($data->ID,'update','',$sheets_info);
+					$dta = $this->batch_update_delete_and_append2($data->ID,'update','',$sheets_info);
 				}
 				if ( ! $get_bulk_edit_option ) {
 					return false;

@@ -295,6 +295,31 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Sheet') ) {
 			return false;
 		}
 		/**
+		 * Get first column's value from Google Sheet using wp_remote_request.
+		 *
+		 * @return array|false An array of values or false if there's an error.
+		 */
+		public function get_first_columns2() {
+			$url = 'https://sheets.googleapis.com/v4/spreadsheets/' . $this->spreadsheet_id . '/values/' . urlencode($this->sheet_tab . '!A:C');
+			$args = [
+				'method' => 'GET',
+				'headers' => [
+					'Authorization' => 'Bearer ' . $this->get_token(),
+				],
+				'timeout' => 300,
+			];
+			$response = wp_remote_request($url, $args);
+			if ( is_wp_error( $response ) ) {
+				return false;
+			}
+			$response_body = wp_remote_retrieve_body($response);
+			$response_data = json_decode($response_body, true);
+			if ( isset( $response_data['values'] ) ) {
+				return $response_data['values'];
+			}
+			return false;
+		}
+		/**
 		 * Updates values in Google Sheet by range using wp_remote_post.
 		 *
 		 * @param string $row_number Row number.

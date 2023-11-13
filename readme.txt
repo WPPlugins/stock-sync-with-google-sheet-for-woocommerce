@@ -4,7 +4,7 @@ Tags: stock management, bulk edit, inventory manager, stock sync, stock manager,
 Requires at least: 5.4
 Tested up to: 6.4
 Requires PHP: 5.6
-Stable tag: 3.4.0
+Stable tag: 3.4.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -143,6 +143,9 @@ Newly added products are supposed to Sync with Google Sheet automatically. Unles
 Nope! No coding knowledge is required for using this plugin.
 
 == Changelog ==
+
+= 3.4.1 – 13 Nov 2023 =
+* Fix: Fixed variation product name update issue
 
 = 3.4.0 – 8 Nov 2023 =
 * New: Added user friendly notices with new design

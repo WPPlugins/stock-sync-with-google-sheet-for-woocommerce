@@ -129,7 +129,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 				'button_link' => 'https://go.wppool.dev/easycloudflare',
 				'button_text' => 'Get Premium',
 			],
-			'order_sync_with_google_sheet_for_woocommerce' => [
+			'order_sync_with_google_sheets_for_woocommerce' => [
 				'list_id' => 65,
 				'button_link' => 'https://go.wppool.dev/8aCD',
 				'button_text' => 'Get Premium',
@@ -1286,6 +1286,8 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 				return $plugins;
 			} );
 		}
+
+
 	}
 
 
