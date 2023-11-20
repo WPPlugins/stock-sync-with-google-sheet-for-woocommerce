@@ -284,6 +284,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 		 *
 		 * @param array $data sheet information.
 		 * @param mixed $id product id.
+		 * @param mixed $name product name.
 		 *
 		 * @return mixed
 		 */
@@ -296,7 +297,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 				if ( array_key_exists( 0, $row_data ) ) {
 					if ( $row_data[0] == $id ) { //phpcs:ignore
 						$new_index['range'] = $row + 1;
-						if ($row_data[2] != $name ) {
+						if ( $row_data[2] !== $name ) {
 							$new_index['name'] = true;
 						}
 						break;
@@ -368,11 +369,11 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 				$find_range = $this->find_out_range2($product_id, $sheets, $sheet, $get_product_name);
 				$range_value = $find_range['range'];
 				$change_name = $find_range['name'];
-				if ( $product_type == 'Variable' ) {
-					if( $change_name || $range_value == null ) {
+				if ( 'Variable' === $product_type ) {
+					if ( $change_name || null === $range_value ) {
 						$child_product_ids = $this->get_children_id($product_id);
-						if ( is_array( $child_product_ids ) && !empty( $child_product_ids ) ) {
-							foreach( $child_product_ids as $child_id ) {
+						if ( is_array( $child_product_ids ) && ! empty( $child_product_ids ) ) {
+							foreach ( $child_product_ids as $child_id ) {
 								$get_products = $this->get_single_product([ $child_id ]);
 								$find_ranges = $this->find_out_range($child_id, $sheets, $sheet);
 								$this->variable_product_formating_sync_method($type, $type2, $find_ranges, $sheet, $sheets, $get_products );
@@ -385,22 +386,41 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 			return false;
 		}
 		/**
-		 * Retrive children id for product
+		 * Retrieve children id for product
+		 *
+		 * @param int $product_id product id.
+		 *
+		 * @return array product IDs
 		 */
 		public function get_children_id( $product_id ) {
 			global $wpdb;
-			$child_product_ids = $wpdb->get_col("
-				SELECT ID
-				FROM {$wpdb->posts}
-				WHERE post_parent = {$product_id}
-				AND (post_type = 'product' OR post_type = 'product_variation')
-			");
+			$child_product_ids = $wpdb->get_col(
+				$wpdb->prepare(
+					"
+					SELECT ID
+					FROM {$wpdb->posts}
+					WHERE post_parent = %d
+					AND (post_type = 'product' OR post_type = 'product_variation')
+					",
+					$product_id
+				)
+			);
 			return $child_product_ids;
 		}
+
 		/**
 		 * Variable product formating and sync method
+		 *
+		 *  @param mixed $type product type.
+		 *  @param mixed $type2 product type.
+		 *  @param mixed $find_range range of the product.
+		 *  @param mixed $sheet google sheet.
+		 *  @param mixed $sheets google sheet.
+		 *  @param mixed $get_product get the products.
+		 *
+		 *  @return mixed different value
 		 */
-		public function variable_product_formating_sync_method($type, $type2, $find_range, $sheet, $sheets, $get_product ) {
+		public function variable_product_formating_sync_method( $type, $type2, $find_range, $sheet, $sheets, $get_product ) {
 			if ( 'update' == $type && null == $find_range ) { //phpcs:ignore
 				$license_active = ssgsw_is_license_valid();
 				if ( ! $license_active ) {
@@ -458,7 +478,13 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 			$data = $this->get_all_products();
 
 			if ( ! $data || count($data) === 0 ) {
-				return __('No products found.Add new Product', 'stock-sync-with-google-sheet-for-woocommerce');
+
+				return sprintf(
+					'%s <a style="text-decoration:none;" href="%s">%s <i class="ssgs-arrow-right"></i></a>',
+					__('No products found!', 'stock-sync-with-google-sheet-for-woocommerce'),
+					esc_url(admin_url('edit.php?post_type=product')),
+					__('Add New Product', 'stock-sync-with-google-sheet-for-woocommerce')
+				);
 			}
 
 			$google_sheet = new Sheet();

@@ -37,5 +37,11 @@ defined('ABSPATH') || exit();
 		<?php ssgsw()->load_template('dashboard/overview'); ?>
 
 		<?php ssgsw()->load_template('dashboard/settings'); ?>
+
+		<?php
+		if ( ssgsw()->is_ultimate_activated() && ssgsw()->is_license_valid() ) {
+			ssgsw()->load_template('dashboard/support');
+		}
+		?>
 	</section>
 </div>

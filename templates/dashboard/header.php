@@ -9,6 +9,12 @@
 
 // Exit if accessed directly.
 defined('ABSPATH') || exit();
+
+		/**
+		 * Directory to access.
+		 *
+		 * @var string
+		 */
 ?>
 
 
@@ -36,6 +42,19 @@ defined('ABSPATH') || exit();
 		</ul>
 
 		<ul class="ssgs-dashboard-help">
+			<li class="ssgs-support" @mouseenter="hovered = true" @mouseleave="hovered = false">
+			<?php if ( ssgsw()->is_ultimate_activated() && ssgsw()->is_license_valid() ) : ?>
+		<a href="javascript:;" @click="togglePopup">
+			<i class="ssgs-support-icon" :class="{'blue': hovered }" x-init="$watch('hovered', value => console.log(value))"></i>
+				<?php esc_html_e('Support', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
+		</a>
+	<?php else : ?>
+		<a href="<?php echo esc_url('//wordpress.org/support/plugin/stock-sync-with-google-sheet-for-woocommerce'); ?>" target="_blank">
+			<i class="ssgs-support-icon" :class="{'blue': hovered }"></i>
+			<?php esc_html_e('Support', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
+		</a>
+	<?php endif; ?>
+			</li>
 			<li>
 				<a href="https://www.youtube.com/watch?v=9KJCbed6N8U" target="_blank">
 					<i class="ssgs-video"></i>

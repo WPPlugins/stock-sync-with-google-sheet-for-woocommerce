@@ -17,7 +17,7 @@ defined('ABSPATH') || exit(); ?>
 					<span><?php esc_html_e('Adding credential here will allow you to sync your store products within seconds from Google Sheets.', 'stock-sync-with-google-sheet-for-woocommerce'); ?></span>
 				</span>
 			</h3>
-			<p class="description">
+			<p class="description credential">
 				<?php
 				printf(
 					'%1$s <strong>%2$s</strong> %3$s <a target="_blank" href="https://console.cloud.google.com/apis/credentials"><span class="ssgs-link">%4$s</span></a> %5$s <strong><i>credentials.json</i></strong> %6$s',

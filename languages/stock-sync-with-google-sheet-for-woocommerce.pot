@@ -2,23 +2,23 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Stock Sync with Google Sheet for WooCommerce 3.0.0\n"
+"Project-Id-Version: Stock Sync with Google Sheet for WooCommerce 3.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/stock-sync-with-google-sheet-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-01-30T10:37:34+00:00\n"
+"POT-Creation-Date: 2023-11-20T09:56:40+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.5.0\n"
+"X-Generator: WP-CLI 2.9.0\n"
 "X-Domain: stock-sync-with-google-sheet-for-woocommerce\n"
 
 #. Plugin Name of the plugin
-#: includes/classes/class-hooks.php:123
-#: includes/classes/class-hooks.php:135
-#: includes/classes/class-hooks.php:145
-#: includes/classes/class-install.php:107
+#: includes/classes/class-hooks.php:422
+#: includes/classes/class-hooks.php:434
+#: includes/classes/class-hooks.php:444
+#: includes/classes/class-install.php:117
 msgid "Stock Sync with Google Sheet for WooCommerce"
 msgstr ""
 
@@ -31,6 +31,7 @@ msgid "Sync your WooCommerce product stock with Google Sheets."
 msgstr ""
 
 #. Author of the plugin
+#: templates/dashboard/support.php:92
 msgid "WPPOOL"
 msgstr ""
 
@@ -38,32 +39,56 @@ msgstr ""
 msgid "https://wppool.dev/"
 msgstr ""
 
-#: includes/classes/class-ajax.php:110
+#: includes/classes/class-ajax.php:74
+#: includes/classes/class-ajax.php:109
+#: includes/classes/class-ajax.php:129
+#: includes/classes/class-ajax.php:163
+#: includes/classes/class-ajax.php:193
+#: includes/classes/class-ajax.php:220
+#: includes/classes/class-ajax.php:243
+msgid "Invalid nonce"
+msgstr ""
+
+#: includes/classes/class-ajax.php:79
+#: includes/classes/class-ajax.php:114
+#: includes/classes/class-ajax.php:134
+#: includes/classes/class-ajax.php:168
+#: includes/classes/class-ajax.php:198
+#: includes/classes/class-ajax.php:225
+#: includes/classes/class-ajax.php:248
+msgid "You do not have permission to do this"
+msgstr ""
+
+#: includes/classes/class-ajax.php:86
 msgid "Options not set"
 msgstr ""
 
-#: includes/classes/class-ajax.php:123
+#: includes/classes/class-ajax.php:99
 msgid "Options saved"
 msgstr ""
 
-#: includes/classes/class-ajax.php:135
+#: includes/classes/class-ajax.php:119
 msgid "Options reset"
 msgstr ""
 
-#: includes/classes/class-ajax.php:152
+#: includes/classes/class-ajax.php:144
 msgid "Sheet initialized"
 msgstr ""
 
-#: includes/classes/class-ajax.php:176
+#: includes/classes/class-ajax.php:177
 msgid "Sheet updated"
 msgstr ""
 
-#: includes/classes/class-ajax.php:198
+#: includes/classes/class-ajax.php:207
 msgid "Sheet reset"
 msgstr ""
 
-#: includes/classes/class-ajax.php:210
+#: includes/classes/class-ajax.php:230
 msgid "WooCommerce activated"
+msgstr ""
+
+#: includes/classes/class-ajax.php:253
+msgid "Notice hidden"
 msgstr ""
 
 #: includes/classes/class-api.php:140
@@ -82,79 +107,195 @@ msgstr ""
 msgid "Something went wrong"
 msgstr ""
 
-#: includes/classes/class-api.php:206
-msgid "Product synced with WooCommerce successfully"
+#: includes/classes/class-api.php:199
+msgid "Product Create successfully"
 msgstr ""
 
-#: includes/classes/class-api.php:212
+#: includes/classes/class-api.php:207
+msgid "You couldn't create a new product because the Add new products from Google Sheet feature is not enabled in your settings"
+msgstr ""
+
+#: includes/classes/class-api.php:216
 msgid "No products specified"
 msgstr ""
 
-#: includes/classes/class-app.php:190
+#: includes/classes/class-app.php:194
 msgid "Setup not complete yet"
 msgstr ""
 
-#: includes/classes/class-app.php:199
+#: includes/classes/class-app.php:203
 msgid "Credentials not set"
 msgstr ""
 
-#: includes/classes/class-app.php:208
+#: includes/classes/class-app.php:212
 msgid "Spreadsheet URL not set"
 msgstr ""
 
-#: includes/classes/class-app.php:217
+#: includes/classes/class-app.php:221
 msgid "Sheet tab not set"
 msgstr ""
 
-#: includes/classes/class-app.php:226
+#: includes/classes/class-app.php:230
 msgid "WooCommerce not activated"
 msgstr ""
 
-#: includes/classes/class-app.php:298
-#: includes/models/class-columns.php:34
+#: includes/classes/class-app.php:302
+#: includes/models/class-columns.php:32
 msgid "ID"
 msgstr ""
 
-#: includes/classes/class-app.php:303
+#: includes/classes/class-app.php:307
 msgid "Product ID"
 msgstr ""
 
-#: includes/classes/class-hooks.php:124
+#: includes/classes/class-hooks.php:176
+#: includes/classes/class-hooks.php:194
+#: includes/classes/class-hooks.php:721
+#: includes/classes/class-hooks.php:776
+#: includes/classes/class-hooks.php:793
+#: includes/classes/class-hooks.php:810
+#: includes/classes/class-hooks.php:845
+#: includes/models/class-product.php:321
+#: includes/models/class-product.php:362
+#: includes/models/class-product.php:475
+msgid "Plugin is not ready to use."
+msgstr ""
+
+#: includes/classes/class-hooks.php:374
+msgid "Not now, skip"
+msgstr ""
+
+#: includes/classes/class-hooks.php:375
+msgid "Dismiss, already updated"
+msgstr ""
+
+#: includes/classes/class-hooks.php:423
 msgid "Stock Sync with Google Sheet"
 msgstr ""
 
-#: includes/classes/class-hooks.php:136
-#: includes/classes/class-hooks.php:201
+#: includes/classes/class-hooks.php:435
+#: includes/classes/class-hooks.php:500
 msgid "Setup"
 msgstr ""
 
-#: includes/classes/class-hooks.php:146
-#: includes/classes/class-hooks.php:199
-#: templates/dashboard/header.php:29
+#: includes/classes/class-hooks.php:445
+#: includes/classes/class-hooks.php:498
+#: templates/dashboard/header.php:39
 msgid "Settings"
 msgstr ""
 
-#: includes/classes/class-hooks.php:205
+#: includes/classes/class-hooks.php:504
 msgid "Get Ultimate"
 msgstr ""
 
-#: includes/classes/class-hooks.php:220
+#: includes/classes/class-hooks.php:519
 msgid "Docs"
 msgstr ""
 
-#: includes/classes/class-hooks.php:221
+#: includes/classes/class-hooks.php:520
+#: templates/dashboard/header.php:49
+#: templates/dashboard/header.php:54
 msgid "Support"
 msgstr ""
 
-#: includes/classes/class-install.php:113
+#: includes/classes/class-install.php:123
 msgid "Activate WooCommerce"
 msgstr ""
 
-#: includes/classes/class-install.php:117
+#: includes/classes/class-install.php:127
 msgid "Install WooCommerce"
 msgstr ""
 
-#: includes/models/class-columns.php:38
+#: includes/classes/class-popup.php:118
+msgid "I already did it"
+msgstr ""
+
+#: includes/classes/class-popup.php:120
+msgid "Seems like "
+msgstr ""
+
+#: includes/classes/class-popup.php:120
+msgid "Stock Sync with Google Sheet "
+msgstr ""
+
+#: includes/classes/class-popup.php:120
+msgid "is bringing you value 🥳"
+msgstr ""
+
+#: includes/classes/class-popup.php:121
+msgid "Hi there! You've been using Stock Sync with Google Sheet for a while. Would you consider leaving us a 😍 5-star review?"
+msgstr ""
+
+#: includes/classes/class-popup.php:122
+msgid "Your feedback will help us to develop better features and spread the word."
+msgstr ""
+
+#: includes/classes/class-popup.php:123
+msgid "Please Rate Us:"
+msgstr ""
+
+#: includes/classes/class-popup.php:143
+#: includes/classes/class-popup.php:145
+msgid "7 Days"
+msgstr ""
+
+#: includes/classes/class-popup.php:146
+msgid "14 Days"
+msgstr ""
+
+#: includes/classes/class-popup.php:147
+msgid "Remind me never"
+msgstr ""
+
+#: includes/classes/class-popup.php:151
+msgid "Ok"
+msgstr ""
+
+#: includes/classes/class-popup.php:171
+msgid "Unlimited stock sync and many more premium features are available in "
+msgstr ""
+
+#: includes/classes/class-popup.php:171
+msgid "Stock Sync with Google Sheet Ultimate "
+msgstr ""
+
+#: includes/classes/class-popup.php:171
+msgid "plugin 😍"
+msgstr ""
+
+#: includes/classes/class-popup.php:172
+msgid "Upgrade Now"
+msgstr ""
+
+#: includes/classes/class-popup.php:189
+msgid "Hey! Enjoying the Stock Sync with Google Sheet plugin? 😍 Join our "
+msgstr ""
+
+#: includes/classes/class-popup.php:191
+msgid "to make money from your social media content. You can also check our"
+msgstr ""
+
+#: includes/classes/class-popup.php:193
+msgid "to get a "
+msgstr ""
+
+#: includes/classes/class-popup.php:194
+msgid "25% commission "
+msgstr ""
+
+#: includes/classes/class-popup.php:195
+msgid "on every sale!"
+msgstr ""
+
+#: includes/classes/class-popup.php:199
+msgid "Affiliate Program"
+msgstr ""
+
+#: includes/classes/class-popup.php:200
+msgid "Influencer Program"
+msgstr ""
+
+#: includes/models/class-columns.php:37
 msgid "Type"
 msgstr ""
 
@@ -162,55 +303,68 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: includes/models/class-columns.php:46
+#: includes/models/class-columns.php:47
 msgid "Stock"
 msgstr ""
 
-#: includes/models/class-columns.php:50
+#: includes/models/class-columns.php:52
 msgid "Stock Status"
 msgstr ""
 
-#: includes/models/class-columns.php:55
+#: includes/models/class-columns.php:58
 msgid "Regular price"
 msgstr ""
 
-#: includes/models/class-columns.php:60
+#: includes/models/class-columns.php:64
 msgid "Sale price"
 msgstr ""
 
-#: includes/models/class-columns.php:244
+#: includes/models/class-columns.php:289
 msgid "In Stock"
 msgstr ""
 
-#: includes/models/class-columns.php:245
+#: includes/models/class-columns.php:290
 msgid "Out of Stock"
 msgstr ""
 
-#: includes/models/class-columns.php:246
+#: includes/models/class-columns.php:291
 msgid "On Backorder"
 msgstr ""
 
-#: includes/models/class-columns.php:275
+#: includes/models/class-columns.php:344
 msgid "Simple"
 msgstr ""
 
-#: includes/models/class-columns.php:276
+#: includes/models/class-columns.php:345
 msgid "Variable"
 msgstr ""
 
-#: includes/models/class-columns.php:277
+#: includes/models/class-columns.php:346
 msgid "Grouped"
 msgstr ""
 
-#: includes/models/class-columns.php:278
+#: includes/models/class-columns.php:347
 msgid "External"
 msgstr ""
 
-#: includes/models/class-columns.php:281
+#: includes/models/class-columns.php:350
 msgid "Variation"
 msgstr ""
 
-#: includes/models/class-sheet.php:320
+#: includes/models/class-product.php:484
+msgid "No products found!"
+msgstr ""
+
+#: includes/models/class-product.php:486
+msgid "Add New Product"
+msgstr ""
+
+#: includes/models/class-sheet.php:214
+#: includes/models/class-sheet.php:226
+msgid "Failed to generate access token"
+msgstr ""
+
+#: includes/models/class-sheet.php:685
 msgid "Unable to access Google Sheet. Please check required permissions."
 msgstr ""
 
@@ -219,20 +373,26 @@ msgid "Please activate your license."
 msgstr ""
 
 #: templates/dashboard/activate-license.php:15
-#: templates/setup/woocommerce.php:21
-#: templates/setup/woocommerce.php:45
-msgid "Activate"
+msgid "Activate Now &#8594;"
 msgstr ""
 
-#: templates/dashboard/header.php:21
+#: templates/dashboard/base.php:26
+msgid "Upgrade to ULTIMATE"
+msgstr ""
+
+#: templates/dashboard/base.php:27
+msgid "Hide"
+msgstr ""
+
+#: templates/dashboard/header.php:31
 msgid "Dashboard"
 msgstr ""
 
-#: templates/dashboard/header.php:38
+#: templates/dashboard/header.php:61
 msgid "Video tutorial"
 msgstr ""
 
-#: templates/dashboard/header.php:44
+#: templates/dashboard/header.php:67
 msgid "What's new?"
 msgstr ""
 
@@ -262,22 +422,22 @@ msgid "Complete setup"
 msgstr ""
 
 #: templates/dashboard/overview.php:88
-#: templates/setup/step-5.php:101
+#: templates/setup/step-5.php:103
 msgid "Only"
 msgstr ""
 
 #: templates/dashboard/overview.php:92
-#: templates/setup/step-5.php:108
+#: templates/setup/step-5.php:110
 msgid "products"
 msgstr ""
 
 #: templates/dashboard/overview.php:94
-#: templates/setup/step-5.php:115
+#: templates/setup/step-5.php:117
 msgid "can be synced with your current plan"
 msgstr ""
 
 #: templates/dashboard/overview.php:101
-#: templates/setup/step-5.php:126
+#: templates/setup/step-5.php:128
 msgid "Sync unlimited products with premium features"
 msgstr ""
 
@@ -340,11 +500,12 @@ msgid "Add new products from Google Sheet"
 msgstr ""
 
 #: templates/dashboard/settings.php:41
-#: templates/dashboard/settings.php:85
-#: templates/dashboard/settings.php:122
-#: templates/dashboard/settings.php:159
-#: templates/dashboard/settings.php:195
-#: templates/dashboard/settings.php:239
+#: templates/dashboard/settings.php:132
+#: templates/dashboard/settings.php:169
+#: templates/dashboard/settings.php:206
+#: templates/dashboard/settings.php:242
+#: templates/dashboard/settings.php:278
+#: templates/dashboard/settings.php:313
 msgid "Ultimate"
 msgstr ""
 
@@ -352,56 +513,156 @@ msgstr ""
 msgid "Enable this feature to add new products from Google Sheet"
 msgstr ""
 
-#: templates/dashboard/settings.php:62
-msgid "Google Sheet columns"
+#: templates/dashboard/settings.php:76
+msgid "Bulk edit on Google Sheet"
 msgstr ""
 
-#: templates/dashboard/settings.php:77
-msgid "Sync SKU"
-msgstr ""
-
-#: templates/dashboard/settings.php:97
-msgid "Enable this button to show the short SKU of the product in a column on the Google Sheets"
-msgstr ""
-
-#: templates/dashboard/settings.php:114
-msgid "Sync short description"
-msgstr ""
-
-#: templates/dashboard/settings.php:134
-msgid "Enable this button to show the short description of the product in a column on the Google Sheets"
-msgstr ""
-
-#: templates/dashboard/settings.php:151
-msgid "Display attributes"
-msgstr ""
-
-#: templates/dashboard/settings.php:170
-msgid "Enable this button to show the product attributes in a column on the Google Sheets"
-msgstr ""
-
-#: templates/dashboard/settings.php:187
-msgid "Display product sales count"
-msgstr ""
-
-#: templates/dashboard/settings.php:203
+#: templates/dashboard/settings.php:84
 msgid "New"
 msgstr ""
 
-#: templates/dashboard/settings.php:214
+#: templates/dashboard/settings.php:96
+msgid "Enable this feature to bulk edit WooCommerce product data from Google Sheets"
+msgstr ""
+
+#: templates/dashboard/settings.php:109
+msgid "Google Sheet columns"
+msgstr ""
+
+#: templates/dashboard/settings.php:124
+msgid "Sync SKU"
+msgstr ""
+
+#: templates/dashboard/settings.php:144
+msgid "Enable this button to show the short SKU of the product in a column on the Google Sheets"
+msgstr ""
+
+#: templates/dashboard/settings.php:161
+msgid "Sync short description"
+msgstr ""
+
+#: templates/dashboard/settings.php:181
+msgid "Enable this button to show the short description of the product in a column on the Google Sheets"
+msgstr ""
+
+#: templates/dashboard/settings.php:198
+msgid "Display attributes"
+msgstr ""
+
+#: templates/dashboard/settings.php:217
+msgid "Enable this button to show the product attributes in a column on the Google Sheets"
+msgstr ""
+
+#: templates/dashboard/settings.php:234
+msgid "Display product sales count"
+msgstr ""
+
+#: templates/dashboard/settings.php:253
 msgid "Enable this feature to display the total sales count of the products in a column on the Google Sheets"
 msgstr ""
 
-#: templates/dashboard/settings.php:231
+#: templates/dashboard/settings.php:270
 msgid "Display product category"
 msgstr ""
 
-#: templates/dashboard/settings.php:247
-msgid "Upcoming"
+#: templates/dashboard/settings.php:289
+msgid "Enable this button to show the category of the product in a column on the Google Sheets"
 msgstr ""
 
-#: templates/dashboard/settings.php:258
-msgid "Enable this button to show the category of the product in a column on the Google Sheets"
+#: templates/dashboard/settings.php:305
+msgid "Sync Custom Fields"
+msgstr ""
+
+#: templates/dashboard/settings.php:323
+msgid "Enter or search your product's custom field (meta data) and enable them to display on the Spreadsheet as columns."
+msgstr ""
+
+#: templates/dashboard/settings.php:374
+msgid "Save Changes"
+msgstr ""
+
+#: templates/dashboard/settings.php:375
+msgid "Saving..."
+msgstr ""
+
+#: templates/dashboard/settings.php:377
+msgid "Discard Changes"
+msgstr ""
+
+#: templates/dashboard/settings.php:393
+msgid "Discard All Changes"
+msgstr ""
+
+#: templates/dashboard/settings.php:394
+msgid "You are about to discrad all unsaved changes. All of your settings will be reset to the point where you last saved. Are you sure you want to do this?"
+msgstr ""
+
+#: templates/dashboard/settings.php:399
+msgid "No, continue editing"
+msgstr ""
+
+#: templates/dashboard/settings.php:400
+msgid "Yes, discard changes"
+msgstr ""
+
+#: templates/dashboard/settings.php:410
+msgid "⚠️Wait"
+msgstr ""
+
+#: templates/dashboard/settings.php:417
+msgid " Disable at my risk"
+msgstr ""
+
+#: templates/dashboard/settings.php:418
+msgid "Keep Enabled"
+msgstr ""
+
+#: templates/dashboard/support.php:23
+msgid "Choose how you want to connect to us. Select the option convenient for you"
+msgstr ""
+
+#: templates/dashboard/support.php:31
+msgid "Gmail"
+msgstr ""
+
+#: templates/dashboard/support.php:32
+msgid "Open Gmail in browser"
+msgstr ""
+
+#: templates/dashboard/support.php:44
+msgid "Outlook"
+msgstr ""
+
+#: templates/dashboard/support.php:45
+msgid "Open Outlook in browser"
+msgstr ""
+
+#: templates/dashboard/support.php:58
+msgid "Yahoo"
+msgstr ""
+
+#: templates/dashboard/support.php:59
+msgid "Open Yahoo in browser"
+msgstr ""
+
+#: templates/dashboard/support.php:71
+msgid "Default Email App"
+msgstr ""
+
+#: templates/dashboard/support.php:72
+msgid "Open your default email app"
+msgstr ""
+
+#: templates/dashboard/support.php:82
+msgid "support@wppool.dev"
+msgstr ""
+
+#: templates/dashboard/support.php:83
+msgid "Copy email address to your clipboard"
+msgstr ""
+
+#: templates/dashboard/support.php:92
+msgid "Powered by"
 msgstr ""
 
 #: templates/setup/footer.php:20
@@ -609,12 +870,12 @@ msgid "Extension"
 msgstr ""
 
 #: templates/setup/step-4.php:79
-#: templates/setup/step-4.php:219
+#: templates/setup/step-4.php:220
 msgid "menu"
 msgstr ""
 
 #: templates/setup/step-4.php:88
-#: templates/setup/step-4.php:228
+#: templates/setup/step-4.php:229
 msgid "Click on"
 msgstr ""
 
@@ -635,12 +896,12 @@ msgid "the code. Then click on"
 msgstr ""
 
 #: templates/setup/step-4.php:133
-#: templates/setup/step-4.php:185
+#: templates/setup/step-4.php:186
 msgid "Run"
 msgstr ""
 
 #: templates/setup/step-4.php:135
-#: templates/setup/step-4.php:187
+#: templates/setup/step-4.php:188
 msgid "button"
 msgstr ""
 
@@ -648,86 +909,86 @@ msgstr ""
 msgid "If you are doing it for the first time, a popup will appear asking your permission. Make sure popups are not blocked in your browser."
 msgstr ""
 
-#: templates/setup/step-4.php:159
+#: templates/setup/step-4.php:160
 msgid "How to add Apps Script?"
 msgstr ""
 
-#: templates/setup/step-4.php:165
+#: templates/setup/step-4.php:166
 msgid "0:55"
 msgstr ""
 
-#: templates/setup/step-4.php:179
+#: templates/setup/step-4.php:180
 msgid "I've placed the code and clicked on"
 msgstr ""
 
-#: templates/setup/step-4.php:196
+#: templates/setup/step-4.php:197
 msgid "Add Trigger"
 msgstr ""
 
-#: templates/setup/step-4.php:215
+#: templates/setup/step-4.php:216
 msgid "Go to"
 msgstr ""
 
-#: templates/setup/step-4.php:217
+#: templates/setup/step-4.php:218
 msgid "Triggers"
 msgstr ""
 
-#: templates/setup/step-4.php:231
+#: templates/setup/step-4.php:232
 msgid "+ Add Trigger "
 msgstr ""
 
-#: templates/setup/step-4.php:237
+#: templates/setup/step-4.php:238
 msgid " button"
 msgstr ""
 
-#: templates/setup/step-4.php:246
-#: templates/setup/step-4.php:273
+#: templates/setup/step-4.php:247
+#: templates/setup/step-4.php:274
 msgid "Find the"
 msgstr ""
 
-#: templates/setup/step-4.php:249
+#: templates/setup/step-4.php:250
 msgid "Choose which function to run"
 msgstr ""
 
-#: templates/setup/step-4.php:256
-#: templates/setup/step-4.php:283
+#: templates/setup/step-4.php:257
+#: templates/setup/step-4.php:284
 msgid "dropdown menu, and select"
 msgstr ""
 
-#: templates/setup/step-4.php:262
+#: templates/setup/step-4.php:263
 msgid "onEdit"
 msgstr ""
 
-#: templates/setup/step-4.php:264
-#: templates/setup/step-4.php:291
+#: templates/setup/step-4.php:265
+#: templates/setup/step-4.php:292
 msgid "option"
 msgstr ""
 
-#: templates/setup/step-4.php:276
+#: templates/setup/step-4.php:277
 msgid "Select event type"
 msgstr ""
 
-#: templates/setup/step-4.php:289
+#: templates/setup/step-4.php:290
 msgid "On edit"
 msgstr ""
 
-#: templates/setup/step-4.php:300
+#: templates/setup/step-4.php:301
 msgid "Click"
 msgstr ""
 
-#: templates/setup/step-4.php:303
+#: templates/setup/step-4.php:304
 msgid "Save button."
 msgstr ""
 
-#: templates/setup/step-4.php:324
+#: templates/setup/step-4.php:325
 msgid "How to add Trigger?"
 msgstr ""
 
-#: templates/setup/step-4.php:330
+#: templates/setup/step-4.php:331
 msgid "0:47"
 msgstr ""
 
-#: templates/setup/step-4.php:344
+#: templates/setup/step-4.php:345
 msgid "I’ve added the trigger and gave permissions"
 msgstr ""
 
@@ -748,11 +1009,11 @@ msgstr ""
 msgid "Your products have been successfully synced to Google Sheet"
 msgstr ""
 
-#: templates/setup/step-5.php:83
+#: templates/setup/step-5.php:85
 msgid "Got to Dashboard"
 msgstr ""
 
-#: templates/setup/step-5.php:91
+#: templates/setup/step-5.php:93
 msgid "View on Google Sheet"
 msgstr ""
 
@@ -770,6 +1031,11 @@ msgstr ""
 
 #: templates/setup/welcome.php:30
 msgid "Watch video tutorial"
+msgstr ""
+
+#: templates/setup/woocommerce.php:21
+#: templates/setup/woocommerce.php:45
+msgid "Activate"
 msgstr ""
 
 #: templates/setup/woocommerce.php:21

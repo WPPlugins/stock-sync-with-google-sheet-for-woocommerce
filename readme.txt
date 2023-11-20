@@ -2,9 +2,9 @@
 Contributors: wppool, iamjafran, mahfuz01, naeemkhan25, farhanmullick
 Tags: stock management, bulk edit, inventory manager, stock sync, stock manager, woocommerce inventory management, stock, woocommerce stock management, bulk editor, woocommerce stock sync, woocommerce statistics, woocommerce bulk edit
 Requires at least: 5.4
-Tested up to: 6.4
+Tested up to: 6.4.1
 Requires PHP: 5.6
-Stable tag: 3.4.1
+Stable tag: 3.5.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -143,6 +143,12 @@ Newly added products are supposed to Sync with Google Sheet automatically. Unles
 Nope! No coding knowledge is required for using this plugin.
 
 == Changelog ==
+
+= 3.5.0 – 20 Nov 2023 =
+* New: Feature to add support popup
+* New: Build pot files for translation
+* Improvement: UI improvement for dashboard changes in step1
+* Improvement: Updated popup design when sync
 
 = 3.4.1 – 13 Nov 2023 =
 * Fix: Fixed variation product name update issue

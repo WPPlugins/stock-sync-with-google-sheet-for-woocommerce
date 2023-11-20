@@ -89,7 +89,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 			 * When product is created, or updated or deleted
 			 */
 			add_action('save_post', [ $this, 'after_save_product' ], 10, 3 );
-			// add_action('woocommerce_new_product_variation', [ $this,'after_save_product' ], 10, 2 );
+			// add_action('woocommerce_new_product_variation', [ $this,'after_save_product' ], 10, 2 );.
 			add_action('woocommerce_update_product_variation', [ $this,'after_update_product_variation' ], 10, 2 );
 			add_action('wp_ajax_sssgw_appscript_improved', [ $this, 'sssgw_appscript_improved' ] );
 			add_action('wp_ajax_sssgw_notice_skip', [ $this, 'sssgw_notice_skip' ] );
@@ -175,7 +175,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 			if ( ! $this->app->is_plugin_ready() ) {
 				return __('Plugin is not ready to use.', 'stock-sync-with-google-sheet-for-woocommerce');
 			}
-			if ( 'product' === get_post_type($product_id) || 'product_variation' === get_post_type($product_id)) {
+			if ( 'product' === get_post_type($product_id) || 'product_variation' === get_post_type($product_id) ) {
 				$product = new Product();
 				$sheet = new Sheet();
 				$sheets_info = $sheet->get_first_columns2();

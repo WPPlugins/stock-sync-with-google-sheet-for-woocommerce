@@ -99,17 +99,17 @@
     const ratingNotice = document.querySelector(".ssgs-rating-banner");
     const upgradeNotice = document.querySelector(".ssgs-upgrade-banner");
     const influencerNotice = document.querySelector(".ssgs-influencer-banner");
+    const alreadyRated = localStorage.getItem("already_rated");
+    const upgradeClose = localStorage.getItem("upgrade_button");
+    const influencerClose = localStorage.getItem("influencer_button");
     if (ssgwPage) {
       var wpBody = document.querySelector("#wpcontent #wpbody-content");
     } else {
       var wpBody = document.querySelector("#wpcontent .wrap");
-      if (wpBody) {
+      if (wpBody && (alreadyRated || upgradeClose || influencerNotice)) {
         wpBody.style.margin = "40px 20px 0 2px";
       }
     }
-    const alreadyRated = localStorage.getItem("already_rated");
-    const upgradeClose = localStorage.getItem("upgrade_button");
-    const influencerClose = localStorage.getItem("influencer_button");
     if (licenseNotice) {
       // Remove banner from its current position
       licenseNotice.remove();
