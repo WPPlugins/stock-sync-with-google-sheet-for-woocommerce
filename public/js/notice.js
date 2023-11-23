@@ -106,7 +106,8 @@
       var wpBody = document.querySelector("#wpcontent #wpbody-content");
     } else {
       var wpBody = document.querySelector("#wpcontent .wrap");
-      if (wpBody && (alreadyRated || upgradeClose || influencerNotice)) {
+      if (wpBody && (ratingNotice || upgradeClose || influencerNotice)) {
+        console.log(wpBody);
         wpBody.style.margin = "40px 20px 0 2px";
       }
     }
