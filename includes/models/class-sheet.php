@@ -136,62 +136,67 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Sheet') ) {
 		protected function generate_access_token() {
 			try {
 				$credentials = $this->credentials;
-				if ( ! array_key_exists( 'client_email', $credentials ) ) {
+				if ( is_array( $credentials ) ) {
+					if ( ! array_key_exists( 'client_email', $credentials ) ) {
+						return false;
+					}
+					if ( ! array_key_exists( 'private_key', $credentials ) ) {
+						return false;
+					}
+					$client_email = $credentials['client_email'];
+					$private_key = $credentials['private_key'];
+					$now = time();
+					$exp = $now + 3600;
+					$payload = json_encode(
+						[
+							'iss' => $client_email,
+							'aud' => 'https://oauth2.googleapis.com/token',
+							'iat' => $now,
+							'exp' => $exp,
+							'scope' => 'https://www.googleapis.com/auth/spreadsheets',
+						]
+					);
+
+					$header = json_encode([
+						'alg' => 'RS256',
+						'typ' => 'JWT',
+					]);
+
+					$base64_url_header = str_replace([ '+', '/', '=' ], [ '-', '_', '' ], base64_encode($header));
+					$base64_url_payload = str_replace([ '+', '/', '=' ], [ '-', '_', '' ], base64_encode($payload));
+
+					$signature = '';
+					openssl_sign($base64_url_header . '.' . $base64_url_payload, $signature, $private_key, 'SHA256');
+					$base64_url_signature = str_replace([ '+', '/', '=' ], [ '-', '_', '' ], base64_encode($signature));
+
+					$jwt = $base64_url_header . '.' . $base64_url_payload . '.' . $base64_url_signature;
+
+					$token_url = 'https://oauth2.googleapis.com/token';
+					$body = [
+						'grant_type' => 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+						'assertion' => $jwt,
+					];
+
+					$response = wp_remote_post(
+						$token_url, [
+							'body' => $body,
+						]
+					);
+
+					$response_body = wp_remote_retrieve_body($response);
+					$token_data = json_decode($response_body, true);
+					if ( is_array($token_data) ) {
+						if ( array_key_exists( 'access_token', $token_data ) ) {
+							$access_token = $token_data['access_token'];
+							return $access_token;
+						}
+					}
 					return false;
-				}
-				if ( ! array_key_exists( 'private_key', $credentials ) ) {
-					return false;
-				}
-				$client_email = $credentials['client_email'];
-				$private_key = $credentials['private_key'];
-				$now = time();
-				$exp = $now + 3600;
-				$payload = json_encode(
-					[
-						'iss' => $client_email,
-						'aud' => 'https://oauth2.googleapis.com/token',
-						'iat' => $now,
-						'exp' => $exp,
-						'scope' => 'https://www.googleapis.com/auth/spreadsheets',
-					]
-				);
-
-				$header = json_encode([
-					'alg' => 'RS256',
-					'typ' => 'JWT',
-				]);
-
-				$base64_url_header = str_replace([ '+', '/', '=' ], [ '-', '_', '' ], base64_encode($header));
-				$base64_url_payload = str_replace([ '+', '/', '=' ], [ '-', '_', '' ], base64_encode($payload));
-
-				$signature = '';
-				openssl_sign($base64_url_header . '.' . $base64_url_payload, $signature, $private_key, 'SHA256');
-				$base64_url_signature = str_replace([ '+', '/', '=' ], [ '-', '_', '' ], base64_encode($signature));
-
-				$jwt = $base64_url_header . '.' . $base64_url_payload . '.' . $base64_url_signature;
-
-				$token_url = 'https://oauth2.googleapis.com/token';
-				$body = [
-					'grant_type' => 'urn:ietf:params:oauth:grant-type:jwt-bearer',
-					'assertion' => $jwt,
-				];
-
-				$response = wp_remote_post(
-					$token_url, [
-						'body' => $body,
-					]
-				);
-
-				$response_body = wp_remote_retrieve_body($response);
-				$token_data = json_decode($response_body, true);
-				if ( array_key_exists( 'access_token', $token_data ) ) {
-					$access_token = $token_data['access_token'];
-					return $access_token;
 				} else {
 					return false;
 				}
 			} catch ( \Exception $e ) {
-				return $e->getMessage();
+				return false;
 			}
 		}
 		/**

@@ -86,20 +86,38 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 				// order lookup.
 				$status = apply_filters( 'ssgswc_wc_order_product_lookup_status', [ 'wc-completed', 'wc-processing', 'wc-hold', 'wc-refunded' ] );
 
-			foreach ( $relations as $relation ) {
+				$order_data_storage_option = get_option('woocommerce_custom_orders_table_enabled');
+			if ( 'yes' === $order_data_storage_option ) {
+				foreach ( $relations as $relation ) {
+					switch ( $relation ) {
+						case 'total_sales':
+							$status = implode("','", $status);
+							$query .= ", (SELECT SUM( order_item_meta__qty.meta_value ) FROM {$wpdb->prefix}woocommerce_order_itemmeta AS order_item_meta__qty
+							INNER JOIN {$wpdb->prefix}woocommerce_order_items AS order_items ON order_items.order_item_id = order_item_meta__qty.order_item_id
+							INNER JOIN {$wpdb->prefix}wc_orders AS posts ON posts.id = order_items.order_id
+							WHERE posts.status IN ( '$status' ) AND posts.type = 'shop_order' AND order_item_meta__qty.meta_key = '_qty' AND order_item_meta__qty.order_item_id = order_items.order_item_id AND order_items.order_item_type = 'line_item' AND order_items.order_item_id IN ( SELECT order_item_id FROM {$wpdb->prefix}woocommerce_order_itemmeta AS order_item_meta__product_id WHERE order_item_meta__product_id.meta_key IN ( '_product_id', '_variation_id' ) AND order_item_meta__product_id.meta_value = $main_table.ID ) ) AS total_sales";
 
-				switch ( $relation ) {
-					case 'total_sales':
-						$status = implode("','", $status);
-						$query .= ", (SELECT SUM( order_item_meta__qty.meta_value ) FROM {$wpdb->prefix}woocommerce_order_itemmeta AS order_item_meta__qty
-                    INNER JOIN {$wpdb->prefix}woocommerce_order_items AS order_items ON order_items.order_item_id = order_item_meta__qty.order_item_id
-                    INNER JOIN {$wpdb->prefix}posts AS posts ON posts.ID = order_items.order_id
-                    WHERE posts.post_status IN ( '$status' ) AND posts.post_type = 'shop_order' AND order_item_meta__qty.meta_key = '_qty' AND order_item_meta__qty.order_item_id = order_items.order_item_id AND order_items.order_item_type = 'line_item' AND order_items.order_item_id IN ( SELECT order_item_id FROM {$wpdb->prefix}woocommerce_order_itemmeta AS order_item_meta__product_id WHERE order_item_meta__product_id.meta_key IN ( '_product_id', '_variation_id' ) AND order_item_meta__product_id.meta_value = $main_table.ID ) ) AS total_sales";
+							break;
 
-						break;
+						default:
+							break;
+					}
+				}
+			} else {
+				foreach ( $relations as $relation ) {
+					switch ( $relation ) {
+						case 'total_sales':
+							$status = implode("','", $status);
+							$query .= ", (SELECT SUM( order_item_meta__qty.meta_value ) FROM {$wpdb->prefix}woocommerce_order_itemmeta AS order_item_meta__qty
+							INNER JOIN {$wpdb->prefix}woocommerce_order_items AS order_items ON order_items.order_item_id = order_item_meta__qty.order_item_id
+							INNER JOIN {$wpdb->prefix}posts AS posts ON posts.ID = order_items.order_id
+							WHERE posts.post_status IN ( '$status' ) AND posts.post_type = 'shop_order' AND order_item_meta__qty.meta_key = '_qty' AND order_item_meta__qty.order_item_id = order_items.order_item_id AND order_items.order_item_type = 'line_item' AND order_items.order_item_id IN ( SELECT order_item_id FROM {$wpdb->prefix}woocommerce_order_itemmeta AS order_item_meta__product_id WHERE order_item_meta__product_id.meta_key IN ( '_product_id', '_variation_id' ) AND order_item_meta__product_id.meta_value = $main_table.ID ) ) AS total_sales";
 
-					default:
-						break;
+							break;
+
+						default:
+							break;
+					}
 				}
 			}
 
@@ -270,7 +288,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 		public function find_out_range_row( $data, $id ) {
 			$new_index = null;
 			foreach ( $data as $row => $row_data ) {
-				if ( array_key_exists( 0, $row_data ) ) {
+				if ( is_array($row_data) && array_key_exists( 0, $row_data ) ) {
 					if ( $row_data[0] == $id ) { //phpcs:ignore
 						$new_index = $row + 1;
 						break;
@@ -294,7 +312,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Product') ) {
 				'name'  => null,
 			];
 			foreach ( $data as $row => $row_data ) {
-				if ( array_key_exists( 0, $row_data ) ) {
+				if ( is_array($row_data) && array_key_exists( 0, $row_data ) ) {
 					if ( $row_data[0] == $id ) { //phpcs:ignore
 						$new_index['range'] = $row + 1;
 						if ( $row_data[2] !== $name ) {
