@@ -18,6 +18,7 @@ const baseURL = "{site_url}",
   }
 
   function onEdit(e) {
+    if ( e == null || e == 'undefined' || e == '') return;
     if (!ssgsw_current_sheet() || ssgsw_current_row() == 1) return;
     const currentColumn = ssgsw_current_column();
     var ssgs_ui = SpreadsheetApp.getUi();
@@ -317,7 +318,7 @@ const baseURL = "{site_url}",
   
   function ssgsw_get_all_data() {
     var values = SpreadsheetApp.getActive()
-      .getSheetByName(sheetTab)
+      .getSheetByName('Sheet1')
       .getDataRange()
       .getValues();
     values.shift();
@@ -393,22 +394,32 @@ const baseURL = "{site_url}",
       headers: {
         Authorization: "Bearer " + accessToken,
       },
-      timeout: 300,
+      timeout: 30000,
     });
   
     response = JSON.parse(response.getContentText());
   
     if (response.success) {
       if (response.message == "You couldn't create a new product because the Add new products from Google Sheet feature is not enabled in your settings") {
-        clear_null_id_value(event);
+        if(event != '' ) {
+          clear_null_id_value(event);
+        }
+      
         ssgsw_toast(response.message, "Warning!");
-        clear_null_id_value(event);
-        clear_null_id_value(event);
+         if( event != '' ) {
+          clear_null_id_value(event);
+          clear_null_id_value(event);
+        }
+        
       } else {
-        clear_null_id_value(event);
+         if( event != '' ) {
+          clear_null_id_value(event);
+         }
         ssgsw_toast(response.message, "Success!");
-        clear_null_id_value(event);
-        clear_null_id_value(event);
+        if(event != '' ) {
+          clear_null_id_value(event);
+          clear_null_id_value(event);
+        }
       }
     } else if (response.message) {
       ssgsw_toast(response.message, "Ops error!");

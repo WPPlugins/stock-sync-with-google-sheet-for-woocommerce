@@ -57,7 +57,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Install') ) {
 			$this->initialize_authorization_token();
 			$sheet_url = get_option( 'ssgsw_spreadsheet_url', '');
 			if ( empty($sheet_url) ) {
-				update_option( 'ssgsw_new_user_activate', '1' );
+				update_option( 'ssgsw_new_user_activated', '1' );
 			}
 			if ( ! ssgsw_get_option( 'hide_upgrade_notice' ) ) {
 				set_transient( 'ssgsw_hide_upgrade_notice', true, DAY_IN_SECONDS * 7 );

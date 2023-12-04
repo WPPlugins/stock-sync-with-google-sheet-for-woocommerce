@@ -94,7 +94,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 			add_action('woocommerce_product_quick_edit_save', [ $this, 'after_product_quick_edit' ], 10, 1 );
 			add_action('wp_ajax_sssgw_appscript_improved', [ $this, 'sssgw_appscript_improved' ] );
 			add_action('wp_ajax_sssgw_notice_skip', [ $this, 'sssgw_notice_skip' ] );
-			add_action('wp_ajax_sssgw_already_updated', [ $this, 'ssgsw_already_updated' ] );
+			add_action('wp_ajax_sssgw_already_updated', [ $this, 'ssgsw_already_updatedd' ] );
 		}
 		/**
 		 * AppScript setup again
@@ -133,7 +133,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 				if ( ! is_user_logged_in() ) {
 					return false;
 				}
-				update_option('ssgsw_new_user_activate', '2' );
+				update_option('ssgsw_new_user_activated', '2' );
 				wp_send_json([
 					'success' => true,
 				]);
@@ -143,7 +143,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 		/**
 		 * Hide Notice if already updated
 		 */
-		public function ssgsw_already_updated() {
+		public function ssgsw_already_updatedd() {
 			if ( isset( $_POST ) ) {
 				$security = isset($_POST['nonce']) ? sanitize_text_field( wp_unslash($_POST['nonce']) ) : '';
 				if ( ! isset( $security ) || ! wp_verify_nonce( $security, 'ssgsw_nonce2' ) ) {
@@ -155,8 +155,8 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 				if ( ! is_user_logged_in() ) {
 					return false;
 				}
-				update_option('ssgsw_new_user_activate', '1' );
-				update_option('ssgsw_already_update', '1' );
+				update_option('ssgsw_new_user_activated', '1' );
+				update_option('ssgsw_already_updated', '1' );
 				wp_send_json([
 					'success' => true,
 				]);
@@ -349,9 +349,6 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 					.ssgsw_tooltip:hover .ssgsw_tooltiptext {
 						visibility: visible;
 					}
-	
-
-
 				</style>
 			<?php
 		}
@@ -361,8 +358,8 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Hooks') ) {
 		 * @return mixed
 		 */
 		public function show_appscript_update_notice() {
-			$active_new_user  = get_option('ssgsw_new_user_activate', '0' );
-			$already_update   = get_option('ssgsw_already_update', '0' );
+			$active_new_user  = get_option('ssgsw_new_user_activated', '0' );
+			$already_update   = get_option('ssgsw_already_updated', '0' );
 			if ( '1' == $active_new_user ) { //phpcs:ignore
 				return false;
 			}
