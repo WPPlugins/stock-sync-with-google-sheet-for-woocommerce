@@ -1,0 +1,104 @@
+// Dialog, toasts and vendor badges for src/entries/product-buttons.js (outside the React mount node).
+
+.ssgsw-pb-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 100001;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+	background: rgba(20, 27, 56, 0.45);
+}
+
+.ssgsw-pb-dialog {
+	width: min(440px, 100%);
+	padding: 24px;
+	background: #fff;
+	border-radius: 8px;
+	box-shadow: 0 20px 40px rgba(20, 27, 56, 0.2);
+	text-align: center;
+	color: #141b38;
+	box-sizing: border-box;
+
+	h2 {
+		margin: 0 0 12px;
+		font-size: 18px;
+	}
+
+	p {
+		margin: 12px 0 0;
+		color: #717377;
+	}
+
+	.button {
+		margin-top: 16px;
+	}
+}
+
+.ssgsw-pb-progress {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+
+	.spinner {
+		float: none;
+		margin: 0;
+	}
+}
+
+.ssgsw-pb-toasts {
+	position: fixed;
+	top: 46px;
+	right: 20px;
+	z-index: 100002;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	max-width: min(380px, calc(100vw - 32px));
+}
+
+.ssgsw-pb-toast {
+	padding: 12px 14px;
+	background: #fff;
+	border: 1px solid #dcdde1;
+	border-left: 4px solid #188038;
+	border-radius: 6px;
+	box-shadow: 0 8px 20px rgba(20, 27, 56, 0.12);
+	color: #141b38;
+
+	&--error {
+		border-left-color: #b32d2e;
+	}
+}
+
+.ssgsw-pb-vendor {
+	padding-right: 7px;
+	font-weight: 600;
+}
+
+.ssgsw-pb-new {
+	margin-left: 4px;
+	padding: 0 5px;
+	border-radius: 10px;
+	background: #d1fae5;
+	color: #065f46;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 23px;
+}
+
+@media (max-width: 575px) {
+	.ssgsw-pb-toasts {
+		left: 16px;
+		right: 16px;
+		max-width: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ssgsw-pb-progress .spinner {
+		animation: none;
+	}
+}

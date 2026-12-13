@@ -1,0 +1,532 @@
+// FlexStock → Analytics: Forecast, Reports, Phase 4 settings (forecast / margin / alerts) and the locked preview.
+
+.ssgsw-react .ssgsw-badge--muted {
+	background: #f0f0f1;
+	color: var(--ssgsw-muted);
+}
+
+.ssgsw-react .ssgsw-analytics__tab-lock {
+	width: 14px;
+	height: 14px;
+	margin-left: 4px;
+	font-size: 14px;
+	line-height: 1;
+	vertical-align: -2px;
+	opacity: 0.6;
+}
+
+// ---- Forecast ------------------------------------------------------------------------------
+
+.ssgsw-react .ssgsw-fc-out {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	white-space: nowrap;
+
+	small {
+		color: var(--ssgsw-muted);
+	}
+}
+
+.ssgsw-react .ssgsw-fc-method {
+	font-size: 17px;
+}
+
+.ssgsw-react .ssgsw-fc-product {
+	margin: -6px 0 8px;
+}
+
+.ssgsw-react .ssgsw-fc-outlabel {
+	fill: #d63638;
+	font-weight: 600;
+}
+
+.ssgsw-react .ssgsw-fc-facts {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 10px 16px;
+	margin: 14px 0 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		display: flex;
+		flex-direction: column;
+		gap: 3px;
+		margin: 0;
+	}
+
+	span:first-child {
+		font-size: 12px;
+		color: var(--ssgsw-muted);
+	}
+}
+
+.ssgsw-react .ssgsw-table tr.is-selected {
+	background: #f0f1fd;
+}
+
+// ---- Reports (report builder) ----------------------------------------------------------------
+
+.ssgsw-react .ssgsw-rb-ask__row {
+	display: flex;
+	gap: 8px;
+
+	.ssgsw-analytics-input {
+		flex: 1 1 auto;
+		max-width: none;
+	}
+
+	.ssgsw-analytics-btn {
+		flex: none;
+	}
+}
+
+.ssgsw-react .ssgsw-rb-examples {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin-top: 10px;
+}
+
+.ssgsw-react .ssgsw-rb-example {
+	padding: 4px 10px;
+	border: 1px solid var(--ssgsw-border);
+	border-radius: 999px;
+	background: #fff;
+	color: var(--ssgsw-text);
+	font: inherit;
+	font-size: 12px;
+	cursor: pointer;
+
+	&:hover:not(:disabled) {
+		border-color: #686de0;
+		color: #4a4fc4;
+	}
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: var(--ssgsw-focus-ring);
+	}
+
+	&:disabled {
+		opacity: 0.6;
+		cursor: default;
+	}
+}
+
+.ssgsw-react .ssgsw-rb-ai-off {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 12px 14px;
+	border: 1px dashed var(--ssgsw-border);
+	border-radius: 8px;
+	background: var(--ssgsw-surface);
+
+	> .dashicons {
+		flex: none;
+		font-size: 24px;
+		width: 24px;
+		height: 24px;
+		color: var(--ssgsw-muted);
+	}
+
+	flex-wrap: wrap;
+
+	> div {
+		flex: 1 1 260px;
+	}
+
+	> .ssgsw-analytics-btn {
+		white-space: nowrap;
+	}
+
+	p {
+		margin: 4px 0 0;
+		color: var(--ssgsw-muted);
+	}
+}
+
+.ssgsw-react .ssgsw-rb-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	gap: 16px;
+	margin-bottom: 8px;
+}
+
+.ssgsw-react .ssgsw-rb-chips {
+	margin-bottom: 14px;
+
+	.ssgsw-analytics-chip.is-disabled {
+		opacity: 0.45;
+		cursor: not-allowed;
+	}
+}
+
+.ssgsw-react .ssgsw-rb-filters {
+	margin-bottom: 14px;
+}
+
+.ssgsw-react .ssgsw-rb-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	padding-top: 12px;
+	border-top: 1px solid var(--ssgsw-border);
+}
+
+.ssgsw-react .ssgsw-rb-meta {
+	margin: -6px 0 12px;
+}
+
+.ssgsw-react .ssgsw-rb-table {
+	tbody tr {
+		cursor: default;
+	}
+
+	tfoot th {
+		color: var(--ssgsw-text);
+		border-top: 2px solid var(--ssgsw-border);
+	}
+}
+
+// ---- Settings: margin hint, alerts log ---------------------------------------------------------
+
+.ssgsw-react .ssgsw-cost-hint {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin-top: 4px;
+	padding: 10px 12px;
+	border-radius: 8px;
+	background: #f0f6ff;
+	font-size: 13px;
+
+	.dashicons {
+		flex: none;
+		color: var(--ssgsw-blue);
+	}
+
+	code {
+		font-size: 12px;
+	}
+}
+
+.ssgsw-react .ssgsw-alert-log {
+	margin-top: 18px;
+	padding-top: 14px;
+	border-top: 1px solid var(--ssgsw-border);
+
+	&__list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	&__item {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		padding: 8px 0;
+		border-bottom: 1px solid var(--ssgsw-border);
+
+		&:last-child {
+			border-bottom: 0;
+		}
+	}
+
+	&__head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 6px;
+	}
+
+	&__time {
+		font-size: 12px;
+		color: var(--ssgsw-muted);
+		font-variant-numeric: tabular-nums;
+	}
+
+	&__text {
+		font-size: 13px;
+	}
+}
+
+// ---- Locked preview (Free / no licence) ----------------------------------------------------------
+
+.ssgsw-react .ssgsw-locked {
+	position: relative;
+
+	// Slim conversion banner above the sample (never covers it).
+	&__banner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px 16px;
+		margin: 0 0 16px;
+		padding: 12px 16px;
+		border: 1px solid #e4d2fd;
+		border-radius: 10px;
+		background: linear-gradient(90deg, #f8f1ff 0%, #fff 75%);
+	}
+
+	&__icon {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: 32px;
+		height: 32px;
+		border-radius: 50%;
+		background: #f3e8fe;
+		color: var(--ssgsw-purple);
+
+		.ssgsw-sheet-demo__icon {
+			width: 16px;
+			height: 16px;
+		}
+	}
+
+	&__copy {
+		display: flex;
+		flex: 1 1 260px;
+		flex-direction: column;
+		gap: 2px;
+		min-width: 0;
+	}
+
+	&__headline {
+		color: var(--ssgsw-text);
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	&__benefit {
+		color: #50575e;
+		font-size: 13px;
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 10px 18px;
+		margin-inline-start: auto;
+	}
+
+	&__sheets {
+		font-weight: 600;
+	}
+
+	&__layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+	}
+
+	&__preview {
+		position: relative;
+		min-width: 0;
+	}
+
+	&__ribbon {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 8px;
+		margin: 0 0 10px;
+		font-size: 12px;
+	}
+
+	&__pill {
+		display: inline-block;
+		padding: 2px 10px;
+		border-radius: 999px;
+		background: #fff3dc;
+		color: #8a5300;
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+		text-transform: uppercase;
+	}
+
+	&__note {
+		color: var(--ssgsw-muted);
+	}
+
+	// Readable sample: no blur, only a light veil, and nothing is clickable.
+	&__content {
+		position: relative;
+		pointer-events: none;
+		user-select: none;
+
+		&::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background: rgba(255, 255, 255, 0.18);
+			pointer-events: none;
+		}
+	}
+
+	// "Also inside your Google Sheet" teaser.
+	&__teaser {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		padding: 12px;
+		border: 1px solid var(--ssgsw-border);
+		border-radius: 10px;
+		background: #fff;
+	}
+
+	&__teaser-mock {
+		position: relative;
+		flex: none;
+		width: 276px;
+		max-width: 100%;
+		height: 178px;
+		overflow: hidden;
+		border-radius: 8px;
+		background: #f1f3f4;
+
+		.ssgsw-sheet-demo {
+			width: 640px;
+			transform: scale(0.43);
+			transform-origin: top left;
+		}
+	}
+
+	&__teaser-text {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 4px;
+		color: var(--ssgsw-muted);
+		font-size: 13px;
+
+		strong {
+			color: var(--ssgsw-text);
+			font-size: 14px;
+		}
+
+		.ssgsw-link {
+			margin-top: 4px;
+			font-weight: 600;
+		}
+	}
+}
+
+body.rtl .ssgsw-react .ssgsw-locked__teaser-mock .ssgsw-sheet-demo {
+	transform-origin: top right;
+}
+
+// Wide screens: teaser beside the sample.
+@media only screen and (min-width: 1100px) {
+	.ssgsw-react .ssgsw-locked__layout {
+		grid-template-columns: minmax(0, 1fr) 300px;
+		align-items: start;
+	}
+}
+
+// Medium screens: teaser under the sample, mock beside its text.
+@media only screen and (min-width: 600px) and (max-width: 1099px) {
+	.ssgsw-react .ssgsw-locked__teaser {
+		flex-direction: row;
+		align-items: center;
+	}
+}
+
+.ssgsw-react .ssgsw-analytics.is-locked .ssgsw-analytics__tab:focus-visible {
+	outline: none;
+	border-radius: 4px;
+	box-shadow: var(--ssgsw-focus-ring);
+}
+
+.ssgsw-react .ssgsw-locked-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 0;
+	border-bottom: 1px solid var(--ssgsw-border);
+
+	&:last-child {
+		border-bottom: 0;
+	}
+}
+
+.ssgsw-react .ssgsw-locked-toggle {
+	position: relative;
+	flex: none;
+	width: 34px;
+	height: 18px;
+	border-radius: 999px;
+	background: #c3c4c7;
+
+	&::after {
+		content: '';
+		position: absolute;
+		top: 2px;
+		left: 2px;
+		width: 14px;
+		height: 14px;
+		border-radius: 50%;
+		background: #fff;
+	}
+
+	&.is-on {
+		background: var(--ssgsw-blue);
+
+		&::after {
+			left: 18px;
+		}
+	}
+}
+
+// ---- Narrow screens ------------------------------------------------------------------------------
+
+@media only screen and (max-width: 782px) {
+	.ssgsw-react .ssgsw-fc-facts {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.ssgsw-react .ssgsw-rb-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.ssgsw-react .ssgsw-rb-ask__row {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.ssgsw-react .ssgsw-locked__actions {
+		width: 100%;
+		margin-inline-start: 0;
+	}
+}
+
+.ssgsw-react .ssgsw-fc-lookup {
+	display: flex;
+	gap: 6px;
+	margin-left: auto;
+
+	.ssgsw-analytics-input {
+		width: 160px;
+	}
+}
+
+@media only screen and (max-width: 782px) {
+	.ssgsw-react .ssgsw-fc-lookup {
+		width: 100%;
+		margin-left: 0;
+
+		.ssgsw-analytics-input {
+			flex: 1 1 auto;
+			width: auto;
+		}
+	}
+}

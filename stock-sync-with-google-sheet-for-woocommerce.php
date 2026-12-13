@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:             Stock Sync with Google Sheet for WooCommerce
- * Plugin URI:              https://wppool.dev/stock-sync-with-google-sheet-for-woocommerce/
+ * Plugin Name:             FlexStock
+ * Plugin URI:              https://wppool.dev/flexstock/
  * Description:             Sync your WooCommerce product stock with Google Sheets.
- * Version:                 3.6.1
+ * Version:                 3.19.1
  * Author:                  WPPOOL
  * Author URI:              https://wppool.dev/
  * Text Domain:             stock-sync-with-google-sheet-for-woocommerce
@@ -24,7 +24,8 @@ if ( ! defined('SSGSW_FILE') ) {
 	define('SSGSW_FILE', __FILE__);
 
 	// Version.
-	define( 'SSGSW_VERSION', '3.6.1' );
+	define( 'SSGSW_VERSION', '3.19.1' );
+	define( 'SSGSW_ULTD_VERSION', '2.0.8' );
 	/**
 	 * Loading base file
 	 * If you are a developer, please don't change this file location
@@ -32,8 +33,14 @@ if ( ! defined('SSGSW_FILE') ) {
 	if ( file_exists(__DIR__ . '/includes/boot.php') ) {
 		require_once __DIR__ . '/includes/boot.php';
 	}
-}
 
+	/**
+	 * Load plugin textdomain
+	 */
+	add_action('plugins_loaded', function () {
+		load_plugin_textdomain('stock-sync-with-google-sheet-for-woocommerce', false, dirname(plugin_basename(__FILE__)) . '/languages');
+	});
+}
 
 /**
  * Manipulating the plugin code WILL NOT ALLOW you to use the premium features.

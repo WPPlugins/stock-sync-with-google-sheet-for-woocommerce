@@ -1,0 +1,26 @@
+// Ported from the inline <style> in the removed templates/dashboard/settings.php (not printed on React screens).
+
+#wcfm-content,
+#wcfm-main-contentainer .wcfm-collapse {
+	overflow: visible !important;
+}
+
+.ssgsw-react {
+	.ssgsw_addons-labe,
+	.ssgsw_addons-label {
+		padding-left: 0 !important;
+	}
+
+	.ssgsw_cron_wrap {
+		background-color: #fff;
+	}
+
+	// Vendor frontend only (the template printed these when ! is_admin()).
+	&[data-context='vendor'] .ssgsw-wrapper .ssgs-dashboard__header ul {
+		margin-left: -40px;
+
+		li {
+			padding-left: 0 !important;
+		}
+	}
+}

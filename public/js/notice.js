@@ -38,6 +38,8 @@
         },
       });
     });
+
+
     $(document).on("click", ".ssgsw_skip_next_time", function (e) {
       var self = $(this);
       e.preventDefault();
@@ -72,17 +74,15 @@
           action: "sssgw_already_updated",
           nonce: ssgsw_notice_data.nonce,
         },
-        beforeSend: function (response) {
-          self.html("Dismissing...");
+         beforeSend: function (response) {
+          self.html("Waiting...");
         },
-        complete: function (response) {
-          self.html("Dismiss, already updated");
-        },
-        success: function (response) {
-          self.html("Dismiss, already updated");
-          $(".ssgsw_appscript_notice3").fadeOut(300);
-          $(".ssgsw_appscript_notice").hide();
-        },
+      complete: function (response) {
+        self.html("Waiting...");
+      },
+      success: function (response) {
+        location.reload();
+      },
       });
     });
 
@@ -107,7 +107,7 @@
     } else {
       var wpBody = document.querySelector("#wpcontent .wrap");
       if (wpBody && (ratingNotice || upgradeClose || influencerNotice)) {
-        console.log(wpBody);
+        
         wpBody.style.margin = "40px 20px 0 2px";
       }
     }

@@ -16,48 +16,17 @@ defined('ABSPATH') || exit;
 
 if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Popup') ) {
 
-	/**
-	 * Class Popup.
-	 * Handles the plugin activation and deactivation process and admin notices for Stock Sync with Google Sheet for WooCommerce.
-	 *
-	 * @param int    $ssgs_install_time time of banner install.
-	 * @param string $current_dir directory to access.
-	 * @package StockSyncWithGoogleSheetForWooCommerce
-	 **/
 	class Popup {
 
-			/**
-			 * Time of banner install.
-			 *
-			 * @var int
-			 */
 		protected $ssgs_install_time;
-
-		/**
-		 * Directory to access.
-		 *
-		 * @var string
-		 */
 		protected $current_dir;
-
-		/**
-		 * Initialize the constructor class.
-		 *
-		 * @return void
-		 */
 		public function __construct() {
 			$this->ssgs_install_time = get_option('ssgsw_install_times');
 			$this->current_dir = dirname(__DIR__);
-			add_action('admin_init', array( $this, 'ssgsw_show_popup' ));
+			// add_action('admin_init', array( $this, 'ssgsw_show_popup' ));
 			add_action('wp_ajax_ssgsw_popup_handle', array( $this, 'handle_popup' ));
 		}
 
-
-		/**
-		 * Handle review rating popup
-		 *
-		 * @return void
-		 */
 		public function handle_popup() {
 			if ( isset($_POST) ) {
 				$security = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '';
@@ -74,11 +43,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Popup') ) {
 			}
 			wp_die();
 		}
-		/**
-		 * SSGSW rating popup
-		 *
-		 * @return void
-		 */
+
 		public function ssgsw_show_popup() {
 			$ssgsw_install_time = get_option('ssgsw_install_times');
 			$ssgsw_update_notice = get_option('ssgsw_update_notice');
@@ -105,11 +70,7 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Popup') ) {
 			}
 		}
 
-		/**
-		 * Show rating popup
-		 *
-		 * @return void
-		 */
+
 		public function show_popup_rating_popup() {
 			?>
 			<div class="ssgs-rating-banner">
@@ -117,8 +78,8 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Popup') ) {
 				<span class="ssgs-rating-close"></span>
 				<span class="ssgs-already-rated"><?php esc_html_e('I already did it', 'stock-sync-with-google-sheet-for-woocommerce'); ?></span>
 				<div class="ssgs-rating-wrapper">
-					<h3><?php esc_html_e('Seems like ', 'stock-sync-with-google-sheet-for-woocommerce'); ?> <span style="font-weight: 600; font-size:inherit; line-height:inherit;"><?php esc_html_e('Stock Sync with Google Sheet ', 'stock-sync-with-google-sheet-for-woocommerce'); ?></span><?php esc_html_e('is bringing you value 🥳', 'stock-sync-with-google-sheet-for-woocommerce'); ?></h3>
-					<p><?php esc_html_e('Hi there! You\'ve been using Stock Sync with Google Sheet for a while. Would you consider leaving us a 😍 5-star review?', 'stock-sync-with-google-sheet-for-woocommerce'); ?></br>
+					<h3><?php esc_html_e('Seems like ', 'stock-sync-with-google-sheet-for-woocommerce'); ?> <span style="font-weight: 600; font-size:inherit; line-height:inherit;"><?php esc_html_e('FlexStock', 'stock-sync-with-google-sheet-for-woocommerce'); ?></span><?php esc_html_e('is bringing you value 🥳', 'stock-sync-with-google-sheet-for-woocommerce'); ?></h3>
+					<p><?php esc_html_e('Hi there! You\'ve been using FlexStock for a while. Would you consider leaving us a 😍 5-star review?', 'stock-sync-with-google-sheet-for-woocommerce'); ?></br>
 					<?php esc_html_e('Your feedback will help us to develop better features and spread the word.', 'stock-sync-with-google-sheet-for-woocommerce'); ?></p>
 					<span><?php esc_html_e('Please Rate Us:', 'stock-sync-with-google-sheet-for-woocommerce'); ?></span>
 					<div class="rating-container">
@@ -157,36 +118,26 @@ if ( ! class_exists('\StockSyncWithGoogleSheetForWooCommerce\Popup') ) {
 			<?php
 		}
 
-		/**
-		 * SSGSW upgrade banner
-		 *
-		 * @return void
-		 */
 		public function show_upgrade_banner() {
 			?>
 			<div class="ssgs-upgrade-banner" data-time="<?php echo absint($this->ssgs_install_time); ?>">
 				<img class="ssgs-image-icon" src="<?php echo esc_url( plugins_url('public/images/top-banner/pink-diamond.svg', $this->current_dir)); ?>" alt="">
 				<span class="ssgs-upgrade-close"></span>
 				<div class="content">
-					<h3><?php esc_html_e('Unlimited stock sync and many more premium features are available in ', 'stock-sync-with-google-sheet-for-woocommerce'); ?> <span><?php esc_html_e('Stock Sync with Google Sheet Ultimate ', 'stock-sync-with-google-sheet-for-woocommerce'); ?></span> <?php esc_html_e('plugin 😍', 'stock-sync-with-google-sheet-for-woocommerce'); ?></h3>
+					<h3><?php esc_html_e('Unlimited stock sync and many more premium features are available in ', 'stock-sync-with-google-sheet-for-woocommerce'); ?> <span><?php esc_html_e('FlexStock Ultimate ', 'stock-sync-with-google-sheet-for-woocommerce'); ?></span> <?php esc_html_e('plugin 😍', 'stock-sync-with-google-sheet-for-woocommerce'); ?></h3>
 					<a href="<?php echo esc_url('https://go.wppool.dev/Zf3a'); ?>" class="upgrade-button"><?php esc_html_e('Upgrade Now', 'stock-sync-with-google-sheet-for-woocommerce'); ?> <span></span></a>
 				</div>
 			</div>
 			<?php
 		}
 
-		/**
-		 * SSGSW influencer banner
-		 *
-		 * @return void
-		 */
 		public function show_influencer_banner() {
 			?>
 			<div class="ssgs-influencer-banner" data-time="<?php echo absint($this->ssgs_install_time); ?>">
 				<img class="ssgs-image-icon" src="<?php echo esc_url(plugins_url('public/images/top-banner/purple-thumbs-up.svg', $this->current_dir)); ?>" alt="">
 				<span class="ssgs-influencer-close"></span>
 				<div class="ssgs-influencer-wrapper">
-					<h3><?php esc_html_e('Hey! Enjoying the Stock Sync with Google Sheet plugin? 😍 Join our ', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
+					<h3><?php esc_html_e('Hey! Enjoying the FlexStock plugin? 😍 Join our ', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 					<span><?php printf('<a style="text-decoration:none; color:#7C3AED; font-family:inherit; cursor: pointer;" href="%s" target="_blank">%s</a>', esc_url('https://go.wppool.dev/6fp2'), esc_html('Influencer Program ', 'stock-sync-with-google-sheet-for-woocommerce')); ?></span>
 					<?php esc_html_e('to make money from your social media content. You can also check our', 'stock-sync-with-google-sheet-for-woocommerce'); ?>
 					<span><?php printf('<a style="text-decoration:none; color:#7C3AED; font-family:inherit; cursor:pointer;" href="%s" target="_blank">%s</a>', esc_url('https://go.wppool.dev/yfoQ'), esc_html('Affiliate Program ', 'stock-sync-with-google-sheet-for-woocommerce')); ?></span> 

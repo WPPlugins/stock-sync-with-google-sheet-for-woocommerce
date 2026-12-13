@@ -9,7 +9,7 @@
  */
 
 // Exit if accessed directly.
-defined( 'ABSPATH' ) || exit();
+defined( 'ABSPATH' ) || exit; // phpcs:ignore
 
 /**
  * Plugin Class
@@ -61,23 +61,31 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 				'button_link' => 'https://go.wppool.dev/LaSV',
 				'button_text' => 'Get Premium',
 				'color' => '#FF631A',
+				'demo_link' => 'https://go.wppool.dev/bjxy',
+				'demo_text' => 'Try a FREE demo',
 			],
 			'sheets_to_wp_table_live_sync' => [
 				'list_id' => 21,
 				'button_link' => 'https://go.wppool.dev/Rimc',
 				'button_text' => 'Get Premium',
 				'color' => '#1AD26E',
+				'demo_link' => 'https://go.wppool.dev/Yjcr',
+				'demo_text' => 'Try a FREE demo',
 			],
 			'easy_video_reviews' => [
 				'list_id' => 22,
 				'button_text' => 'Get Premium',
 				'color' => '#0288FD',
+				'demo_link' => 'https://go.wppool.dev/VjWZ',
+				'demo_text' => 'Try a FREE demo',
 			],
 			'webinar_and_video_conference_with_jitsi_meet' => [
-				'list_id' => 23,
-				'button_link' => 'https://go.wppool.dev/8iQC',
+				'list_id'     => 23,
+				'button_link' => 'https://lnk.wppool.dev/wJyAh72',
 				'button_text' => 'Get Premium',
-				'color' => '#1D5AE4',
+				'color'       => '#1D5AE4',
+				'demo_link'   => 'https://lnk.wppool.dev/wYceOGZ',
+				'demo_text'   => 'Try a FREE demo',
 			],
 			'zero_bs_accounting' => [
 				'list_id' => 24,
@@ -89,6 +97,8 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 				'button_link' => 'https://go.wppool.dev/dr8d',
 				'button_text' => 'Get Premium',
 				'color' => '#8F5CCB',
+				'demo_link' => 'https://go.wppool.dev/kjbW',
+				'demo_text' => 'Try a FREE demo',
 			],
 			'stock_notifier_for_woocommerce' => [
 				'list_id' => 47,
@@ -110,7 +120,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 			],
 			'social_contact_form' => [
 				'list_id' => 49,
-				'button_link' => 'https://go.wppool.dev/2rc7',
+				'button_link' => 'https://wppool.dev/formychat-pricing/?utm_source=plugin&utm_medium=promo-panel&utm_campaign=formychat',
 				'button_text' => 'Get Premium',
 				'color' => '#DC4FF3',
 			],
@@ -129,11 +139,21 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 				'button_link' => 'https://go.wppool.dev/easycloudflare',
 				'button_text' => 'Get Premium',
 			],
-			'order_sync_with_google_sheets_for_woocommerce' => [
+			'order_sync_with_google_sheet_for_woocommerce' => [
 				'list_id' => 65,
 				'button_link' => 'https://go.wppool.dev/8aCD',
 				'button_text' => 'Get Premium',
 				'color' => '#6621ba',
+				'demo_link' => 'https://go.wppool.dev/fjno',
+				'demo_text' => 'Try a FREE demo',
+			],
+			'echo_rewards' => [
+				'list_id' => 70,
+				'button_link' => 'https://go.wppool.dev/Bg5L',
+				'button_text' => 'Get Premium',
+				'color' => '#6A32F8',
+				'demo_link' => 'https://go.wppool.dev/7jm2',
+				'demo_text' => 'Try a FREE demo',
 			],
 		];
 
@@ -305,54 +325,53 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 						<!-- countdown  -->
 						<div class="_wppool-popup-countdown" style="display: none">
 							<span class="_wppool-popup-countdown-text">
-								<?php echo esc_html__( 'Deal Ends In', 'formychat' ); ?>
+								<?php echo esc_html__( 'Deal Ends In', 'social-contact-form' ); ?>
 							</span>
 							<div class="_wppool-popup-countdown-time">
 								<div>
 									<span data-counter="days">
-										<?php echo esc_html__( '00', 'formychat' ); ?>
+										<?php echo esc_html__( '00', 'social-contact-form' ); ?>
 									</span>
 									<span>
-										<?php echo esc_html__( 'Days', 'formychat' ); ?>
+										<?php echo esc_html__( 'Days', 'social-contact-form' ); ?>
 									</span>
 								</div>
 								<span>:</span>
 								<div>
 									<span data-counter="hours">
-										<?php echo esc_html__( '00', 'formychat' ); ?>
+										<?php echo esc_html__( '00', 'social-contact-form' ); ?>
 									</span>
 									<span>
-										<?php echo esc_html__( 'Hours', 'formychat' ); ?>
+										<?php echo esc_html__( 'Hours', 'social-contact-form' ); ?>
 									</span>
 								</div>
 								<span>:</span>
 								<div>
 									<span data-counter="minutes">
-										<?php echo esc_html__( '00', 'formychat' ); ?>
+										<?php echo esc_html__( '00', 'social-contact-form' ); ?>
 									</span>
 									<span>
-										<?php echo esc_html__( 'Minutes', 'formychat' ); ?>
+										<?php echo esc_html__( 'Minutes', 'social-contact-form' ); ?>
 									</span>
 								</div>
 								<span>:</span>
 								<div>
 									<span data-counter="seconds">
-										<?php echo esc_html__( '00', 'formychat' ); ?>
+										<?php echo esc_html__( '00', 'social-contact-form' ); ?>
 									</span>
 									<span>
-										<?php echo esc_html__( 'Seconds', 'formychat' ); ?>
+										<?php echo esc_html__( 'Seconds', 'social-contact-form' ); ?>
 									</span>
 								</div>
 							</div>
 						</div>
 						<!-- button  -->
-						<a class="_wppool-popup-button" href="">
-							<?php
-							echo esc_html__(
-								'Upgrade to Pro',
-								'formychat'
-							);
-							?>
+						<a class="_wppool-popup-button">
+							<?php echo esc_html__( 'Upgrade to Pro', 'social-contact-form' ); ?>
+						</a>
+
+						<a target="_blank" class="_wppool-popup-demo-link" href="">
+							<?php echo esc_html__( 'Try a free demo', 'social-contact-form' ); ?>
 						</a>
 					</div>
 				</div>
@@ -532,6 +551,8 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 						plugin_data.from = plugin_data.from || null;
 						// counter to
 						plugin_data.to = plugin_data.to || null;
+						// demo link
+						plugin_data.demo_link = plugin_data.demo_link || null
 		
 						return plugin_data;
 					}
@@ -624,6 +645,14 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 						if ( data.button_link ) {
 							$container.find("._wppool-popup-button").attr("target", "_blank");
 						}
+
+						if ( data.demo_link ) {
+							$container.find("._wppool-popup-demo-link").show();
+							$container.find("._wppool-popup-demo-link").text(data.demo_text || "Try a FREE demo");
+							$container.find("._wppool-popup-demo-link").attr("href", data.demo_link || "");
+						} else {
+						 $container.find("._wppool-popup-demo-link").hide()
+						}
 		
 						// set popup color
 						$container.find("._wppool-popup-modal").css({
@@ -665,18 +694,33 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 					 * initCounter
 					 */
 					initCounter(last_date) {
-						const countdown = () => {
-		
-							// system time 
-							const now = new Date().getTime();
-		
-							// set end time to 11:59:59 PM 
+						const data = this.data;
+
+						const getEndTime = (now) => {
+							// recurring cycle: restart every data.repeat ms from data.from_ms, capped at data.to_ms
+							if (data.repeat && data.from_ms && data.to_ms) {
+								if (now < data.from_ms) {
+									return -1;
+								}
+								const cycles = Math.floor((now - data.from_ms) / data.repeat) + 1;
+								return Math.min(data.from_ms + cycles * data.repeat, data.to_ms);
+							}
+
+							// set end time to 11:59:59 PM
 							const endDate = new Date(last_date);
 							endDate.setHours(23);
 							endDate.setMinutes(59);
 							endDate.setSeconds(59);
-		
-							const seconds = Math.floor((endDate.getTime() - now) / 1000);
+
+							return endDate.getTime();
+						};
+
+						const countdown = () => {
+
+							// system time
+							const now = new Date().getTime();
+
+							const seconds = Math.floor((getEndTime(now) - now) / 1000);
 		
 							if (seconds < 0) {
 								return false;
@@ -761,7 +805,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		
 				window.WPPOOL = WPPOOL;
 		
-			})(jQuery)';
+			})(jQuery);';
 		}
 
 		/**
@@ -794,7 +838,6 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 				justify-content: center;
 				z-index: 99999999 !important;
 			}
-		
 		
 			._wppool-popup-overlay {
 				position: absolute;
@@ -849,13 +892,13 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 
 			._wppool-popup-modal-footer {
 				width: 100%;
-				height: 225px;
-				max-height: 225px !important;
+				min-height: 225px;
 				display: flex;
 				flex-direction: column;
 				align-items: center;
 				justify-content: flex-end;
 				padding: 15px 0;
+				gap: 15px;
 			}
 
 			._wppool-popup-countdown {
@@ -864,6 +907,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 				align-items: center;
 				justify-content: space-evenly;
 				gap: 10px;
+				margin-bottom: 10px;
 			}
 
 			._wppool-popup-countdown-text {
@@ -919,7 +963,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 			}
 
 			._wppool-popup-button {
-				height: 50px;
+				height: 60px;
 				background: var(--wppool-popup-color);
 				color: #222;
 				font-size: 18px;
@@ -934,7 +978,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 				transition: .3s;
 				color: white;
 				padding: 0 30px;
-				margin: 35px 0;
+				margin: 0;
 				transition: .2s;
 				position: relative;
 			}
@@ -962,7 +1006,19 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 				._wppool-popup-countdown {
 					transform: scale(.99);
 				}
-			}';
+			}
+			._wppool-popup-demo-link {
+				color: #ddd;
+				transition: .2s ease-in-out;
+				cursor: pointer;
+				text-decoration: none;
+				padding-bottom: 10px;
+			}
+			._wppool-popup-demo-link:hover {
+				color: #ddd;
+				opacity: .9;
+			}
+			';
 
 			return apply_filters( 'wppool_inline_styles', $css );
 		}
@@ -1250,25 +1306,26 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		}
 
 		/**
-		 * Set image until
+		 * Set campaign details.
 		 *
-		 * @param string $image_url The image url.
-		 * @param string $to End date. Default is 2 weeks from now.
-		 * @param string $from Start from. Default is now.
+		 * @param string $image_url The image URL for the campaign.
+		 * @param string $to End date for the campaign.
+		 * @param string $from Start date for the campaign.
+		 * @param string $button_text The custom CTA text for the button.
+		 * @param string $button_link The CTA button link.
+		 * @param int    $repeat Optional. Countdown cycle length in seconds (e.g. 3 * DAY_IN_SECONDS).
+		 *                       Timer restarts every cycle from $from until $to. 0 counts down to $to.
 		 * @return mixed
 		 */
-		public function set_campaign( $image_url = null, $to = null, $from = null ) {
+		public function set_campaign( $image_url = null, $to = null, $from = null, $button_text = 'Get Premium', $button_link = 'https://go.wppool.dev/Rimc', $repeat = 0 ) {
 			// Bailout if image url is not valid.
 			if ( ! $image_url ) {
 				return $this;
 			}
 
-			// Set from now if it's not set.
-			$from_time = $from ? strtotime( $from . ' 00:00:01' ) : strtotime( 'now' );
-
-			// Set to 2 weeks from now if it's not set.
-			$to_time = $to ? strtotime( $to . ' 23:59:59' ) : strtotime( '+2 weeks' );
-
+			// Set default times if not provided.
+			$from_time = $from ? strtotime( $from ) : strtotime( 'now' );
+			$to_time = $to ? strtotime( $to ) : strtotime( '+2 weeks' );
 			$current_time = strtotime( 'now' );
 
 			// If current time is not between from and to date, return.
@@ -1276,12 +1333,22 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 				return $this;
 			}
 
-			// Modify the plugin data.
-			add_filter( 'wppool_plugins', function ( $plugins ) use ( $image_url, $to, $from ) {
+			// Modify the plugin data to include the campaign image, date range, and button text.
+			$repeat = absint( $repeat );
 
+			add_filter( 'wppool_plugins', function ( $plugins ) use ( $image_url, $to, $from, $button_text, $button_link, $repeat, $from_time, $to_time ) {
 				$plugins[ $this->plugin_id ]['background_image'] = $image_url;
 				$plugins[ $this->plugin_id ]['from'] = $from;
 				$plugins[ $this->plugin_id ]['to'] = $to;
+				$plugins[ $this->plugin_id ]['button_text'] = $button_text;
+				$plugins[ $this->plugin_id ]['button_link'] = $button_link;
+
+				// Recurring countdown: timestamps in ms so JS does not parse date strings.
+				if ( $repeat ) {
+					$plugins[ $this->plugin_id ]['repeat'] = $repeat * 1000;
+					$plugins[ $this->plugin_id ]['from_ms'] = $from_time * 1000;
+					$plugins[ $this->plugin_id ]['to_ms'] = $to_time * 1000;
+				}
 
 				return $plugins;
 			} );
@@ -1306,4 +1373,3 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		return WPPOOL_Plugin::init( $plugin_id, $image_url );
 	}
 }
-

@@ -1,6 +1,12 @@
-<?php // phpcs:ignore
-
-namespace Appsero;
+<?php
+/**
+ * Appsero Insights
+ *
+ * This is a tracker class to track plugin usage based on if the customer has opted in.
+ * No personal information is being tracked by this class, only general settings, active plugins, environment details
+ * and admin email.
+ */
+namespace StockSyncWithGoogleSheetForWooCommerce\Appsero;
 
 /**
  * Appsero Insights
@@ -34,13 +40,15 @@ class Insights {
 	protected $extra_data = [];
 
 	/**
-	 * AppSero\Client
+	 * StockSyncWithGoogleSheetForWooCommerce\AppSero\Client
 	 *
 	 * @var object
 	 */
 	protected $client;
 
 	/**
+	 * Plugin data
+	 *
 	 * @var bool
 	 */
 	private $plugin_data = false;
@@ -56,7 +64,7 @@ class Insights {
 			$client = new Client($client, $name, $file);
 		}
 
-		if ( is_object($client) && is_a($client, 'Appsero\Client') ) {
+		if ( is_object($client) && is_a($client, 'StockSyncWithGoogleSheetForWooCommerce\Appsero\Client') ) {
 			$this->client = $client;
 		}
 	}
@@ -115,9 +123,9 @@ class Insights {
 	 * @return void
 	 */
 	public function init() {
-		if ( $this->client->type === 'plugin' ) {
+		if ( 'plugin' === $this->client->type ) {
 			$this->init_plugin();
-		} elseif ( $this->client->type === 'theme' ) {
+		} elseif ( 'theme' === $this->client->type ) {
 			$this->init_theme();
 		}
 	}
@@ -140,11 +148,6 @@ class Insights {
 	 * @return void
 	 */
 	public function init_plugin() {
-		// plugin deactivate popup
-		// if ( ! $this->is_local_server() ) {
-		// add_filter( 'plugin_action_links_' . $this->client->basename, [ $this, 'plugin_action_links' ] );
-		// add_action( 'admin_footer', [ $this, 'deactivate_scripts' ] );
-		// }
 
 		add_filter('plugin_action_links_' . $this->client->basename, [ $this, 'plugin_action_links' ]);
 		add_action('admin_footer', [ $this, 'deactivate_scripts' ]);
@@ -174,7 +177,6 @@ class Insights {
 		// cron events
 		add_filter('cron_schedules', [ $this, 'add_weekly_schedule' ]);
 		add_action($this->client->slug . '_tracker_send_event', [ $this, 'send_tracking_data' ]);
-		// add_action( 'admin_init', array( $this, 'send_tracking_data' ) ); // test
 	}
 
 	/**
@@ -282,7 +284,7 @@ class Insights {
 		// Check this has previously skipped tracking
 		$skipped = get_option($this->client->slug . '_tracking_skipped');
 
-		if ( $skipped === 'yes' ) {
+		if ( 'yes' === $skipped ) {
 			delete_option($this->client->slug . '_tracking_skipped');
 
 			$data['tracking_skipped'] = true;
@@ -338,7 +340,7 @@ class Insights {
 	public function tracking_allowed() {
 		$allow_tracking = get_option($this->client->slug . '_allow_tracking', 'no');
 
-		return $allow_tracking === 'yes';
+		return 'yes' === $allow_tracking;
 	}
 
 	/**
@@ -426,37 +428,33 @@ class Insights {
 			return;
 		}
 
-		// don't show tracking if a local server
-		// if ( $this->is_local_server() ) {
-		// return;
-		// }
-
 		$optin_url  = wp_nonce_url(add_query_arg($this->client->slug . '_tracker_optin', 'true'), '_wpnonce');
 		$optout_url = wp_nonce_url(add_query_arg($this->client->slug . '_tracker_optout', 'true'), '_wpnonce');
 
 		if ( empty($this->notice) ) {
-			$notice = sprintf($this->client->__trans('Want to help make <strong>%1$s</strong> even more awesome? Allow %1$s to collect diagnostic data and usage information.'), $this->client->name);
+			$notice = sprintf($this->client->__trans('Make <strong>%1$s</strong> even better! By opting in, you agree to share your name, email, basic site details, and other diagnostic data. This helps us to improve compatibility, enhance features, and provide you with helpful tips, and occasional offers.'), $this->client->name);
 		} else {
 			$notice = $this->notice;
 		}
 
 		$policy_url = 'https://appsero.com/privacy-policy/';
 
-		$notice .= ' (<a class="' . $this->client->slug . '-insights-data-we-collect" href="#">' . $this->client->__trans('what we collect') . '</a>)';
-		$notice .= '<p class="description" style="display:none;">' . implode(', ', $this->data_we_collect()) . '. ';
-		$notice .= 'We are using Appsero to collect your data. <a href="' . $policy_url . '" target="_blank">Learn more</a> about how Appsero collects and handle your data.</p>';
+		$notice .= ' <a style="color: #2271b1; text-decoration: underline;" class="' . $this->client->slug . '-insights-data-we-collect" href="#">' . $this->client->__trans('Learn more about what we collect') . '</a>';
+		$notice .= '<p class="description hidden" style="display:none;">We collect your server environment details (PHP, MySQL, server, WordPress versions), the number of users on your site, site language, number of active and inactive plugins, site name and URL, as well as your name and email address. This data is securely collected and managed by Appsero. <a style="color: #2271b1; text-decoration: underline;" href="' . $policy_url . '">Learn more</a> about how Appsero collects and handles your data.</p>';
 
-		echo '<div class="updated"><p>';
-		echo $notice;
+		echo '<div class="updated wp-dark-mode-appsero-notice"><p>';
+		echo wp_kses_post( $notice );
 		echo '</p><p class="submit">';
-		echo '&nbsp;<a href="' . esc_url($optin_url) . '" class="button-primary button-large">' . $this->client->__trans('Allow') . '</a>';
-		echo '&nbsp;<a href="' . esc_url($optout_url) . '" class="button-secondary button-large">' . $this->client->__trans('No thanks') . '</a>';
+		echo '&nbsp;<a href="' . esc_url($optin_url) . '" class="button-primary button-large">' . wp_kses_post( $this->client->__trans('Allow') ) . '</a>';
+		echo '&nbsp;<a href="' . esc_url($optout_url) . '" class="button-secondary button-large">' . wp_kses_post( $this->client->__trans('No thanks') ) . '</a>';
 		echo '</p></div>';
 
-		echo "<script type='text/javascript'>jQuery('." . $this->client->slug . "-insights-data-we-collect').on('click', function(e) {
+		echo "<script type='text/javascript'>jQuery('." . esc_attr( $this->client->slug ) . "-insights-data-we-collect').on('click', function(e) {
                 e.preventDefault();
-                jQuery(this).parents('.updated').find('p.description').slideToggle('fast');
+                console.log('clicked');
+                jQuery(this).parents('.updated').find('p.description').slideToggle('fast').removeClass('hidden');
             });
+            jQuery('.description.hidden').hide();
             </script>
         ";
 	}
@@ -475,14 +473,18 @@ class Insights {
 			return;
 		}
 
-		if ( isset($_GET[ $this->client->slug . '_tracker_optin' ]) && $_GET[ $this->client->slug . '_tracker_optin' ] === 'true' ) {
+		if ( ! current_user_can('manage_options') ) {
+			return;
+		}
+
+		if ( isset($_GET[ $this->client->slug . '_tracker_optin' ]) && 'true' === $_GET[ $this->client->slug . '_tracker_optin' ] ) {
 			$this->optin();
 
 			wp_safe_redirect(remove_query_arg($this->client->slug . '_tracker_optin'));
 			exit;
 		}
 
-		if ( isset($_GET[ $this->client->slug . '_tracker_optout' ]) && isset($_GET[ $this->client->slug . '_tracker_optout' ]) && $_GET[ $this->client->slug . '_tracker_optout' ] === 'true' ) {
+		if ( isset($_GET[ $this->client->slug . '_tracker_optout' ]) && isset($_GET[ $this->client->slug . '_tracker_optout' ]) && 'true' === $_GET[ $this->client->slug . '_tracker_optout' ] ) {
 			$this->optout();
 
 			wp_safe_redirect(remove_query_arg($this->client->slug . '_tracker_optout'));
@@ -538,7 +540,7 @@ class Insights {
 	public function get_post_count( $post_type ) {
 		global $wpdb;
 
-		return (int) $wpdb->get_var(
+        return (int) $wpdb->get_var( // phpcs:ignore
 			$wpdb->prepare(
 				"SELECT count(ID) FROM $wpdb->posts WHERE post_type = %s and post_status = %s",
 				[ $post_type, 'publish' ]
@@ -853,7 +855,7 @@ class Insights {
 		$custom_reasons = apply_filters('appsero_custom_deactivation_reasons', [], $this->client);
 		?>
 
-		<div class="wd-dr-modal" id="<?php echo $this->client->slug; ?>-wd-dr-modal">
+		<div class="wd-dr-modal" id="<?php echo esc_attr($this->client->slug); ?>-wd-dr-modal">
 			<div class="wd-dr-modal-wrap">
 				<div class="wd-dr-modal-header">
 					<h3><?php $this->client->_etrans('Goodbyes are always hard. If you have a moment, please let us know how we can improve.'); ?></h3>
@@ -864,9 +866,9 @@ class Insights {
 						<?php foreach ( $reasons as $reason ) { ?>
 							<li data-placeholder="<?php echo esc_attr($reason['placeholder']); ?>">
 								<label>
-									<input type="radio" name="selected-reason" value="<?php echo $reason['id']; ?>">
-									<div class="wd-de-reason-icon"><?php echo $reason['icon']; ?></div>
-									<div class="wd-de-reason-text"><?php echo $reason['text']; ?></div>
+									<input type="radio" name="selected-reason" value="<?php echo esc_attr($reason['id']); ?>">
+									<div class="wd-de-reason-icon"><?php echo wp_kses_post($reason['icon']); ?></div>
+									<div class="wd-de-reason-text"><?php echo wp_kses_post($reason['text']); ?></div>
 								</label>
 							</li>
 						<?php } ?>
@@ -876,9 +878,9 @@ class Insights {
 							<?php foreach ( $custom_reasons as $reason ) { ?>
 								<li data-placeholder="<?php echo esc_attr($reason['placeholder']); ?>" data-customreason="true">
 									<label>
-										<input type="radio" name="selected-reason" value="<?php echo $reason['id']; ?>">
-										<div class="wd-de-reason-icon"><?php echo $reason['icon']; ?></div>
-										<div class="wd-de-reason-text"><?php echo $reason['text']; ?></div>
+										<input type="radio" name="selected-reason" value="<?php echo esc_attr($reason['id']); ?>">
+										<div class="wd-de-reason-icon"><?php echo wp_kses_post($reason['icon']); ?></div>
+										<div class="wd-de-reason-text"><?php echo wp_kses_post($reason['text']); ?></div>
 									</label>
 								</li>
 							<?php } ?>
@@ -888,7 +890,7 @@ class Insights {
 					<p class="wd-dr-modal-reasons-bottom">
 						<?php
 						printf(
-							$this->client->__trans('We share your data with <a href="%1$s" target="_blank">Appsero</a> to troubleshoot problems &amp; make product improvements. <a href="%2$s" target="_blank">Learn more</a> about how Appsero handles your data.'),
+							wp_kses_post( $this->client->__trans('We share your data with <a href="%1$s" target="_blank">Appsero</a> to troubleshoot problems &amp; make product improvements. <a href="%2$s" target="_blank">Learn more</a> about how Appsero handles your data.') ),
 							esc_url('https://appsero.com/'),
 							esc_url('https://appsero.com/privacy-policy')
 						);
@@ -907,11 +909,11 @@ class Insights {
 		<script type="text/javascript">
 			(function($) {
 				$(function() {
-					var modal = $('#<?php echo $this->client->slug; ?>-wd-dr-modal');
+					var modal = $('#<?php echo esc_attr($this->client->slug); ?>-wd-dr-modal');
 					var deactivateLink = '';
 
 					// Open modal
-					$('#the-list').on('click', 'a.<?php echo $this->client->slug; ?>-deactivate-link', function(e) {
+					$('#the-list').on('click', 'a.<?php echo esc_attr($this->client->slug); ?>-deactivate-link', function(e) {
 						e.preventDefault();
 
 						modal.addClass('modal-active');
@@ -969,8 +971,8 @@ class Insights {
 							url: ajaxurl,
 							type: 'POST',
 							data: {
-								nonce: '<?php echo wp_create_nonce('appsero-security-nonce'); ?>',
-								action: '<?php echo $this->client->slug; ?>_submit-uninstall-reason',
+								nonce: '<?php echo esc_attr( wp_create_nonce('appsero-security-nonce') ); ?>',
+								action: '<?php echo esc_attr( $this->client->slug ); ?>_submit-uninstall-reason',
 								reason_id: (0 === $radio.length) ? 'none' : $radio.val(),
 								reason_info: (0 !== $input.length) ? $input.val().trim() : ''
 							},
@@ -1054,7 +1056,7 @@ class Insights {
 			'previously_skipped' => false,
 		];
 
-		if ( $skipped === 'yes' ) {
+		if ( 'yes' === $skipped ) {
 			$data['previously_skipped'] = true;
 		} else {
 			update_option($this->client->slug . '_tracking_skipped', 'yes');
